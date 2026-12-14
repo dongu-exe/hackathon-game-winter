@@ -1,0 +1,47 @@
+{
+  "locations": [
+    {
+      "id": "Location01",
+      "developer": null,
+      "branch": null,
+      "status": "empty"
+    },
+    {
+      "id": "Location02",
+      "developer": null,
+      "branch": null,
+      "status": "empty"
+    },
+    {
+      "id": "Location03",
+      "developer": null,
+      "branch": null,
+      "status": "empty"
+    },
+    {
+      "id": "DonbassArena",
+      "developer": "Александр",
+      "branch": "alexander",
+      "status": "empty",
+      "scene": "Assets/Locations/DonbassArena/Scenes/donbass-arena-base.unity"
+    }
+  ],
+  "developers": [
+    {
+      "name": "Александр",
+      "branch": "alexander"
+    },
+    {
+      "name": "Денис",
+      "branch": "denis"
+    },
+    {
+      "name": "Данил",
+      "branch": "danil"
+    },
+    {
+      "name": "Михаил",
+      "branch": "michail"
+    }
+  ]
+}

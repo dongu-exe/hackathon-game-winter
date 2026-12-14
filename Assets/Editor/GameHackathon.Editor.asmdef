@@ -1,0 +1,13 @@
+{
+  "name": "GameHackathon.Editor",
+  "rootNamespace": "GameHackathon.Editor",
+  "references": [
+    "GameHackathon.Core",
+    "Unity.RenderPipelines.Universal.Runtime",
+    "Unity.RenderPipelines.Core.Runtime",
+    "Unity.RenderPipelines.Core.Editor"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ]
+}
