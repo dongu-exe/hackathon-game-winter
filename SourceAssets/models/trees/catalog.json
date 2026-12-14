@@ -1,0 +1,94 @@
+[
+  {
+    "id": "Linden",
+    "name": "Липа",
+    "type": "tree",
+    "dimensions_m": [
+      11.346,
+      10.403,
+      12.078
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 1014,
+    "source": "Original · Location03",
+    "license": "Project original",
+    "files": [
+      "Linden.bbmodel",
+      "Linden.obj",
+      "Linden.mtl"
+    ]
+  },
+  {
+    "id": "Maple",
+    "name": "Клён",
+    "type": "tree",
+    "dimensions_m": [
+      10.189,
+      9.516,
+      10.456
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 1014,
+    "source": "Original · Location03",
+    "license": "Project original",
+    "files": [
+      "Maple.bbmodel",
+      "Maple.obj",
+      "Maple.mtl"
+    ]
+  },
+  {
+    "id": "Poplar",
+    "name": "Тополь",
+    "type": "tree",
+    "dimensions_m": [
+      6.134,
+      15.568,
+      6.019
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 1014,
+    "source": "Original · Location03",
+    "license": "Project original",
+    "files": [
+      "Poplar.bbmodel",
+      "Poplar.obj",
+      "Poplar.mtl"
+    ]
+  },
+  {
+    "id": "Ash",
+    "name": "Ясень",
+    "type": "tree",
+    "dimensions_m": [
+      11.853,
+      12.444,
+      12.655
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 1014,
+    "source": "Original · Location03",
+    "license": "Project original",
+    "files": [
+      "Ash.bbmodel",
+      "Ash.obj",
+      "Ash.mtl"
+    ]
+  }
+]
