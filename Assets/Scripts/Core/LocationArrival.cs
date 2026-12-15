@@ -24,6 +24,11 @@ namespace GameHackathon.Core
                 }
             }
             LocationPortal.Arrived();
+            var save = AdventureSave.Current;
+            if (save != null && gameObject.scene.name == AdventureSave.Scenes[save.chapter])
+            {
+                gameObject.AddComponent<Adventure>();
+            }
         }
     }
 }

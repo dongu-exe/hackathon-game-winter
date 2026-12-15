@@ -8,6 +8,7 @@ namespace GameHackathon.Core
         public OutdoorSnow weather;
         public ThirdPersonCamera followCamera;
         private bool inside;
+        public bool Inside => inside;
         private float distance;
         private void Start() { distance = followCamera.distance; }
         public void Refresh()

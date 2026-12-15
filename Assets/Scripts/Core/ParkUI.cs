@@ -18,12 +18,35 @@ namespace GameHackathon.Core
             float height = Screen.height * .09f;
             return new Rect((Screen.width - height * 5f) * .5f, Screen.height - 1.65f * height, height * 5f, height);
         }
+        public static Color Gold => new Color(1f, .79f, .36f);
+
+        public static void Fill(Rect rect, Color color, float radius = 0)
+        {
+            GUI.DrawTexture(rect, Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, color, 0, radius);
+        }
+
+        public static bool ButtonAt(Rect rect, string text, bool primary = false, bool onPress = false)
+        {
+            var hover = rect.Contains(Event.current.mousePosition);
+            Color color = primary ? Gold : new Color(.13f, .27f, .32f);
+            Fill(rect, hover ? color * new Color(1.16f, 1.16f, 1.16f) : color, rect.height * .19f);
+            var style = Title;
+            style.fontSize = Mathf.Min(style.fontSize, Mathf.RoundToInt(rect.height * .32f));
+            style.normal.textColor = primary ? PanelColor : Color.white;
+            GUI.Label(rect, text, style);
+            if (onPress)
+            {
+                var input = Event.current;
+                if (!GUI.enabled || !hover || input.type != EventType.MouseDown || input.button != 0) { return false; }
+                input.Use();
+                return true;
+            }
+            return GUI.Button(rect, GUIContent.none, GUIStyle.none);
+        }
+
         public static void Panel(Rect rect)
         {
-            Color previous = GUI.color;
-            GUI.color = PanelColor;
-            GUI.DrawTexture(rect, Texture2D.whiteTexture);
-            GUI.color = previous;
+            Fill(rect, PanelColor, FontSize * .56f);
         }
     }
 }

@@ -1,0 +1,278 @@
+using System;
+using System.Collections.Generic;
+using System.Reflection;
+using GameHackathon.Core;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using Object = UnityEngine.Object;
+
+namespace GameHackathon.Editor
+{
+    // Run with -batchmode -executeMethod GameHackathon.Editor.AdventureReview.Run (without -quit).
+    public static class AdventureReview
+    {
+        private const BindingFlags Private = BindingFlags.Instance | BindingFlags.NonPublic;
+
+        private static T Field<T>(object instance, string name) =>
+            (T)instance.GetType().GetField(name, Private).GetValue(instance);
+
+        private static void Press(Adventure game) => typeof(Adventure).GetField("tapped", Private).SetValue(game, true);
+
+        private static void Check(bool valid, string message)
+        {
+            if (!valid) { throw new InvalidOperationException(message); }
+            Debug.Log("ADVENTURE_CHECK " + message);
+        }
+
+        private static IEnumerable<int> Walk()
+        {
+            Time.captureDeltaTime = .075f;
+            Check(AdventureSave.Read() == null, "No adventure before first game");
+            Object.FindAnyObjectByType<MainMenuController>().StartGame();
+            var kit = Resources.Load<AdventureKit>("AdventureKit");
+            Check(kit && kit.girl && kit.boy && kit.shop && Array.TrueForAll(kit.prizes, x => x), "Resources");
+
+            for (int chapter = 0; chapter < 5; chapter++)
+            {
+                string scene = AdventureSave.Scenes[chapter];
+                while (SceneManager.GetActiveScene().name != scene) { yield return 1; }
+                yield return 6;
+                var game = Object.FindAnyObjectByType<Adventure>();
+                var player = Object.FindAnyObjectByType<ThirdPersonPlayer>();
+                var state = AdventureSave.Current;
+                Check(game && player && state.chapter == chapter, "Arrival " + scene);
+                Check(!Object.FindAnyObjectByType<LocationPortal>(), "Portals disabled");
+                Check(player.enabled == (chapter != 1 && chapter != 3), "Movement");
+                var menu = Object.FindAnyObjectByType<InGameMenu>();
+                menu.SetOpen(true);
+                yield return 1;
+                Check(Time.timeScale == 0 && InGameMenu.IsOpen, "Pause");
+                menu.SetOpen(false);
+
+                if (chapter == 0)
+                {
+                    var guide = player.GetComponent<IExhibitGuide>();
+                    var pavement = Field<Collider>(game, "pavement");
+                    float[] road = { -5.22f, -9.1f, -3.9f, -.58f, -.58f };
+                    for (int i = 0; i < 5; i++)
+                    {
+                        string title = guide.Target;
+                        var figure = guide.FindFigure(title);
+                        Check(figure, title);
+                        var pos = new Vector3(figure.position.x - (i == 2 ? 2.1f : 2.7f), .18f, road[i]);
+                        Check(pavement.Raycast(new Ray(pos + Vector3.up, Vector3.down), out _, 5), "Path to " + title);
+                        player.Teleport(pos, Quaternion.identity);
+                        yield return 3;
+                        ((MonoBehaviour)guide).SendMessage("Toggle");
+                        yield return 1;
+                        Check(state.step == i+1 && guide.Reading && AdventureSave.Read().step == i+1, "Read " + title);
+                        ((MonoBehaviour)guide).SendMessage("Toggle");
+                        yield return 1;
+                    }
+                    var lawn = new Vector3(12, .2f, 5);
+                    player.Teleport(lawn, Quaternion.identity);
+                    yield return 3;
+                    Check(Field<string>(game, "hint").Contains("газона") && player.enabled, "Lawn warning");
+                    menu.SetOpen(true);
+                    menu.Load("MainMenu");
+                    while (SceneManager.GetActiveScene().name != "MainMenu") { yield return 1; }
+                    yield return 3;
+                    var saved = Field<AdventureSave>(Object.FindAnyObjectByType<MainMenuController>(), "saved");
+                    Check(saved.chapter == 0 && saved.step == 5 && saved.checkpoint, "Continue");
+                    saved.Play();
+                    while (SceneManager.GetActiveScene().name != scene) { yield return 1; }
+                    yield return 6;
+                    game = Object.FindAnyObjectByType<Adventure>();
+                    state = AdventureSave.Current;
+                    player = Object.FindAnyObjectByType<ThirdPersonPlayer>();
+                    Check(Vector3.Distance(player.transform.position, lawn) < .7f && state.step == 5, "Resume position");
+                }
+                if (chapter == 1)
+                {
+                    foreach (int wait in Penalties(game, state)) { yield return wait; }
+                }
+                if (chapter == 2)
+                {
+                    var animal = Field<MascotRig>(game, "mammoth");
+                    for (int i = 1; i <= 2; i++)
+                    {
+                        player.Teleport(animal.transform.position + Vector3.back*3 + Vector3.up*.4f, Quaternion.identity);
+                        yield return 4;
+                        Check(Field<bool>(game, "running"), "Mammoth flees");
+                        while (Field<bool>(game, "running")) { yield return 1; }
+                        Check(state.trail == i && Field<int>(game, "printIndex") > 10, "Footprints");
+                    }
+                }
+                if (chapter == 0 || chapter == 2)
+                {
+                    var shop = Object.FindAnyObjectByType<ShopInterior>();
+                    var door = Object.FindAnyObjectByType<ShopDoor>();
+                    shop.followCamera.yaw = 0;
+                    player.Teleport(door.transform.position + Vector3.back*2.6f + Vector3.up*.14f, Quaternion.identity);
+                    yield return 18;
+                    Check(door.IsOpen, "Door opens");
+                    for (int i = 0; i < 19; i++)
+                    {
+                        player.Move(Vector2.up, .075f);
+                        yield return 1;
+                    }
+                    Check(shop.Inside && shop.weather.IsIndoor, "Shop entrance");
+                    Press(game);
+                    yield return 3;
+                    if (chapter == 2)
+                    {
+                        Check(state.meat && !state.candy, "First purchase");
+                        Press(game);
+                        yield return 3;
+                        Check(state.candy && AdventureSave.Read().candy, "Second purchase");
+                        var animal = Field<MascotRig>(game, "mammoth");
+                        player.Teleport(animal.transform.position + Vector3.back*3, Quaternion.identity);
+                        yield return 4;
+                        Check(!Field<bool>(game, "running"), "Mammoth stays");
+                        Press(game);
+                        yield return 45;
+                    }
+                }
+                if (chapter == 3)
+                {
+                    foreach (int wait in Circus(game, state)) { yield return wait; }
+                }
+                if (chapter == 4)
+                {
+                    for (int i = 0; i < 4; i++)
+                    {
+                        var spot = Field<Transform>(game, "marker").position;
+                        player.Teleport(spot + Vector3.back*1.5f + Vector3.up*.18f, Quaternion.identity);
+                        yield return 2;
+                        Press(game);
+                        yield return 3;
+                        Check(state.step == i+1, "Placed " + AdventureSave.Items[i]);
+                    }
+                    Check(Field<MascotRig[]>(game, "dancers").Length == 5, "Five dancers");
+                    yield return 16;
+                    Press(game);
+                    while (SceneManager.GetActiveScene().name != "MainMenu") { yield return 1; }
+                    Check(AdventureSave.Read().step == 4, "Saved finale");
+                    yield break;
+                }
+                yield return 15;
+                Check(state.reward && AdventureSave.Read().reward, "Award " + AdventureSave.Items[chapter]);
+                Press(game);
+                yield return 1;
+            }
+        }
+
+        private static IEnumerable<int> Penalties(Adventure game, AdventureSave state)
+        {
+            for (int series = 0; series < 2; series++)
+            {
+                for (int shot = 0; shot < 5; shot++)
+                {
+                    while (Field<bool>(game, "kicking")) { yield return 1; }
+                    while (true)
+                    {
+                        float aim = Field<float>(game, "aim");
+                        float distance = Mathf.Abs(aim - Field<float>(game, "keeper"));
+                        bool goal = shot < series + 2;
+                        if (goal ? distance > 2.3f && Mathf.Abs(aim) < 2.95f :
+                            shot == 4 ? Mathf.Abs(aim) > 3.95f : distance < .55f) { break; }
+                        yield return 1;
+                    }
+                    Press(game);
+                    yield return 25;
+                    Check(state.step == shot+1, "Shot " + state.step);
+                }
+                if (series == 0)
+                {
+                    Check(state.goals == 2 && !state.reward, "Lost series with two goals");
+                    Press(game);
+                    yield return 3;
+                    Check(state.step == 0, "Retry");
+                }
+            }
+            Check(state.goals == 3 && state.reward, "Won series with three goals");
+        }
+
+        private static IEnumerable<int> Circus(Adventure game, AdventureSave state)
+        {
+            Press(game);
+            yield return 2;
+            Press(game);
+            yield return 2;
+            Check(Field<float>(game, "dropTime") > 0 && !Field<bool>(game, "juggling"), "Early press");
+            yield return 20;
+            Press(game);
+            yield return 26;
+            Check(!Field<bool>(game, "juggling"), "Missed pass");
+            yield return 20;
+            Press(game);
+            yield return 2;
+            int hits = 0;
+            while (!state.reward)
+            {
+                if (!Field<bool>(game, "juggling")) { throw new Exception("Dropped after " + hits); }
+                float time = Field<float>(game, "elapsed");
+                float zone = .38f + ((Field<int>(game, "pass")*7+2)%5) * .06f;
+                if (!Field<bool>(game, "caught") && Mathf.Abs(Mathf.PingPong(time/2, 1) - zone) < .048f)
+                {
+                    Press(game);
+                    hits++;
+                }
+                yield return 1;
+            }
+            Check(hits == 30 && Field<float>(game, "elapsed") >= 60, "60 seconds and 30 catches");
+        }
+
+        public static void Run()
+        {
+            if (!Application.isBatchMode) { throw new InvalidOperationException("Use Unity batch mode."); }
+            EditorSceneManager.OpenScene("Assets/Scenes/MainMenu.unity");
+            bool enabled = EditorSettings.enterPlayModeOptionsEnabled;
+            var options = EditorSettings.enterPlayModeOptions;
+            EditorSettings.enterPlayModeOptionsEnabled = true;
+            EditorSettings.enterPlayModeOptions = EnterPlayModeOptions.DisableDomainReload;
+            var steps = Walk().GetEnumerator();
+            double deadline = EditorApplication.timeSinceStartup + 660;
+            int wait = 8, last = -1;
+            PlayerPrefs.DeleteKey("winter-adventure-qa");
+            void Finish(int code)
+            {
+                EditorApplication.update -= Tick;
+                steps.Dispose();
+                PlayerPrefs.DeleteKey("winter-adventure-qa");
+                PlayerPrefs.Save();
+                EditorApplication.playModeStateChanged += status =>
+                {
+                    if (status != PlayModeStateChange.EnteredEditMode) { return; }
+                    EditorSettings.enterPlayModeOptionsEnabled = enabled;
+                    EditorSettings.enterPlayModeOptions = options;
+                    EditorApplication.Exit(code);
+                };
+                EditorApplication.isPlaying = false;
+            }
+            void Tick()
+            {
+                if (!EditorApplication.isPlaying) { return; }
+                try
+                {
+                    if (EditorApplication.timeSinceStartup > deadline) { throw new TimeoutException("Adventure test"); }
+                    if (last == Time.frameCount) { return; }
+                    last = Time.frameCount;
+                    if (--wait > 0) { return; }
+                    if (!steps.MoveNext())
+                    {
+                        Debug.Log("ADVENTURE_ALL_OK");
+                        Finish(0);
+                        return;
+                    }
+                    wait = steps.Current;
+                }
+                catch (Exception error) { Debug.LogException(error); Finish(1); }
+            }
+            EditorApplication.update += Tick;
+            EditorApplication.isPlaying = true;
+        }
+    }
+}

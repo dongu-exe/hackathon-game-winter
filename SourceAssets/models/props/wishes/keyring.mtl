@@ -1,0 +1,29 @@
+newmtl berry
+Kd 0.81176 0.18431 0.27059
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl ivory
+Kd 1.00000 0.94902 0.80000
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl amber
+Kd 1.00000 0.71373 0.20000
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl turquoise
+Kd 0.08235 0.56078 0.61176
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl ink
+Kd 0.14902 0.20000 0.31373
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2

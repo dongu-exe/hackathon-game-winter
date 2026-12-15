@@ -10,10 +10,12 @@ namespace GameHackathon.Core
         private float angle;
         public bool IsNearby => player != null && Vector3.Distance(player.transform.position, transform.position) < 3f;
         public void Toggle() { IsOpen = !IsOpen; }
+        public bool automatic;
         private void Update()
         {
             if (InGameMenu.IsOpen) { return; }
-            if (IsNearby && GameSettings.Pressed(GameAction.Interact)) { Toggle(); }
+            if (automatic) { IsOpen = IsNearby; }
+            else if (IsNearby && GameSettings.Pressed(GameAction.Interact)) { Toggle(); }
             Tick(Time.deltaTime);
         }
         public void Tick(float deltaTime)
@@ -23,7 +25,7 @@ namespace GameHackathon.Core
         }
         private void OnGUI()
         {
-            if (!IsNearby || InGameMenu.IsOpen) { return; }
+            if (automatic || !IsNearby || InGameMenu.IsOpen) { return; }
             Rect rect = ParkUI.ActionRect(); ParkUI.Panel(rect);
             if (GUI.Button(rect, "[" + GameSettings.KeyLabel(GameAction.Interact) + "] " + (IsOpen ? "Закрыть дверь" : "Открыть дверь"), ParkUI.Button)) { Toggle(); }
         }

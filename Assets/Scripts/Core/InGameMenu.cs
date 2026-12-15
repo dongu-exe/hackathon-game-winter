@@ -22,7 +22,11 @@ namespace GameHackathon.Core
         {
             if (open == IsOpen) { return; }
             IsOpen = open; SettingsOpen = false; GameSettings.CancelCapture();
-            if (open) { previousScale = Time.timeScale; }
+            if (open)
+            {
+                previousScale = Time.timeScale;
+                FindAnyObjectByType<Adventure>()?.SaveWalk();
+            }
             Time.timeScale = open ? 0f : previousScale;
             AudioListener.pause = open;
             Cursor.lockState = CursorLockMode.None; Cursor.visible = true;
@@ -32,6 +36,7 @@ namespace GameHackathon.Core
         {
             SetOpen(false); Time.timeScale = 1f;
             LocationPortal.Arrived();
+            AdventureSave.Leave();
             SceneManager.LoadSceneAsync(scene);
         }
 
@@ -39,7 +44,13 @@ namespace GameHackathon.Core
 
         private void OnGUI()
         {
-            if (!IsOpen) { return; }
+            if (!IsOpen)
+            {
+                float size = Screen.height * .075f;
+                if (ParkUI.ButtonAt(new Rect(Screen.safeArea.xMin + size * .3f,
+                    Screen.height - Screen.safeArea.yMax + size * .3f, size, size), "II")) { SetOpen(true); }
+                return;
+            }
             GUI.depth = -100;
             float margin = Screen.height * .035f, row = Screen.height * .09f;
             float width = Mathf.Min(Screen.width * .42f, row * 5.2f);
@@ -47,8 +58,12 @@ namespace GameHackathon.Core
             if (!SettingsOpen)
             {
                 ParkUI.Panel(new Rect(left - margin, top - margin, width + margin * 2, row * 5 + margin * 2));
-                GUI.Label(new Rect(left, top, width, row), "Пауза", ParkUI.Title);
-                if (GUI.Button(new Rect(left, top + row, width, row), "Начать новую игру", ParkUI.Button)) { Load("children-apartments"); }
+                if (ParkUI.ButtonAt(new Rect(left, top, width, row * .88f), "Продолжить", true)) { SetOpen(false); }
+                if (GUI.Button(new Rect(left, top + row, width, row), "Начать новую игру", ParkUI.Button))
+                {
+                    SetOpen(false);
+                    new AdventureSave().Play();
+                }
                 if (GUI.Button(new Rect(left, top + row * 2.2f, width, row), "Настройки", ParkUI.Button)) { SettingsOpen = true; }
                 if (GUI.Button(new Rect(left, top + row * 3.4f, width, row), "Начальный экран", ParkUI.Button)) { Load("MainMenu"); }
                 GUI.Label(new Rect(left, top + row * 4.5f, width, row * .5f), "Esc — продолжить", ParkUI.Body);

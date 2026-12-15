@@ -13,10 +13,15 @@ namespace GameHackathon.Editor
         [Serializable] private sealed class ActorManifest { public string id, name; public JointPart[] parts; }
         private const string ActorPrefabs = "Assets/Prefabs/Mascots/";
 
-        private static void BuildActorPrefabs()
+        private static void BuildActorPrefabs(params string[] actors)
         {
             Directory.CreateDirectory(ActorPrefabs);
-            foreach (string id in new[] { "mammoth", "elephant", "tiger", "dog", "trainer", "ugolyok", "ded-moroz", "girl", "boy", "mother", "father", "grandmother" })
+            if (actors.Length == 0)
+            {
+                actors = new[] { "mammoth", "elephant", "tiger", "dog", "trainer", "ugolyok",
+                    "ded-moroz", "girl", "boy", "mother", "father", "grandmother" };
+            }
+            foreach (string id in actors)
             {
                 string folder = "Assets/Art/Models/Mascots/" + id;
                 var manifest = JsonUtility.FromJson<ActorManifest>(File.ReadAllText(folder + "/rig.json"));

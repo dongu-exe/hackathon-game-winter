@@ -1,0 +1,290 @@
+using System;
+using UnityEngine;
+
+namespace GameHackathon.Core
+{
+    public interface IExhibitGuide
+    {
+        Transform FindFigure(string title);
+        string Target { get; set; }
+        bool Reading { get; }
+        bool Suppress { get; set; }
+        event Action<string> Opened;
+    }
+
+    [DefaultExecutionOrder(100)]
+    public sealed partial class Adventure : MonoBehaviour
+    {
+        private AdventureSave save;
+        private AdventureKit kit;
+        private ThirdPersonPlayer player;
+        private ThirdPersonCamera orbit;
+        private Camera view;
+        private OutdoorSnow weather;
+        private MascotRig child;
+        private Transform target;
+        private string prompt, hint;
+        private bool tapped, loading;
+        private float clock;
+        private Vector3 Position => player.transform.position;
+        private bool Walking => save.chapter == 0 || save.chapter == 2 || save.chapter == 4;
+
+        private void Start()
+        {
+            save = AdventureSave.Current;
+            kit = Resources.Load<AdventureKit>("AdventureKit");
+            var arrival = GetComponent<LocationArrival>();
+            player = arrival.player;
+            orbit = arrival.followCamera;
+            view = orbit.GetComponent<Camera>();
+            weather = FindAnyObjectByType<OutdoorSnow>();
+            DressAssistant();
+            foreach (var interaction in FindObjectsByType<HoldInteraction>())
+            {
+                if (interaction is LocationPortal) { interaction.gameObject.SetActive(false); }
+                else { interaction.enabled = false; }
+            }
+
+            if (save.chapter == 0 && !save.checkpoint)
+            {
+                player.transform.rotation = Quaternion.Euler(0, 90, 0);
+                orbit.yaw = 90;
+                orbit.Place();
+            }
+            if (Walking && save.checkpoint)
+            {
+                player.Teleport(save.position, Quaternion.Euler(0, save.yaw, 0));
+                orbit.yaw = save.yaw;
+                orbit.Place();
+            }
+            if (save.chapter < 4) { child = Child(save.chapter, Position - player.transform.forward * 1.5f); }
+            if (!Walking)
+            {
+                SetControls(false);
+                weather.SetIndoors(true);
+            }
+            switch (save.chapter)
+            {
+                case 0: StartTour(); break;
+                case 1: StartArena(); break;
+                case 2: StartChase(); break;
+                case 3: StartCircus(); break;
+                case 4: StartFinale(); break;
+            }
+            if (save.reward) { ShowPrize(); }
+        }
+
+        private void SetControls(bool active)
+        {
+            player.enabled = orbit.enabled = active;
+        }
+
+        public void SaveWalk()
+        {
+            if (save != null && save == AdventureSave.Current && Walking && !loading && !save.reward)
+            {
+                Checkpoint();
+            }
+        }
+
+        private void OnApplicationPause(bool paused)
+        {
+            if (paused) { SaveWalk(); }
+        }
+
+        private void Checkpoint()
+        {
+            if (Walking)
+            {
+                save.checkpoint = true;
+                save.position = Position + Vector3.up * .06f;
+                save.yaw = orbit.yaw;
+            }
+            save.Write();
+        }
+
+        private void Win()
+        {
+            save.reward = true;
+            Checkpoint();
+            ShowPrize();
+        }
+
+        private void Update()
+        {
+            if (loading || InGameMenu.IsOpen || save == null || AdventureSave.Current != save) { return; }
+            clock += Time.deltaTime;
+            bool pressed = tapped || GameSettings.Pressed(GameAction.Interact);
+            tapped = false;
+            if (save.reward)
+            {
+                AnimatePrize();
+                if (clock > .8f && pressed) { loading = true; save.Next(); }
+                return;
+            }
+
+            prompt = null;
+            switch (save.chapter)
+            {
+                case 0: Tour(pressed); break;
+                case 1: Penalties(pressed || GameSettings.Pressed(GameAction.Jump)); break;
+                case 2: Chase(pressed); break;
+                case 3: Juggle(pressed || GameSettings.Pressed(GameAction.Jump)); break;
+                case 4: Finale(pressed); break;
+            }
+        }
+
+        private void OnGUI()
+        {
+            if (save == null || loading || InGameMenu.IsOpen || AdventureSave.Current != save) { return; }
+            if (save.reward) { PrizeUI(); return; }
+            if (dancers != null) { FinaleUI(); return; }
+
+            float h = Screen.height, top = h - Screen.safeArea.yMax + .022f * h;
+            var label = new Rect(Screen.safeArea.xMin + .11f*h, top, .43f*h, .075f*h);
+            ParkUI.Panel(label);
+            GUI.Label(label, AdventureSave.Places[save.chapter], ParkUI.Title);
+            if (target != null) { Compass(top); }
+            if (save.chapter == 0 || save.chapter == 4) { Checklist(top); }
+            if (save.chapter == 1) { PenaltyUI(top); }
+            if (save.chapter == 3) { CircusUI(top); }
+            if (hint != null)
+            {
+                var rect = new Rect((Screen.width - h * .94f) * .5f, .687f*h, h * .94f, .136f*h);
+                ParkUI.Panel(rect);
+                GUI.Label(rect, hint, ParkUI.Body);
+            }
+            if (prompt != null) { ActionButton(prompt); }
+        }
+
+        private void ActionButton(string caption)
+        {
+            if (!Application.isMobilePlatform) { caption += "  [" + GameSettings.KeyLabel(GameAction.Interact) + "]"; }
+            Rect rect = ParkUI.ActionRect();
+            if (!save.reward && !Walking) { rect.x = Screen.safeArea.xMax - rect.width - .035f * Screen.height; }
+            if (ParkUI.ButtonAt(rect, caption, true, !save.reward && !Walking)) { tapped = true; }
+        }
+
+        private void Compass(float top)
+        {
+            Vector3 delta = Vector3.ProjectOnPlane(target.position - Position, Vector3.up);
+            Vector3 forward = Vector3.ProjectOnPlane(view.transform.forward, Vector3.up);
+            float angle = Vector3.SignedAngle(forward, delta, Vector3.up);
+            float r = Screen.height * .056f;
+            Vector2 center = new Vector2(Screen.width * .5f, top + r);
+            ParkUI.Fill(new Rect(center.x-r, top, 2*r, 2*r), ParkUI.PanelColor, r);
+            var matrix = GUI.matrix;
+            GUIUtility.RotateAroundPivot(angle, center);
+            ParkUI.Fill(new Rect(center.x-.07f*r, center.y-.58f*r, .14f*r, 1.21f*r), ParkUI.Gold);
+            foreach (int side in Sides)
+            {
+                GUIUtility.RotateAroundPivot(45*side, center - Vector2.up*r*.58f);
+                ParkUI.Fill(new Rect(center.x-.075f*r, center.y-.63f*r, .15f*r, .68f*r), ParkUI.Gold);
+                GUIUtility.RotateAroundPivot(-45*side, center - Vector2.up*r*.58f);
+            }
+            GUI.matrix = matrix;
+            var distance = new Rect(center.x-r, top+2.03f*r, r*2, .82f*r);
+            ParkUI.Panel(distance);
+            GUI.Label(distance, Mathf.RoundToInt(delta.magnitude) + " м", ParkUI.Body);
+        }
+
+        private void Checklist(float top)
+        {
+            string[] tasks = save.chapter == 0 ? Route : AdventureSave.Items;
+            float h = Screen.height, row = h * .053f, width = h * .445f;
+            var panel = new Rect(Screen.safeArea.xMax - width - h*.022f, top, width, row * (tasks.Length + 1.5f));
+            ParkUI.Panel(panel);
+            GUI.Label(new Rect(panel.x, top + row*.15f, width, row),
+                save.chapter == 0 ? "Прогулка с Варей" : "Подарки под ёлкой", ParkUI.Title);
+            var style = ParkUI.Body;
+            style.alignment = TextAnchor.MiddleLeft;
+            style.fontSize = Mathf.RoundToInt(h * .028f);
+            for (int i = 0; i < tasks.Length; i++)
+            {
+                bool done = i < save.step;
+                style.normal.textColor = done ? new Color(.55f, .94f, .78f) : i == save.step ? ParkUI.Gold : Color.white;
+                var rect = new Rect(panel.x + row*.28f, top + (i+1.25f)*row, width - row*.4f, row);
+                GUI.Label(rect, (done ? "[+]  " : (i + 1) + ".   ") + tasks[i], style);
+            }
+        }
+
+        private void DressAssistant()
+        {
+            var tint = new MaterialPropertyBlock();
+            tint.SetColor("_EmissionColor", Color.black);
+            tint.SetColor("_AmbientColor", new Color(.73f, .76f, .85f));
+            foreach (var part in player.GetComponentsInChildren<MeshRenderer>())
+            {
+                Color color = part.name switch
+                {
+                    "Куртка" or "Рукав" => new Color(.1f, .53f, .58f),
+                    "Кепка" or "Рюкзак" => new Color(.78f,.12f,.17f),
+                    "Козырёк" => new Color(1,.81f,.44f),
+                    "Голова" or "Ладонь" => new Color(.91f,.66f,.5f),
+                    "Брюки" => new Color(.16f,.24f,.35f),
+                    _ => new Color(.22f,.14f,.12f)
+                };
+                part.sharedMaterial = kit.accent;
+                tint.SetColor("_BaseColor", color);
+                part.SetPropertyBlock(tint);
+            }
+        }
+
+        private static readonly int[] Sides = { -1, 1 };
+        private static readonly Color[] Coats = {
+            new Color(.83f,.18f,.32f), new Color(.13f,.54f,.94f), new Color(.15f,.75f,.53f),
+            new Color(.94f,.52f,.1f), new Color(.66f,.32f,.91f)
+        };
+
+        private MascotRig Child(int index, Vector3 position)
+        {
+            var actor = Instantiate(index % 2 == 0 ? kit.girl : kit.boy, position, Quaternion.identity);
+            actor.name = AdventureSave.Names[index];
+            actor.transform.localScale = Vector3.one * (.59f + .026f * index);
+            actor.GetComponent<Collider>().enabled = false;
+            var colors = new MaterialPropertyBlock();
+            foreach (Renderer part in actor.GetComponentsInChildren<Renderer>())
+            {
+                var mats = part.sharedMaterials;
+                for (int i = 0; i < mats.Length; i++)
+                {
+                    if (!mats[i].name.EndsWith("coat")) { continue; }
+                    colors.SetColor("_BaseColor", Coats[index]);
+                    part.SetPropertyBlock(colors, i);
+                }
+            }
+            return actor;
+        }
+
+        private GameObject Prize(int index, Vector3 position)
+        {
+            GameObject item = Instantiate(kit.prizes[index], position, Quaternion.identity);
+            if (item.TryGetComponent(out Collider collider)) { collider.enabled = false; }
+            if (index == 2)
+            {
+                var bow = new MaterialPropertyBlock();
+                bow.SetColor("_BaseColor", new Color(.88f,.09f,.18f));
+                bow.SetColor("_EmissionColor", Color.black);
+                foreach (int side in Sides)
+                {
+                    var loop = Decoration(PrimitiveType.Sphere, new Vector3(side*.23f, 3.54f, -1.7f),
+                        new Vector3(.62f,.34f,.32f), item.transform);
+                    loop.transform.localRotation = Quaternion.Euler(0, 0, side * 21);
+                    loop.GetComponent<Renderer>().SetPropertyBlock(bow);
+                }
+            }
+            return item;
+        }
+
+        private GameObject Decoration(PrimitiveType shape, Vector3 position, Vector3 size, Transform parent = null)
+        {
+            var obj = GameObject.CreatePrimitive(shape);
+            obj.GetComponent<Collider>().enabled = false;
+            obj.transform.SetParent(parent, false);
+            obj.transform.localPosition = position;
+            obj.transform.localScale = size;
+            obj.GetComponent<Renderer>().sharedMaterial = kit.accent;
+            return obj;
+        }
+    }
+}

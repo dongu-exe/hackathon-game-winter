@@ -1,0 +1,46 @@
+[
+  {
+    "id": "club",
+    "type": "Juggling club",
+    "dimensions_m": [
+      0.11,
+      0.47,
+      0.11
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 384,
+    "source": "scripts/models/build_wishes.py",
+    "license": "Project original",
+    "files": [
+      "club.bbmodel",
+      "club.obj",
+      "club.mtl"
+    ]
+  },
+  {
+    "id": "keyring",
+    "type": "Forged snowflake key ring",
+    "dimensions_m": [
+      0.064,
+      0.097,
+      0.0146
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 596,
+    "source": "scripts/models/build_wishes.py",
+    "license": "Project original",
+    "files": [
+      "keyring.bbmodel",
+      "keyring.obj",
+      "keyring.mtl"
+    ]
+  }
+]

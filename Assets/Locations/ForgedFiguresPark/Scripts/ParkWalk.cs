@@ -13,7 +13,7 @@ namespace GameHackathon.Location03
         [TextArea] public string history;
     }
 
-    public sealed class ParkWalk : MonoBehaviour
+    public sealed class ParkWalk : MonoBehaviour, IExhibitGuide
     {
         public ThirdPersonPlayer player;
         public ThirdPersonCamera orbit;
@@ -23,10 +23,18 @@ namespace GameHackathon.Location03
         private RenderPipelineAsset previousPipeline;
         private ParkExhibit nearest;
         private bool reading;
-        private int moveFinger = -1;
-        private int lookFinger = -1;
-        private Vector2 origin;
-        private Vector2 movement;
+        public string Target { get; set; }
+        public bool Reading => reading;
+        public bool Suppress { get; set; }
+        public event Action<string> Opened;
+        public Transform FindFigure(string name) => Array.Find(exhibits, e => e.title == name)?.figure;
+
+        private void Toggle()
+        {
+            reading = !reading;
+            if (reading) { Opened?.Invoke(nearest.title); }
+        }
+
         private GUIStyle titleStyle, bodyStyle, buttonStyle;
 
         private void OnEnable()
@@ -47,23 +55,23 @@ namespace GameHackathon.Location03
         private void Update()
         {
             if (InGameMenu.IsOpen) { return; }
-            if (Input.touchSupported)
+            if (Suppress) { nearest = null; reading = false; return; }
+            if (reading && (nearest.figure.position - transform.position).sqrMagnitude < 4.5f * 4.5f)
             {
-                ReadTouches();
-                // The shared controller handles the keyboard in its own Update.
-                player.enabled = moveFinger < 0 && !Application.isMobilePlatform;
-                if (!player.enabled)
-                {
-                    player.Move(movement, Time.deltaTime);
-                }
+                if (GameSettings.Pressed(GameAction.Interact)) { Toggle(); }
+                return;
             }
-
             ParkExhibit closest = null;
             float best = 4.5f * 4.5f;
             foreach (ParkExhibit exhibit in exhibits)
             {
                 if (!exhibit.figure) continue;
                 float distance = (exhibit.figure.position - player.transform.position).sqrMagnitude;
+                if (exhibit.title == Target && distance < 4.5f * 4.5f)
+                {
+                    closest = exhibit;
+                    break;
+                }
                 if (distance < best)
                 {
                     best = distance;
@@ -76,51 +84,7 @@ namespace GameHackathon.Location03
                 reading = false;
                 nearest = closest;
             }
-            if (nearest != null && GameSettings.Pressed(GameAction.Interact)) reading = !reading;
-        }
-
-        private void ReadTouches()
-        {
-            bool moving = false;
-            bool looking = false;
-            for (int i = 0; i < Input.touchCount; i++)
-            {
-                Touch touch = Input.GetTouch(i);
-                if (touch.phase == TouchPhase.Ended || touch.phase == TouchPhase.Canceled) continue;
-                if (touch.phase == TouchPhase.Began)
-                {
-                    if (nearest != null && ButtonRect().Contains(new Vector2(touch.position.x, Screen.height - touch.position.y)))
-                        continue;
-
-                    if (touch.position.x < Screen.width * .5f && moveFinger < 0)
-                    {
-                        moveFinger = touch.fingerId;
-                        origin = touch.position;
-                    }
-                    else if (touch.position.x >= Screen.width * .5f && lookFinger < 0)
-                    {
-                        lookFinger = touch.fingerId;
-                    }
-                }
-                if (touch.fingerId == moveFinger)
-                {
-                    moving = true;
-                    movement = Vector2.ClampMagnitude((touch.position - origin) / (Screen.height * .12f), 1f);
-                }
-                if (touch.fingerId == lookFinger)
-                {
-                    looking = true;
-                    Vector2 delta = touch.deltaPosition * (110f / Screen.height);
-                    orbit.yaw += delta.x;
-                    orbit.pitch = Mathf.Clamp(orbit.pitch - delta.y, -35f, 50f);
-                }
-            }
-            if (!moving)
-            {
-                moveFinger = -1;
-                movement = Vector2.zero;
-            }
-            if (!looking) lookFinger = -1;
+            if (nearest != null && GameSettings.Pressed(GameAction.Interact)) { Toggle(); }
         }
 
         private static Rect ButtonRect()
@@ -140,12 +104,12 @@ namespace GameHackathon.Location03
             Rect button = ButtonRect();
             string prompt = reading ? "Закрыть" : "Осмотреть";
             if (!Application.isMobilePlatform) prompt += "  [" + GameSettings.KeyLabel(GameAction.Interact) + "]";
-            if (GUI.Button(button, prompt, buttonStyle)) reading = !reading;
+            if (GUI.Button(button, prompt, buttonStyle)) { Toggle(); }
             if (!reading) return;
 
-            float width = Mathf.Min(Screen.width * .84f, Screen.height * .94f);
+            float width = Mathf.Min(Screen.width * .62f, Screen.height * .94f);
             float left = (Screen.width - width) * .5f;
-            float top = Mathf.Max(Screen.height * .05f, Screen.height - Screen.safeArea.yMax);
+            float top = Screen.height * .31f;
             float height = bodyStyle.CalcHeight(new GUIContent(nearest.history), width - size * 2f);
             GUI.color = ParkUI.PanelColor;
             GUI.DrawTexture(new Rect(left, top, width, height + 3.2f * size), Texture2D.whiteTexture);

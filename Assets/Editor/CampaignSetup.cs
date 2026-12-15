@@ -453,7 +453,6 @@ namespace GameHackathon.Editor
             Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             AddCameraAndLight(new Vector3(0, 2, -5), Vector3.zero);
             var menu = new GameObject("Winter main menu").AddComponent<MainMenuController>();
-            menu.firstScene = "children-apartments";
             Camera.main.gameObject.AddComponent<DisplaySettings>();
             menu.background = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Art/Textures/UI/winter-mine-menu.png");
             EditorSceneManager.SaveScene(scene, MenuScene);

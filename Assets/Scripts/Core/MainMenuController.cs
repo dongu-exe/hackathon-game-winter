@@ -1,12 +1,11 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 namespace GameHackathon.Core
 {
     public sealed class MainMenuController : MonoBehaviour
     {
         public Texture2D background;
-        public string firstScene = "children-apartments";
+        private AdventureSave saved;
         public bool SettingsOpen { get; private set; }
         private bool starting;
 
@@ -15,15 +14,19 @@ namespace GameHackathon.Core
             Time.timeScale = 1f;
             AudioListener.pause = false;
             GameSettings.Load();
+            AdventureSave.Leave();
+            saved = AdventureSave.Read();
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
         }
 
-        public void StartGame()
+        public void StartGame() => StartAdventure(new AdventureSave());
+
+        private void StartAdventure(AdventureSave adventure)
         {
             if (starting) { return; }
             starting = true;
-            SceneManager.LoadSceneAsync(firstScene);
+            adventure.Play();
         }
 
         public void ToggleSettings() { GameSettings.CancelCapture(); SettingsOpen = !SettingsOpen; }
@@ -36,16 +39,33 @@ namespace GameHackathon.Core
                 GUI.DrawTexture(new Rect(0, 0, Screen.width, Screen.height), background, ScaleMode.ScaleAndCrop);
                 GUI.color = Color.white;
             }
-            float scale = Mathf.Clamp(Screen.height / 900f, .5f, 2f);
-            float left = Screen.width * .075f, top = (Screen.height - 160 * scale) * .5f;
-            var button = ParkUI.Button;
-            var label = ParkUI.Body;
+            float h = Screen.safeArea.height;
+            float left = Screen.safeArea.xMin + Screen.safeArea.width * .065f;
+            float w = Mathf.Min(Screen.safeArea.width * .47f, h * .61f);
+            float top = (Screen.height - h * (saved == null ? .53f : .66f)) * .5f;
             GUI.contentColor = Color.white;
             if (!SettingsOpen)
             {
                 GUI.enabled = !starting;
-                if (GUI.Button(new Rect(left, top, 340 * scale, 70 * scale), starting ? "Загрузка…" : "Начать игру", button)) { StartGame(); }
-                if (GUI.Button(new Rect(left, top + 90 * scale, 340 * scale, 70 * scale), "Настройки", button)) { ToggleSettings(); }
+                ParkUI.Panel(new Rect(left - .035f*h, top - .03f*h, w + .07f*h, h * (saved == null ? .56f : .69f)));
+                GUI.Label(new Rect(left, top, w, h*.085f), "Новогодние желания", ParkUI.Title);
+                top += .11f*h;
+                if (saved != null)
+                {
+                    if (ParkUI.ButtonAt(new Rect(left, top, w, .115f*h),
+                        "Продолжить приключение\n" + AdventureSave.Places[saved.chapter], true)) { StartAdventure(saved); }
+                    top += .135f*h;
+                }
+                if (ParkUI.ButtonAt(new Rect(left, top, w, .11f*h), starting ? "Загрузка…" : "Новая игра", saved == null)) { StartGame(); }
+                if (ParkUI.ButtonAt(new Rect(left, top + .13f*h, w, .11f*h), "Настройки")) { ToggleSettings(); }
+                if (ParkUI.ButtonAt(new Rect(left, top + .26f*h, w, .11f*h), "Выход"))
+                {
+#if UNITY_EDITOR
+                    UnityEditor.EditorApplication.isPlaying = false;
+#else
+                    Application.Quit();
+#endif
+                }
                 GUI.enabled = true;
             }
             else
