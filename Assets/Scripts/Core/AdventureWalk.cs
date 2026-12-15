@@ -323,6 +323,7 @@ namespace GameHackathon.Core
 
         private void Dance()
         {
+            FindAnyObjectByType<SceneAmbience>()?.StartRoundDance();
             SetControls(false);
             target = null;
             marker.gameObject.SetActive(false);

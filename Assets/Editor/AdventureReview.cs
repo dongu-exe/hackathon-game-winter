@@ -216,6 +216,7 @@ namespace GameHackathon.Editor
                     Check(door.automatic, "Automatic shop door");
                     yield return 18;
                     Check(door.IsOpen, "Door opens");
+                    Check((door.leaf.localRotation * Vector3.right).z > .9f, "Door swings inside shop");
                     for (int i = 0; i < 19; i++)
                     {
                         player.Move(Vector2.up, .075f);
@@ -254,6 +255,10 @@ namespace GameHackathon.Editor
                         Check(state.step == i+1, "Placed " + AdventureSave.Items[i]);
                     }
                     Check(Field<MascotRig[]>(game, "dancers").Length == 5, "Five dancers");
+                    var ambience = Object.FindAnyObjectByType<SceneAmbience>();
+                    var music = Field<AudioSource>(ambience, "finale");
+                    Check(music.clip != null && music.clip.name == "yolochka-instrumental" && music.clip.length > 45, "Round dance instrumental");
+                    Check(Field<bool>(ambience, "dancing"), "Round dance switches ambience");
                     yield return 16;
                     Press(game);
                     while (SceneManager.GetActiveScene().name != "MainMenu" || SceneTransition.IsRunning) { yield return 1; }

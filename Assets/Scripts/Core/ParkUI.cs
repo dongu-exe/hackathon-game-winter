@@ -34,7 +34,6 @@ namespace GameHackathon.Core
 
         public static Color PanelColor => new Color(.05f, .09f, .11f, .92f);
         public static int FontSize => Mathf.RoundToInt(Screen.height * .035f);
-        public static GUIStyle Button => new GUIStyle(GUI.skin.button) { fontSize = FontSize };
         public static GUIStyle Title => new GUIStyle(GUI.skin.label) {
             alignment = TextAnchor.MiddleCenter, fontStyle = FontStyle.Bold, fontSize = FontSize, wordWrap = true
         };
@@ -57,6 +56,7 @@ namespace GameHackathon.Core
         {
             var hover = rect.Contains(Event.current.mousePosition);
             Color color = primary ? Gold : new Color(.13f, .27f, .32f);
+            if (!GUI.enabled) { color *= new Color(.65f, .65f, .65f, .7f); }
             Fill(rect, hover ? color * new Color(1.16f, 1.16f, 1.16f) : color, rect.height * .19f);
             var style = Title;
             style.fontSize = Mathf.Min(style.fontSize, Mathf.RoundToInt(rect.height * .32f));

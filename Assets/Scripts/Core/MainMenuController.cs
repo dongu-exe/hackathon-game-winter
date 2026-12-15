@@ -47,9 +47,9 @@ namespace GameHackathon.Core
             if (slides != null && slides.Length > 0)
             {
                 float time = Time.unscaledTime - carouselStarted;
-                int current = Mathf.FloorToInt(time / 15) % slides.Length;
+                int current = Mathf.FloorToInt(time / 9) % slides.Length;
                 GUI.DrawTexture(screen, slides[current], ScaleMode.ScaleAndCrop);
-                float blend = Mathf.SmoothStep(0, 1, Mathf.Clamp01((time % 15 - 13) / 2));
+                float blend = Mathf.SmoothStep(0, 1, Mathf.Clamp01((time % 9 - 7) / 2));
                 GUI.color = new Color(GameSettings.Brightness, GameSettings.Brightness, GameSettings.Brightness, blend);
                 GUI.DrawTexture(screen, slides[(current + 1) % slides.Length], ScaleMode.ScaleAndCrop);
             }

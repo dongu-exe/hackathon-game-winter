@@ -75,7 +75,6 @@ namespace GameHackathon.Core
             ParkUI.Panel(rect);
             float pad = Screen.height * .025f, row = Screen.height * .052f;
             var body = ParkUI.Body; body.fontSize = Mathf.RoundToInt(Screen.height * .025f);
-            var button = ParkUI.Button; button.fontSize = body.fontSize;
             GUI.Label(new Rect(rect.x, rect.y + pad * .3f, rect.width, row), "Настройки", ParkUI.Title);
             Rect view = new Rect(rect.x + pad, rect.y + row + pad, rect.width - pad * 2, rect.height - row * 2.4f - pad * 2);
 
@@ -96,17 +95,17 @@ namespace GameHackathon.Core
                 float height = Height(labels[i]);
                 GUI.Label(new Rect(0, y, width * .56f, height), labels[i], body);
                 var key = new Rect(width * .58f, y + (height - row * .88f) * .5f, width * .42f, row * .88f);
-                if (GUI.Button(key, capturing == i ? "Нажмите клавишу…" : KeyLabel((GameAction)i), button)) { capturing = i; }
+                if (ParkUI.ButtonAt(key, capturing == i ? "Нажмите клавишу…" : KeyLabel((GameAction)i))) { capturing = i; }
                 y += height;
             }
             GUI.Label(new Rect(0, y, width, row), Application.isMobilePlatform ? "Камера — свайп" : "Камера — движение мыши", body);
-            if (GUI.Button(new Rect(0, y + row * 1.2f, width, row), "Клавиши по умолчанию", button))
+            if (ParkUI.ButtonAt(new Rect(0, y + row * 1.2f, width, row), "Клавиши по умолчанию"))
             {
                 ResetBindings();
             }
             GUI.Label(new Rect(0, y + row * 2.5f, width, row * 2.5f), "Circus Waltz — Kevin MacLeod\nincompetech.com · CC BY 4.0", body);
             GUI.EndScrollView();
-            if (GUI.Button(new Rect(rect.x + pad, rect.yMax - row - pad, rect.width - pad * 2, row), "Назад", button))
+            if (ParkUI.ButtonAt(new Rect(rect.x + pad, rect.yMax - row - pad, rect.width - pad * 2, row), "Назад"))
             { CancelCapture(); close(); }
             Event e = Event.current;
             if (capturing >= 0 && e.type == EventType.MouseDown && e.button > 0)

@@ -69,14 +69,14 @@ namespace GameHackathon.Core
             {
                 ParkUI.Panel(new Rect(left - margin, top - margin, width + margin * 2, row * 6.2f + margin * 2));
                 if (ParkUI.ButtonAt(new Rect(left, top, width, row * .88f), "Продолжить", true)) { SetOpen(false); }
-                if (GUI.Button(new Rect(left, top + row, width, row), "Начать новую игру", ParkUI.Button))
+                if (ParkUI.ButtonAt(new Rect(left, top + row, width, row), "Начать новую игру"))
                 {
                     SetOpen(false);
                     new AdventureSave().Play();
                 }
-                if (GUI.Button(new Rect(left, top + row * 2.2f, width, row), "Настройки", ParkUI.Button)) { SettingsOpen = true; }
-                if (GUI.Button(new Rect(left, top + row * 3.4f, width, row), "Начальный экран", ParkUI.Button)) { Load("MainMenu"); }
-                if (GUI.Button(new Rect(left, top + row * 4.6f, width, row), "Выйти из игры", ParkUI.Button)) { Quit(); }
+                if (ParkUI.ButtonAt(new Rect(left, top + row * 2.2f, width, row), "Настройки")) { SettingsOpen = true; }
+                if (ParkUI.ButtonAt(new Rect(left, top + row * 3.4f, width, row), "Начальный экран")) { Load("MainMenu"); }
+                if (ParkUI.ButtonAt(new Rect(left, top + row * 4.6f, width, row), "Выйти из игры")) { Quit(); }
                 GUI.Label(new Rect(left, top + row * 5.7f, width, row * .5f), "Esc — продолжить", ParkUI.Body);
             }
             else
