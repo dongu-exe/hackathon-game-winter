@@ -120,3 +120,14 @@ for folder in ("Apartments", "Shops"):
     for path in (MODELS / folder).glob("*.bbmodel"):
         _, triangles = validate(path)
         print(path.stem, triangles, "triangles; interior hierarchy and export valid")
+
+
+for asset in json.loads((MODELS / "Details/catalog.json").read_text()):
+    path = MODELS / "Details" / (asset["id"] + ".bbmodel")
+    _, triangles = validate(path)
+    assert triangles == asset["triangles"], asset["id"]
+    for ext in (".obj", ".mtl"):
+        source = path.with_suffix(ext)
+        target = ROOT / "Assets/Art/Models/Details" / source.name
+        assert target.read_bytes() == source.read_bytes(), source
+    print(path.stem, triangles, "triangles; winter details and Unity export valid")

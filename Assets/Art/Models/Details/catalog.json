@@ -1,0 +1,94 @@
+[
+  {
+    "id": "donbass-arena-base",
+    "type": "scene details",
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "units": "metres",
+    "dimensionsMetres": [
+      275.675,
+      51.75,
+      264.838
+    ],
+    "triangles": 38432,
+    "source": "Original geometry. References and estimates in docs/research/winter-details.md",
+    "license": "CC0-1.0",
+    "files": [
+      "donbass-arena-base.bbmodel",
+      "donbass-arena-base.obj",
+      "donbass-arena-base.mtl"
+    ]
+  },
+  {
+    "id": "yugorsky-park",
+    "type": "scene details",
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "units": "metres",
+    "dimensionsMetres": [
+      93.48,
+      5.63,
+      58.655
+    ],
+    "triangles": 15888,
+    "source": "Original geometry. References and estimates in docs/research/winter-details.md",
+    "license": "CC0-1.0",
+    "files": [
+      "yugorsky-park.bbmodel",
+      "yugorsky-park.obj",
+      "yugorsky-park.mtl"
+    ]
+  },
+  {
+    "id": "circus-kosmos",
+    "type": "scene details",
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "units": "metres",
+    "dimensionsMetres": [
+      54.428,
+      18.83,
+      74.135
+    ],
+    "triangles": 14564,
+    "source": "Original geometry. References and estimates in docs/research/winter-details.md",
+    "license": "CC0-1.0",
+    "files": [
+      "circus-kosmos.bbmodel",
+      "circus-kosmos.obj",
+      "circus-kosmos.mtl"
+    ]
+  },
+  {
+    "id": "central-park",
+    "type": "scene details",
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "units": "metres",
+    "dimensionsMetres": [
+      158.613,
+      21.114,
+      133.315
+    ],
+    "triangles": 34952,
+    "source": "Original geometry. References and estimates in docs/research/winter-details.md",
+    "license": "CC0-1.0",
+    "files": [
+      "central-park.bbmodel",
+      "central-park.obj",
+      "central-park.mtl"
+    ]
+  }
+]

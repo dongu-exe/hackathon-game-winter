@@ -33,6 +33,15 @@ namespace GameHackathon.Core
             Cursor.lockState = CursorLockMode.None; Cursor.visible = true;
         }
 
+        public static void Quit()
+        {
+#if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying = false;
+#else
+            Application.Quit();
+#endif
+        }
+
         public void Load(string scene)
         {
             SetOpen(false); Time.timeScale = 1f;
@@ -58,7 +67,7 @@ namespace GameHackathon.Core
             float left = Screen.width - margin - width, top = Screen.height * .23f;
             if (!SettingsOpen)
             {
-                ParkUI.Panel(new Rect(left - margin, top - margin, width + margin * 2, row * 5 + margin * 2));
+                ParkUI.Panel(new Rect(left - margin, top - margin, width + margin * 2, row * 6.2f + margin * 2));
                 if (ParkUI.ButtonAt(new Rect(left, top, width, row * .88f), "Продолжить", true)) { SetOpen(false); }
                 if (GUI.Button(new Rect(left, top + row, width, row), "Начать новую игру", ParkUI.Button))
                 {
@@ -67,11 +76,13 @@ namespace GameHackathon.Core
                 }
                 if (GUI.Button(new Rect(left, top + row * 2.2f, width, row), "Настройки", ParkUI.Button)) { SettingsOpen = true; }
                 if (GUI.Button(new Rect(left, top + row * 3.4f, width, row), "Начальный экран", ParkUI.Button)) { Load("MainMenu"); }
-                GUI.Label(new Rect(left, top + row * 4.5f, width, row * .5f), "Esc — продолжить", ParkUI.Body);
+                if (GUI.Button(new Rect(left, top + row * 4.6f, width, row), "Выйти из игры", ParkUI.Button)) { Quit(); }
+                GUI.Label(new Rect(left, top + row * 5.7f, width, row * .5f), "Esc — продолжить", ParkUI.Body);
             }
             else
             {
-                GameSettings.Draw(new Rect(left - margin, Screen.height * .06f, width + margin * 2, Screen.height * .88f), () => SettingsOpen = false);
+                width = Mathf.Min(Screen.safeArea.width * .85f, Screen.height * .75f);
+                GameSettings.Draw(new Rect(Screen.safeArea.center.x - width * .5f, Screen.height * .06f, width, Screen.height * .88f), () => SettingsOpen = false);
             }
         }
     }

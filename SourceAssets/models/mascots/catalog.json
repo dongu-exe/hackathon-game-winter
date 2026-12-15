@@ -5,17 +5,17 @@
       "id": "mammoth",
       "type": "mammoth",
       "dimensionsMetres": [
-        2.138,
-        3.76,
-        5.595
+        2.146,
+        3.83,
+        5.596
       ],
       "pivot": [
         0,
         0,
         0
       ],
-      "triangles": 15728,
-      "heightMetres": 3.76,
+      "triangles": 20032,
+      "heightMetres": 3.83,
       "source": "Original generated mesh; reference notes in docs/research/mascots.md",
       "license": "CC0-1.0 geometry; Ugolyok character identity belongs to FC Shakhtar",
       "partsFolder": "mammoth/parts",

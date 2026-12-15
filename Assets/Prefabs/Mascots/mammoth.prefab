@@ -1746,22 +1746,6 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: d5fd398647636a6f481298487b2d7ae1, type: 2}
-    - target: {fileID: -7635826562936255635, guid: 8ab096d7c5cccdf1b81605545e8b94d9, type: 3}
-      propertyPath: 'm_Materials.Array.data[2]'
-      value: 
-      objectReference: {fileID: 2100000, guid: b642951378af9d0fe82e3a9d996aa67d, type: 2}
-    - target: {fileID: -7635826562936255635, guid: 8ab096d7c5cccdf1b81605545e8b94d9, type: 3}
-      propertyPath: 'm_Materials.Array.data[3]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 40137976085641566a5f18a25c2235fa, type: 2}
-    - target: {fileID: -7635826562936255635, guid: 8ab096d7c5cccdf1b81605545e8b94d9, type: 3}
-      propertyPath: 'm_Materials.Array.data[4]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 09842315457f7fc369f043f0961f7a47, type: 2}
-    - target: {fileID: -7635826562936255635, guid: 8ab096d7c5cccdf1b81605545e8b94d9, type: 3}
-      propertyPath: 'm_Materials.Array.data[5]'
-      value: 
-      objectReference: {fileID: 2100000, guid: d58fe524732ff42bf9d436ab55372337, type: 2}
     - target: {fileID: 919132149155446097, guid: 8ab096d7c5cccdf1b81605545e8b94d9, type: 3}
       propertyPath: m_Name
       value: EarL

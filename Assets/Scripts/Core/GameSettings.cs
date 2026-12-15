@@ -3,12 +3,12 @@ using UnityEngine;
 
 namespace GameHackathon.Core
 {
-    public enum GameAction { Forward, Backward, Left, Right, Sprint, Interact, Look, Hit, Continue }
+    public enum GameAction { Forward, Backward, Left, Right, Sprint, Interact, Hit, Continue }
 
     public static class GameSettings
     {
-        private static readonly KeyCode[] defaults = { KeyCode.W, KeyCode.S, KeyCode.A, KeyCode.D, KeyCode.LeftShift, KeyCode.E, KeyCode.Mouse1, KeyCode.Space, KeyCode.Return };
-        private static readonly string[] labels = { "Вперёд", "Назад", "Влево", "Вправо", "Бег", "Взаимодействие / осмотр", "Камера", "Попадание в зону", "Продолжить" };
+        private static readonly KeyCode[] defaults = { KeyCode.W, KeyCode.S, KeyCode.A, KeyCode.D, KeyCode.LeftShift, KeyCode.E, KeyCode.Space, KeyCode.Return };
+        private static readonly string[] labels = { "Вперёд", "Назад", "Влево", "Вправо", "Бег", "Взаимодействие / осмотр", "Попадание в зону", "Продолжить" };
         private static readonly KeyCode[] keys = (KeyCode[])defaults.Clone();
         private static Vector2 scroll;
         private static int capturing = -1;
@@ -78,8 +78,13 @@ namespace GameHackathon.Core
             var button = ParkUI.Button; button.fontSize = body.fontSize;
             GUI.Label(new Rect(rect.x, rect.y + pad * .3f, rect.width, row), "Настройки", ParkUI.Title);
             Rect view = new Rect(rect.x + pad, rect.y + row + pad, rect.width - pad * 2, rect.height - row * 2.4f - pad * 2);
-            scroll = GUI.BeginScrollView(view, scroll, new Rect(0, 0, view.width - 22, row * 18));
+
             float width = view.width - 28;
+            float Height(string label) => Mathf.Max(row, body.CalcHeight(new GUIContent(label), width * .56f) + row * .25f);
+            float y = row * 4.5f;
+            float contentHeight = y + row * 5.5f;
+            foreach (string label in labels) { contentHeight += Height(label); }
+            scroll = GUI.BeginScrollView(view, scroll, new Rect(0, 0, view.width - 22, contentHeight));
             GUI.Label(new Rect(0, 0, width, row), "Громкость: " + Mathf.RoundToInt(AudioListener.volume * 100) + "%", body);
             float volume = GUI.HorizontalSlider(new Rect(0, row, width, row * .4f), AudioListener.volume, 0, 1);
             GUI.Label(new Rect(0, row * 1.6f, width, row), "Яркость: " + Mathf.RoundToInt(Brightness * 100) + "%", body);
@@ -88,15 +93,18 @@ namespace GameHackathon.Core
             GUI.Label(new Rect(0, row * 3.2f, width, row), "Управление · Esc — отмена назначения", body);
             for (int i = 0; i < keys.Length; i++)
             {
-                float y = row * (4.3f + i);
-                GUI.Label(new Rect(0, y, width * .52f, row * .85f), labels[i], body);
-                if (GUI.Button(new Rect(width * .55f, y, width * .45f, row * .85f), capturing == i ? "Нажмите клавишу…" : KeyLabel((GameAction)i), button)) { capturing = i; }
+                float height = Height(labels[i]);
+                GUI.Label(new Rect(0, y, width * .56f, height), labels[i], body);
+                var key = new Rect(width * .58f, y + (height - row * .88f) * .5f, width * .42f, row * .88f);
+                if (GUI.Button(key, capturing == i ? "Нажмите клавишу…" : KeyLabel((GameAction)i), button)) { capturing = i; }
+                y += height;
             }
-            if (GUI.Button(new Rect(0, row * 13.7f, width, row), "Клавиши по умолчанию", button))
+            GUI.Label(new Rect(0, y, width, row), Application.isMobilePlatform ? "Камера — свайп" : "Камера — движение мыши", body);
+            if (GUI.Button(new Rect(0, y + row * 1.2f, width, row), "Клавиши по умолчанию", button))
             {
                 ResetBindings();
             }
-            GUI.Label(new Rect(0, row * 15, width, row * 2.5f), "Circus Waltz — Kevin MacLeod\nincompetech.com · CC BY 4.0", body);
+            GUI.Label(new Rect(0, y + row * 2.5f, width, row * 2.5f), "Circus Waltz — Kevin MacLeod\nincompetech.com · CC BY 4.0", body);
             GUI.EndScrollView();
             if (GUI.Button(new Rect(rect.x + pad, rect.yMax - row - pad, rect.width - pad * 2, row), "Назад", button))
             { CancelCapture(); close(); }

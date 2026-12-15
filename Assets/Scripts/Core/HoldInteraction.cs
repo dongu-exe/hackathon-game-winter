@@ -17,7 +17,7 @@ namespace GameHackathon.Core
 
         public float Progress => Mathf.Clamp01(held / Mathf.Max(.1f, holdSeconds));
         public virtual bool IsAvailable => true;
-        public bool IsNearby => player != null && IsAvailable
+        public bool IsNearby => player != null && player.enabled && IsAvailable
             && Vector3.Distance(player.transform.position, transform.position) <= radius;
 
         protected virtual void OnEnable() { if (!active.Contains(this)) { active.Add(this); } }

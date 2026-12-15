@@ -77,11 +77,7 @@ namespace GameHackathon.Core
                 if (ParkUI.ButtonAt(new Rect(left, top + .13f*h, w, .11f*h), "Настройки")) { ToggleSettings(); }
                 if (ParkUI.ButtonAt(new Rect(left, top + .26f*h, w, .11f*h), "Выход"))
                 {
-#if UNITY_EDITOR
-                    UnityEditor.EditorApplication.isPlaying = false;
-#else
-                    Application.Quit();
-#endif
+                    InGameMenu.Quit();
                 }
                 GUI.enabled = true;
             }

@@ -6,8 +6,7 @@ namespace GameHackathon.Core
     public sealed partial class Adventure
     {
         private static readonly string[] Route = {
-            "Европейское кольцо", "Кольцо «Море»", "Беседка влюблённых",
-            "Арка «Дракон»", "Арка «Виноград»", "Купить брелок"
+            "Кольцо «Море»", "Георгий Победоносец", "Биг-Бен", "Купить брелок"
         };
         private IExhibitGuide guide;
         private Collider pavement;
@@ -46,14 +45,14 @@ namespace GameHackathon.Core
             shop.weather = weather;
             door = shop.GetComponentInChildren<ShopDoor>();
             door.player = player;
-            door.automatic = save.chapter == 0;
+            door.automatic = true;
             previousStep = Position;
             child.transform.position = Position - player.transform.forward * 1.2f + player.transform.right * .82f;
         }
 
         private void NextExhibit()
         {
-            guide.Target = save.step < 5 ? Route[save.step] : null;
+            guide.Target = save.step < Route.Length - 1 ? Route[save.step] : null;
             target = guide.Target != null ? guide.FindFigure(guide.Target) : door.transform;
         }
 
@@ -72,16 +71,16 @@ namespace GameHackathon.Core
             bool paved = pavement.Raycast(new Ray(Position + Vector3.up*3, Vector3.down), out _, 7);
             if (shop.Inside)
             {
-                hint = save.step < 5 ? "Сначала покажите Варе пять экспонатов." : "Варя выбрала брелок со снежинкой.";
-                if (save.step == 5)
+                hint = save.step < Route.Length - 1 ? "Сначала покажите Варе три экспоната." : "Варя выбрала брелок со снежинкой.";
+                if (save.step == Route.Length - 1)
                 {
                     prompt = "Купить брелок";
                     if (pressed) { Win(); }
                 }
             }
             else if (!paved && !door.IsNearby) { hint = "Пожалуйста, вернитесь с газона на дорожку."; }
-            else if (save.step == 5) { hint = "Зайдите в парковую лавку за брелоком."; }
-            else { hint = save.step == 0 ? "Варя мечтает увидеть пять фигур. Откройте их истории." : null; }
+            else if (save.step == Route.Length - 1) { hint = "Зайдите в парковую лавку за брелоком."; }
+            else { hint = save.step == 0 ? "Варя мечтает увидеть три фигуры. Откройте их истории." : null; }
         }
 
         private void Follow()
@@ -122,12 +121,23 @@ namespace GameHackathon.Core
             if (back.sqrMagnitude > .001f) { actor.rotation = Quaternion.LookRotation(back); }
         }
 
-        private static readonly Vector3[] Stops = {
-            new Vector3(-16,0,-28.8f), new Vector3(-11,0,-53), new Vector3(14,0,-55),
-            new Vector3(20,0,-43), new Vector3(8,0,-30)
+        private static readonly Vector3[][] Trails = {
+            new[] { new Vector3(-16, 0, -28.8f) },
+            new[] { new Vector3(-20, 0, -34), new Vector3(-21, 0, -44), new Vector3(-31, 0, -45),
+                new Vector3(-31, 0, -54), new Vector3(-40, 0, -56), new Vector3(-41, 0, -60) },
+            new[] { new Vector3(-31, 0, -60), new Vector3(-20, 0, -54), new Vector3(-12, 0, -54),
+                new Vector3(-5, 0, -60), new Vector3(12, 0, -60), new Vector3(18, 0, -56) },
+            new[] { new Vector3(18, 0, -42), new Vector3(16, 0, -32), new Vector3(6, 0, -30),
+                new Vector3(0, 0, -25), new Vector3(0, 0, -12), new Vector3(-14, 0, -1) },
+            new[] { new Vector3(0, 0, -4), new Vector3(0, 0, -44), new Vector3(4, 0, -53),
+                new Vector3(17, 0, -54), new Vector3(27, 0, -60), new Vector3(41, 0, -60) }
         };
+        private static Vector3 Stop(int trail) => Trails[trail][^1];
+        private float FleeSpeed => 11 + 2 * save.trail;
+        private int waypoint;
         private MascotRig mammoth;
-        private float trailDistance, viewing;
+        private const float SearchDelay = 20f;
+        private float trailDistance, viewing, searchTime;
         private readonly List<GameObject> prints = new List<GameObject>();
         private bool running;
         private int printIndex;
@@ -151,16 +161,30 @@ namespace GameHackathon.Core
                 if (!mammoth || actor.transform.localScale.x < mammoth.transform.localScale.x) { mammoth = actor; }
             }
             mammoth.GetComponent<Collider>().enabled = false;
-            mammoth.transform.position = Ground(Stops[save.trail]);
-            if (save.step > 0)
+            mammoth.transform.position = Ground(Stop(save.trail));
+            if (save.trail == 0) { return; }
+            Vector3 from = Stop(save.trail - 1);
+            foreach (var next in Trails[save.trail])
             {
-                var from = Stops[(save.trail + Stops.Length - 1) % Stops.Length];
-                float length = Vector3.Distance(from, Stops[save.trail]);
-                for (float d = 0; d < length; d += .8f) { Print(Vector3.Lerp(from, Stops[save.trail], d/length)); }
+                LeaveTracks(from, next);
+                from = next;
             }
         }
 
-        private void Print(Vector3 point)
+        // Keep the stride length independent of frame rate, including at turns and on reload.
+        private void LeaveTracks(Vector3 from, Vector3 to)
+        {
+            Vector3 direction = (to - from).normalized;
+            float length = Vector3.Distance(from, to);
+            while (trailDistance < length)
+            {
+                Print(from + direction * trailDistance, direction);
+                trailDistance += .8f;
+            }
+            trailDistance -= length;
+        }
+
+        private void Print(Vector3 point, Vector3 direction)
         {
             if (printIndex == prints.Count)
             {
@@ -172,24 +196,32 @@ namespace GameHackathon.Core
                 prints.Add(mark);
             }
             var footprint = prints[printIndex++].transform;
-            Vector3 toward = Stops[save.trail] - point;
-            if (toward.sqrMagnitude < .001f) { toward = mammoth.transform.forward * -1; }
-            footprint.rotation = Quaternion.LookRotation(Vector3.ProjectOnPlane(toward, Vector3.up));
-            point += footprint.right * (printIndex % 2 == 0 ? .24f : -.24f);
-            footprint.position = Ground(point) + Vector3.up * .014f;
+            point += Vector3.Cross(Vector3.up, direction) * (printIndex % 2 == 0 ? .24f : -.24f);
+            if (Physics.Raycast(point + Vector3.up * 3, Vector3.down, out var hit, 6, ~(1 << 2), QueryTriggerInteraction.Ignore))
+            {
+                footprint.position = hit.point + hit.normal * .013f;
+                footprint.rotation = Quaternion.LookRotation(Vector3.ProjectOnPlane(direction, hit.normal), hit.normal);
+            }
+            else { footprint.SetPositionAndRotation(point, Quaternion.LookRotation(direction)); }
             footprint.gameObject.SetActive(true);
         }
 
         private void Flee()
         {
-            save.trail = (save.trail + 1) % Stops.Length;
+            if (save.trail == Trails.Length - 1) { return; }
+            save.trail++;
+            waypoint = 0;
             save.step = Mathf.Min(2, save.step + 1);
             foreach (var mark in prints) { mark.SetActive(false); }
             printIndex = 0;
             trailDistance = 0;
             running = true;
+            searchTime = 0;
+            target = null;
+            hint = null;
             mammoth.SetWalking(true);
-            Face(mammoth.transform, Stops[save.trail]);
+            mammoth.strideSpeed = 3.2f + save.trail * .3f;
+            Face(mammoth.transform, Trails[save.trail][0]);
             Checkpoint();
         }
 
@@ -205,23 +237,30 @@ namespace GameHackathon.Core
                 return;
             }
             Follow();
-            if (running)
+            float distance = FleeSpeed * Time.deltaTime;
+            while (running && distance > 0)
             {
-                Vector3 next = Stops[save.trail];
+                Vector3 next = Trails[save.trail][waypoint];
                 Vector3 previous = animal.position;
                 previous.y = 0;
-                Vector3 point = Vector3.MoveTowards(previous, next, 8 * Time.deltaTime);
+                Vector3 point = Vector3.MoveTowards(previous, next, distance);
+                var rotation = Quaternion.LookRotation(previous - next);
+                animal.rotation = Quaternion.RotateTowards(animal.rotation, rotation, 540 * Time.deltaTime);
                 animal.position = Ground(point);
-                trailDistance -= Vector3.Distance(point, previous);
-                if (trailDistance <= 0) { Print(point); trailDistance += .8f; }
-                running = point != next;
+                LeaveTracks(previous, point);
+                distance -= Vector3.Distance(point, previous);
+                if (point != next) { break; }
+                running = ++waypoint < Trails[save.trail].Length;
                 mammoth.SetWalking(running);
             }
 
             bool stocked = save.meat && save.candy;
-            target = save.step == 0 || stocked ? animal : null;
-            if (!stocked && (save.step > 1 || save.meat)) { target = door.transform; }
-            if (save.step == 0) { hint = "Алиса хочет рассмотреть маленького мамонта. Подойдите к нему."; }
+            searchTime += Time.deltaTime;
+            bool searching = !shop.Inside && searchTime < SearchDelay;
+            bool needShop = !stocked && (save.step > 1 || save.meat);
+            target = searching ? null : needShop ? door.transform : animal;
+            if (searching) { hint = null; }
+            else if (save.step == 0) { hint = "Алиса хочет рассмотреть маленького мамонта. Подойдите к нему."; }
             else if (stocked) { hint = "Отнесите мясо мамонтёнку, а конфеты Алисе."; }
             else if (save.step == 1 && !shop.Inside && !save.meat)
             {
@@ -229,7 +268,7 @@ namespace GameHackathon.Core
             }
             else
             {
-                hint = "Мамонтёнок снова убегает! Чем его приманить?\n" +
+                hint = "Загляните в лавку за угощением.\n" +
                     (save.meat ? "Мясо куплено" : "Мясо для мамонтёнка") + "   •   " +
                     (save.candy ? "Конфеты куплены" : "Конфеты для Алисы");
                 if (shop.Inside)
@@ -238,7 +277,7 @@ namespace GameHackathon.Core
                     if (pressed)
                     {
                         if (!save.meat) { save.meat = true; }
-                        else { save.candy = true; }
+                        else { save.candy = true; searchTime = 0; }
                         Checkpoint();
                     }
                 }
@@ -284,6 +323,7 @@ namespace GameHackathon.Core
 
         private void Dance()
         {
+            SetControls(false);
             target = null;
             marker.gameObject.SetActive(false);
             orbit.yaw = Quaternion.LookRotation(Vector3.ProjectOnPlane(Tree - Position, Vector3.up)).eulerAngles.y;

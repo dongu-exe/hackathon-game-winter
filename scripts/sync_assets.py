@@ -7,6 +7,16 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "SourceAssets" / "models"
 TARGET = ROOT / "Assets" / "Art" / "Models"
 
+def sync_details():
+    destination = TARGET / "Details"
+    destination.mkdir(parents=True, exist_ok=True)
+    for path in (SOURCE / "Details").iterdir():
+        if path.suffix in (".obj", ".mtl", ".json"):
+            shutil.copy2(path, destination / path.name)
+
+
+sync_details()
+
 for name in ("oak", "maple", "birch", "pine", "spruce"):
     for extension in ("obj", "mtl"):
         shutil.copy2(SOURCE / "trees" / f"{name}.{extension}", TARGET / "Trees")
@@ -52,7 +62,7 @@ for path in (SOURCE / "mascots").rglob("*"):
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(path, target)
 
-for folder in ("Apartments", "Shops"):
+for folder in ("Shops",):
     destination = TARGET / folder
     destination.mkdir(parents=True, exist_ok=True)
     for path in (SOURCE / folder).glob("*"):

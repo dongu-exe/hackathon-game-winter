@@ -8,7 +8,9 @@ namespace GameHackathon.Core
         private Transform ball;
         private Vector3 catchPosition;
         private float savedAt;
-        private float aim, keeper, kickTime;
+        private const float BallRadius = .11f, FlightEnd = .56f;
+        private float aim, aimHeight, keeper, kickTime, aimTime, guardTime, guardPhase, verticalTime;
+        private bool verticalAim;
         private bool kicking, blocked, wide;
         private string verdict;
         private MascotGoalkeeper goalkeeper;
@@ -35,7 +37,7 @@ namespace GameHackathon.Core
             }
             goalkeeper.TakeControl();
             ball = Prize(1, Spot).transform;
-            ball.localScale = Vector3.one * .11f;
+            ball.localScale = Vector3.one * BallRadius;
             child.enabled = false;
             child.transform.SetPositionAndRotation(new Vector3(41.08f,.075f,-.22f), Quaternion.Euler(0,-90,0));
             CameraAt(new Vector3(35.2f, 2.15f, 1.25f), new Vector3(50, .4f, 0), 34);
@@ -48,7 +50,10 @@ namespace GameHackathon.Core
             verdict = null;
             ball.position = Spot;
             child.legs[1].localRotation = Quaternion.identity;
-            goalkeeper.Guard(0, aim, clock);
+            verticalAim = false;
+            aimHeight = 1.25f;
+            verticalTime = 0;
+            goalkeeper.Guard(keeper, aim, guardTime);
             hint = null;
         }
 
@@ -70,52 +75,77 @@ namespace GameHackathon.Core
                     }
                     return;
                 }
-                prompt = "Ударить";
+                prompt = verticalAim ? "Ударить" : "Выбрать сторону";
                 if (!pressed)
                 {
-                    aim = 3.9f * Mathf.Sin(clock * AimSpeed);
-                    keeper = 1.25f * Mathf.Sin(clock * KeeperSpeed + 1) + .15f * Mathf.Sin(clock * 3.2f);
-                    goalkeeper.Guard(keeper, aim, clock);
+                    if (verticalAim)
+                    {
+                        verticalTime += Time.deltaTime;
+                        aimHeight = 1.43f + 1.25f * Mathf.Sin(verticalTime * AimSpeed * 1.45f);
+                    }
+                    else
+                    {
+                        aimTime += Time.deltaTime * AimSpeed;
+                        aim = 3.9f * Mathf.Sin(aimTime);
+                    }
+                    guardTime += Time.deltaTime;
+                    guardPhase += Time.deltaTime * KeeperSpeed;
+                    keeper = 1.25f * Mathf.Sin(guardPhase) + .15f * Mathf.Sin(guardTime * 4.1f);
+                    goalkeeper.Guard(keeper, aim, guardTime);
                     return;
                 }
+                if (!verticalAim) { verticalAim = true; return; }
                 kicking = true;
                 kickTime = 0;
                 hint = null;
-                wide = Mathf.Abs(aim) > 3.49f;
+                // Inside edges of the posts and crossbar, allowing for the full ball.
+                wide = Mathf.Abs(aim) > 3.60f - BallRadius || aimHeight > 2.45f - BallRadius;
                 blocked = false;
             }
-            kickTime += Time.deltaTime;
-            float flight = Mathf.Clamp01((kickTime - .12f)/.44f);
-            float leg = Mathf.Sin(Mathf.Clamp01(kickTime/.36f)*Mathf.PI);
-            child.legs[1].localRotation = Quaternion.Euler(leg*65, 0, 0);
-            goalkeeper.Dive(keeper, aim, kickTime);
-            if (!blocked)
+            float nextTime = kickTime + Time.deltaTime;
+            while (kickTime < FlightEnd && kickTime < nextTime)
             {
-                var destination = new Vector3(52.65f, 1.05f, aim);
-                Vector3 next = Vector3.Lerp(Spot, destination, flight) + Vector3.up * (1.9f * flight * (1 - flight));
-                if (goalkeeper.TrySave(ball.position, next, .11f, out catchPosition))
-                { blocked = true; savedAt = kickTime; }
+                kickTime = Mathf.Min(Mathf.Min(kickTime + 1f / 120, FlightEnd), nextTime);
+                goalkeeper.RememberPose();
+                goalkeeper.Dive(keeper, aim, kickTime, aimHeight);
+                if (blocked || kickTime <= .12f) { continue; }
+                float t = Mathf.Clamp01((kickTime - .12f) / (FlightEnd - .12f));
+                Vector3 goal = new Vector3(52.62f, Mathf.Max(Spot.y, aimHeight), aim);
+                Vector3 next = Vector3.Lerp(Spot, goal, t) + Vector3.up * (1.45f * t * (1 - t));
+                if (goalkeeper.TrySave(ball.position, next, BallRadius, out catchPosition))
+                {
+                    blocked = true;
+                    savedAt = kickTime;
+                }
                 else { ball.position = next; }
             }
+            kickTime = nextTime;
+            float leg = Mathf.Sin(Mathf.Clamp01(kickTime / .36f) * Mathf.PI);
+            child.legs[1].localRotation = Quaternion.Euler(leg * 65, 0, 0);
+            if (kickTime > FlightEnd) { goalkeeper.Dive(keeper, aim, kickTime, aimHeight); }
+            ball.Rotate(Vector3.forward, -900 * Time.deltaTime, Space.World);
             if (blocked)
             {
                 float bounce = kickTime - savedAt;
-                ball.position = catchPosition + new Vector3(-3 * bounce, -.8f * bounce * bounce, .35f * Mathf.Sign(aim) * bounce);
-                if (ball.position.y < .12f) { ball.position = new Vector3(ball.position.x, .12f, ball.position.z); }
+                Vector3 rebound = catchPosition + new Vector3(-4 * bounce, -3 * bounce * bounce, Mathf.Sign(aim) * bounce);
+                rebound.y = Mathf.Max(Spot.y, rebound.y);
+                ball.position = rebound;
             }
-            ball.Rotate(Vector3.forward, -900 * Time.deltaTime, Space.World);
-            if (flight < 1) { return; }
+            if (kickTime < FlightEnd) { return; }
             if (verdict == null)
             {
-                verdict = wide ? "Мимо!" : blocked ? "Уголёк отбил!" : "Гол!";
+                verdict = blocked ? "Уголёк отбил!" : wide ? "Мимо!" : "Гол!";
                 save.step++;
                 if (!blocked && !wide) { save.goals++; }
                 Checkpoint();
             }
-            float t = Mathf.Clamp01((kickTime-.56f)/.7f);
-            if (!blocked) { ball.position += new Vector3(1.55f, -.88f * t, .22f * aim) * t; }
-            if (kickTime < 1.6f) { return; }
-            Ready();
+            if (!blocked)
+            {
+                float t = Mathf.Clamp01((kickTime - FlightEnd) / .64f);
+                float y = Mathf.Lerp(Mathf.Max(Spot.y, aimHeight), Spot.y, t * t);
+                ball.position = new Vector3(52.62f + (wide ? 5 : 1.66f) * (2 - t) * t, y, aim);
+            }
+            if (kickTime >= 1.65f) { Ready(); }
         }
 
         private void PenaltyUI(float top)
@@ -125,13 +155,19 @@ namespace GameHackathon.Core
             ParkUI.Panel(rect);
             GUI.Label(rect, verdict ?? $"Удары   {save.step} / 5       Голы   {save.goals}", ParkUI.Title);
             if (kicking || save.step == 5) { return; }
-            var rules = new Rect(Screen.safeArea.xMax - .43f*h, top, .40f*h, .136f*h);
+            var rules = new Rect(Screen.safeArea.xMax - .48f*h, top, .46f*h, .15f*h);
             ParkUI.Panel(rules);
-            GUI.Label(rules, "Миша бьёт пенальти.\nЗабейте 3 гола из 5. Бейте в свободный угол.", ParkUI.Body);
-            var spot = view.WorldToScreenPoint(new Vector3(52.5f, 1.05f, aim));
+            GUI.Label(rules, verticalAim ? "Выберите высоту\nи ударьте!" : "Сначала направление,\nзатем высота. 3 гола из 5.", ParkUI.Body);
+            var spot = view.WorldToScreenPoint(new Vector3(52.5f, Mathf.Max(Spot.y, aimHeight), aim));
             var center = new Vector2(spot.x, Screen.height - spot.y);
+            if (verticalAim)
+            {
+                float topBar = h - view.WorldToScreenPoint(new Vector3(52.5f, 2.45f, aim)).y;
+                float bottom = h - view.WorldToScreenPoint(new Vector3(52.5f, .07f, aim)).y;
+                ParkUI.Fill(new Rect(center.x - 1, topBar, 2, bottom - topBar), Color.white);
+            }
             float r = h*.023f;
-            ParkUI.Fill(new Rect(center.x-r, center.y-r, r*2, r*2), Mathf.Abs(aim) > 3.49f ? new Color(.9f,.2f,.15f) : new Color(.3f,.9f,.45f), r);
+            ParkUI.Fill(new Rect(center.x-r, center.y-r, r*2, r*2), (Mathf.Abs(aim) > 3.49f || aimHeight > 2.45f - BallRadius) ? new Color(.9f,.2f,.15f) : new Color(.3f,.9f,.45f), r);
             ParkUI.Fill(new Rect(center.x-r*.45f, center.y-r*.45f, r*.9f, r*.9f), ParkUI.PanelColor, r);
         }
 
@@ -139,6 +175,8 @@ namespace GameHackathon.Core
         private float Pass => Mathf.Lerp(1.8f, 1.05f, Mathf.Clamp01(elapsed / CircusDuration));
         private float ZoneRadius => Mathf.Lerp(.18f, .12f, Mathf.Clamp01(elapsed / CircusDuration));
         private readonly Transform[] clubs = new Transform[3];
+        private readonly Transform[] hands = new Transform[2], elbows = new Transform[2];
+        private readonly Quaternion[] missedRotation = new Quaternion[3];
         private readonly Vector3[] missedAt = new Vector3[3];
         private bool juggling, caught;
         private float elapsed, dropTime, catchTime, cursorPhase, targetPhase, zone = .55f;
@@ -148,10 +186,10 @@ namespace GameHackathon.Core
 
         private void StartCircus()
         {
-            player.Teleport(new Vector3(3.7f, .22f, 2.7f), Quaternion.Euler(0,225,0));
+            player.Teleport(new Vector3(6.6f, .22f, -1.4f), Quaternion.Euler(0,225,0));
             var show = FindAnyObjectByType<CircusShow>();
             show.Refresh(0);
-            CameraAt(new Vector3(0, 1.6f, -4.4f), new Vector3(0, 1.41f, 0), 46);
+            CameraAt(new Vector3(0, 1.6f, -4.85f), new Vector3(0, 1.41f, 0), 46);
             child.transform.SetPositionAndRotation(new Vector3(0,.22f,0), Quaternion.identity);
             child.enabled = false;
             foreach (var actor in show.interior.GetComponentsInChildren<MascotRig>())
@@ -165,10 +203,24 @@ namespace GameHackathon.Core
                     red.SetColor("_EmissionColor", new Color(.38f,0,0));
                     nose.GetComponent<Renderer>().SetPropertyBlock(red);
                 }
-                else if (actor.actorId == "dog")
+                else
                 {
-                    actor.transform.position = new Vector3(Mathf.Sign(actor.transform.position.x)*2.7f,.22f,1.8f);
+                    float side = Mathf.Sign(actor.transform.position.x);
+                    Vector3 spot = actor.actorId switch
+                    {
+                        "elephant" => new Vector3(side * 4.3f, .22f, 4.35f),
+                        "tiger" => new Vector3(side * 3.52f, .22f, 1.04f),
+                        "dog" => new Vector3(side * 1.72f, .22f, -.65f),
+                        _ => actor.transform.position
+                    };
+                    actor.transform.SetPositionAndRotation(spot, Quaternion.Euler(0, side * 19, 0));
                 }
+            }
+            for (int i = 0; i < 2; i++)
+            {
+                string side = child.arms[i].localPosition.x < 0 ? "L" : "R";
+                elbows[i] = child.arms[i].Find("Forearm" + side);
+                hands[i] = elbows[i].Find("Hand" + side);
             }
             for (int i = 0; i < clubs.Length; i++)
             {
@@ -178,14 +230,18 @@ namespace GameHackathon.Core
                 item.localPosition = Vector3.down*.235f;
                 clubs[i].position = new Vector3((i-1)*.29f,.47f,-.47f);
             }
-            hint = "Клоун предлагает Дане жонглировать. Ловите по разу на каждом проходе шкалы. Цель — 20 секунд. Зона сужается, указатель ускоряется.";
+            hint = "Клоун предлагает Дане жонглировать. Нажимайте в зелёной зоне 20 секунд.";
         }
 
         private void Miss()
         {
             juggling = false;
             dropTime = 1.3f;
-            for (int i = 0; i < clubs.Length; i++) { missedAt[i] = clubs[i].position; }
+            for (int i = 0; i < clubs.Length; i++)
+            {
+                missedAt[i] = clubs[i].position;
+                missedRotation[i] = clubs[i].rotation;
+            }
             hint = "Кегли упали! Попробуйте ещё раз.";
             elapsed = 0;
         }
@@ -201,7 +257,7 @@ namespace GameHackathon.Core
                 {
                     Vector3 floor = new Vector3((i-1)*.57f,.285f,-.61f);
                     clubs[i].position = Vector3.Lerp(missedAt[i], floor, t*t);
-                    clubs[i].rotation = Quaternion.Euler(0,i*31,90*t);
+                    clubs[i].rotation = Quaternion.Slerp(missedRotation[i], Quaternion.Euler(0, i*31, 90), t);
                 }
                 return;
             }
@@ -239,21 +295,33 @@ namespace GameHackathon.Core
             if (cursorPhase > targetPhase + ZoneRadius) { Miss(); return; }
             if (elapsed-catchTime > .18f) { caught = false; }
             prompt = "Поймать";
-            float beat = Mathf.Repeat(cursorPhase, 1);
-            float lift = Mathf.Max(0, 1 - (elapsed-catchTime)*4);
+            AnimateClubs();
+        }
+
+        private void AnimateClubs()
+        {
+            // Integrate the increasing tempo independently of hits and pointer reversals.
+            float cycle = elapsed * (.86f + .006f * elapsed);
+            for (int i = 0; i < 2; i++)
+            {
+                float swing = Mathf.Cos((cycle * 3 + i) * Mathf.PI);
+                float side = Mathf.Sign(child.arms[i].localPosition.x);
+                child.arms[i].localRotation = Quaternion.Euler(40 + swing * 11, 0, side * (11 - swing * 8));
+                elbows[i].localRotation = Quaternion.Euler(54 + swing * 12, 0, 0);
+                hands[i].localRotation = Quaternion.Euler(12 + swing * 17, 0, 0);
+            }
+            child.head.localRotation = Quaternion.Euler(13, 12 * Mathf.Sin(cycle * 3 * Mathf.PI), 0);
             for (int i = 0; i < clubs.Length; i++)
             {
-                float t = pass + beat + (i+.5f)/3;
-                float arc = Mathf.Repeat(t, 1);
-                float side = (Mathf.FloorToInt(t)+i)%2 == 0 ? 1 : -1;
-                clubs[i].position = new Vector3(side*Mathf.Lerp(-.39f,.39f,arc),
-                    1.29f + 5.4f*arc*(1-arc) + lift*.04f, -.36f - i*.075f);
-                clubs[i].rotation = Quaternion.Euler(0,0,side * (360*arc - 12));
-            }
-            for (int i = 0; i < child.arms.Length; i++)
-            {
-                float swing = Mathf.Sin((pass + beat)*3*Mathf.PI + i*Mathf.PI);
-                child.arms[i].localRotation = Quaternion.Euler(81 + swing*14 + lift*17, 0, 0);
+                float phase = cycle + i / 3f;
+                float arc = Mathf.Repeat(phase, 1);
+                int source = (Mathf.FloorToInt(phase) + i) % 2;
+                float side = source == 0 ? 1 : -1;
+                Vector3 grip = Vector3.Lerp(hands[source].position, hands[1 - source].position, arc);
+                float parabola = 4 * arc * (1 - arc);
+                float depth = .135f * Mathf.Sin(arc * Mathf.PI * 2);
+                Vector3 center = grip + new Vector3(0, .13f + 1.34f * parabola, -.05f - .19f * parabola + depth);
+                clubs[i].SetPositionAndRotation(center, Quaternion.Euler(0, 0, side * 360 * arc));
             }
         }
 
@@ -263,12 +331,32 @@ namespace GameHackathon.Core
             var box = new Rect(Screen.width*.5f-h*.17f, top, h*.34f, .095f*h);
             ParkUI.Panel(box);
             GUI.Label(box, $"{Mathf.FloorToInt(elapsed)} / 20 с", ParkUI.Title);
-            float x = Screen.safeArea.xMax - h*.19f, length = h*.55f;
-            ParkUI.Panel(new Rect(x - h*.035f, h*.17f, h*.15f, h*.66f));
-            ParkUI.Fill(new Rect(x, h*.225f, h*.08f, length), new Color(.22f,.32f,.41f), h*.02f);
-            ParkUI.Fill(new Rect(x, h*.225f + (1-Zone-ZoneRadius)*length, h*.08f, ZoneRadius*2*length),
-                new Color(.16f,.81f,.51f), h*.012f);
-            ParkUI.Fill(new Rect(x-h*.024f, h*.214f+(1-Cursor)*length, h*.128f, h*.022f), ParkUI.Gold);
+            float x = Screen.safeArea.xMax - h * .12f, length = h * .51f, bottom = h * .727f;
+            float y = bottom - Cursor * length;
+            float radius = ZoneRadius * length;
+            ParkUI.Panel(new Rect(x - h*.085f, h*.14f, h*.17f, h*.665f));
+            ParkUI.Fill(new Rect(x - h*.035f, bottom-length, h*.07f, length), new Color(.16f,.25f,.31f), h*.02f);
+            for (int i = 0; i <= 10; i++)
+            {
+                float tick = h * (i % 5 == 0 ? .022f : .011f);
+                foreach (int side in Sides)
+                {
+                    float edge = x + side * h * .044f;
+                    ParkUI.Fill(new Rect(edge - (side < 0 ? tick : 0), bottom - i * length / 10, tick, h*.003f), Color.gray);
+                }
+            }
+            var window = new Rect(x - h*.039f, bottom - Zone*length - radius, h*.078f, radius*2);
+            ParkUI.Fill(window, new Color(.12f,.79f,.54f), h*.012f);
+            float bar = h * .014f;
+            ParkUI.Fill(new Rect(x-h*.069f, y-bar, h*.138f, bar*2), ParkUI.PanelColor, bar);
+            ParkUI.Fill(new Rect(x-h*.065f, y-bar*.68f, h*.13f, bar*1.36f), ParkUI.Gold, bar);
+            bool rising = Mathf.Repeat(cursorPhase, 2) < 1;
+            var arrow = new Rect(x - h*.014f, (rising ? .152f : .744f)*h, h*.028f, h*.042f);
+            var matrix = GUI.matrix;
+            if (!rising) { GUIUtility.RotateAroundPivot(180, arrow.center); }
+            GUI.DrawTexture(arrow, CompassArrow);
+            GUI.matrix = matrix;
+            ParkUI.Fill(new Rect(box.x + .02f*h, box.yMax - .012f*h, (box.width - .04f*h) * elapsed / CircusDuration, .005f*h), ParkUI.Gold);
             if (caught && juggling) { GUI.Label(new Rect(box.x, box.yMax, box.width, h*.06f), "Поймано!", ParkUI.Title); }
         }
     }
