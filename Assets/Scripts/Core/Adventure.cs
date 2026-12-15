@@ -111,6 +111,12 @@ namespace GameHackathon.Core
             ShowPrize(true);
         }
 
+        public void BeginCircusPerformance()
+        {
+            if (save == null || save.chapter != 3 || !waitingForGame) { return; }
+            waitingForGame = false; SetControls(false); StartCircus();
+        }
+
         private void Update()
         {
             if (loading || InGameMenu.IsOpen || save == null || AdventureSave.Current != save) { return; }

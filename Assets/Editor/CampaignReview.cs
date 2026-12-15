@@ -257,9 +257,12 @@ namespace GameHackathon.Editor
             if (Quaternion.Angle(aim,show.spotlights[0].rotation) < 3) { throw new Exception("Spotlight not animated"); }
             Camera.main.transform.position = new Vector3(0,10.5f,-19.5f); Camera.main.transform.LookAt(new Vector3(0,4,0));
             CaptureCurrentView("docs/previews/circus-kosmos-auditorium-unity.png");
-            var exit = UnityEngine.Object.FindObjectsByType<InteriorDoor>().First(x => !x.enterIndoor && x.transform.position.z > -15);
-            player.Teleport(exit.transform.position,Quaternion.identity); exit.Advance(true,1.3f); show.Refresh(1);
-            if (snow.IsIndoor || show.interior.activeSelf || show.music.isPlaying) { throw new Exception("E exit from circus failed"); }
+            if (UnityEngine.Object.FindObjectsByType<InteriorDoor>().Any(x => !x.enterIndoor))
+            { throw new Exception("Circus exit interaction must be removed"); }
+            var fountain = UnityEngine.Object.FindAnyObjectByType<FountainMotion>();
+            fountain.Animate(0); float height = fountain.jets[0].localScale.y; fountain.Animate(1);
+            if (Mathf.Abs(height - fountain.jets[0].localScale.y) < .1f) { throw new Exception("Fountain jets do not move"); }
+
         }
     }
 }

@@ -18,6 +18,7 @@ namespace GameHackathon.Core
             player.Teleport(destination, Quaternion.Euler(0f, destinationYaw, 0f));
             followCamera.yaw = destinationYaw;
             followCamera.Place();
+            if (enterIndoor && show != null) { FindAnyObjectByType<Adventure>()?.BeginCircusPerformance(); }
         }
     }
 }

@@ -192,11 +192,11 @@ def pavilion(model, name, x, z, width, depth, toilet=False):
                    (.08, 3.3, .1), 'cp_wood_worn')
 
 
-def fountain(model, x, z, radius):
+def fountain(model, x, z, radius, animated=False):
     model.group('Winter fountain and raised stone rim')
     cylinder(model, 'Fountain pedestal', (x, .04, z), (x, .4, z), radius + .5, 'cp_concrete', 48)
     disc(model, 'Water surface', (x, .42, z), radius, radius, 'cp_water', 48)
-    for i in range(12):
+    for i in range(0 if animated else 12):
         a = i * math.tau / 12
         cylinder(model, 'Coloured fountain jet', (x + radius * .55 * math.cos(a), .43,
                  z + radius * .55 * math.sin(a)), (x + radius * .55 * math.cos(a), 1.6 + i % 3 * .3,
@@ -560,7 +560,7 @@ def circus():
     for z in (-75, -41, 49): path(park, 0, z, 175, 5)
     for x in (-56, 56): path(park, x, 0, 5, 150)
     data = layout_common(95, 694)
-    for x in (-18, 18): data['waterBodies'].append(fountain(park, x, -53, 5))
+    for x in (-18, 18): data['waterBodies'].append(fountain(park, x, -53, 5, animated=True))
     for x in (-45, 45):
         for z in (-65, -42, -13, 21, 49): data['benches'].append({'x': x, 'z': z, 'yaw': 90 if x < 0 else -90})
     for x in (-35, 35, -64, 64):

@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9d9a09054b798b824b27f4f92ed25ffa, type: 3}
   m_Name: CircusKosmosMusic
   m_EditorClassIdentifier: GameHackathon.Core::GameHackathon.Core.LocationMusicSettings
-  instrumental: {fileID: 8300000, guid: 251ce202712e179a3a0e1a1350f9ad50, type: 3}
+  instrumental: {fileID: 8300000, guid: 73eb4fdf65f84fe8aaca75600186099f, type: 3}
   volume: 0.08
   loop: 1

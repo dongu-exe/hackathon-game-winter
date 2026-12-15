@@ -96,7 +96,7 @@ namespace GameHackathon.Core
             {
                 ResetBindings();
             }
-            GUI.Label(new Rect(0, row * 15, width, row * 2.5f), "Super Circus — Kevin MacLeod\nincompetech.com · CC BY 4.0", body);
+            GUI.Label(new Rect(0, row * 15, width, row * 2.5f), "Circus Waltz — Kevin MacLeod\nincompetech.com · CC BY 4.0", body);
             GUI.EndScrollView();
             if (GUI.Button(new Rect(rect.x + pad, rect.yMax - row - pad, rect.width - pad * 2, row), "Назад", button))
             { CancelCapture(); close(); }
