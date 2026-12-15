@@ -76,17 +76,17 @@ namespace GameHackathon.Core
 
         public void Dive(float lateral, float target, float elapsed)
         {
-            float reach = Mathf.Clamp(target - lateral, -1.5f, 1.5f), side = Mathf.Abs(reach) < .15f ? 0 : Mathf.Sign(reach);
+            float reach = Mathf.Clamp(target - lateral, -.95f, .95f), side = Mathf.Abs(reach) < .15f ? 0 : Mathf.Sign(reach);
             float sideways = Mathf.Clamp01(Mathf.Abs(reach) / .7f);
-            float flight = Mathf.Clamp01((elapsed - .12f) / .56f);
+            float flight = Mathf.Clamp01((elapsed - .18f) / .7f);
             float launch = Mathf.SmoothStep(0, 1, flight);
             float recover = Mathf.SmoothStep(0, 1, Mathf.Clamp01((elapsed - .93f) / .64f));
             float stretch = Mathf.Sin(flight * Mathf.PI * .5f) * (1 - recover);
             float height = 4 * Mathf.Lerp(.18f, .72f, sideways) * flight * (1 - flight);
-            IsAirborne = elapsed > .12f && elapsed < .68f;
+            IsAirborne = elapsed > .18f && elapsed < .88f;
             transform.SetPositionAndRotation(new Vector3(52 - .22f * launch, .08f + height, lateral + reach * launch),
-                Quaternion.Euler(0, 90, side * stretch * sideways * 67));
-            float crouch = elapsed < .12f ? Mathf.Sin(elapsed / .12f * Mathf.PI) * .15f : .07f * recover;
+                Quaternion.Euler(0, 90, side * stretch * sideways * 60));
+            float crouch = elapsed < .18f ? Mathf.Sin(elapsed / .18f * Mathf.PI) * .15f : .07f * recover;
             body.localPosition = bodyRest - Vector3.up * crouch;
             Joint(0, new Vector3(-28 - 72 * stretch, 0, -42 - 40 * stretch));
             Joint(1, new Vector3(-28 - 72 * stretch, 0, 42 + 40 * stretch));

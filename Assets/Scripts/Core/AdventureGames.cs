@@ -12,8 +12,8 @@ namespace GameHackathon.Core
         private bool kicking, blocked, wide;
         private string verdict;
         private MascotGoalkeeper goalkeeper;
-        private float AimSpeed => Mathf.Lerp(2.75f, 3.55f, Mathf.Clamp01(save.step / 4f));
-        private float KeeperSpeed => Mathf.Lerp(3.1f, 3.8f, Mathf.Clamp01(save.step / 4f));
+        private float AimSpeed => Mathf.Lerp(1.15f, 1.65f, Mathf.Clamp01(save.step / 4f));
+        private float KeeperSpeed => Mathf.Lerp(1.5f, 2.1f, Mathf.Clamp01(save.step / 4f));
 
         private void CameraAt(Vector3 from, Vector3 to, float fov)
         {
@@ -54,6 +54,7 @@ namespace GameHackathon.Core
 
         private void Penalties(bool pressed)
         {
+            child.Pose(clock);
             if (!kicking)
             {
                 if (save.step == 5)
@@ -72,8 +73,8 @@ namespace GameHackathon.Core
                 prompt = "Ударить";
                 if (!pressed)
                 {
-                    aim = 4.06f * Mathf.Sin(clock * AimSpeed);
-                    keeper = 1.9f * Mathf.Sin(clock * KeeperSpeed + 1) + .28f * Mathf.Sin(clock * 5.2f);
+                    aim = 3.9f * Mathf.Sin(clock * AimSpeed);
+                    keeper = 1.25f * Mathf.Sin(clock * KeeperSpeed + 1) + .15f * Mathf.Sin(clock * 3.2f);
                     goalkeeper.Guard(keeper, aim, clock);
                     return;
                 }
@@ -126,17 +127,17 @@ namespace GameHackathon.Core
             if (kicking || save.step == 5) { return; }
             var rules = new Rect(Screen.safeArea.xMax - .43f*h, top, .40f*h, .136f*h);
             ParkUI.Panel(rules);
-            GUI.Label(rules, "Миша бьёт пенальти.\nЗабейте 3 гола из 5.", ParkUI.Body);
+            GUI.Label(rules, "Миша бьёт пенальти.\nЗабейте 3 гола из 5. Бейте в свободный угол.", ParkUI.Body);
             var spot = view.WorldToScreenPoint(new Vector3(52.5f, 1.05f, aim));
             var center = new Vector2(spot.x, Screen.height - spot.y);
             float r = h*.023f;
-            ParkUI.Fill(new Rect(center.x-r, center.y-r, r*2, r*2), ParkUI.Gold, r);
+            ParkUI.Fill(new Rect(center.x-r, center.y-r, r*2, r*2), Mathf.Abs(aim) > 3.49f ? new Color(.9f,.2f,.15f) : new Color(.3f,.9f,.45f), r);
             ParkUI.Fill(new Rect(center.x-r*.45f, center.y-r*.45f, r*.9f, r*.9f), ParkUI.PanelColor, r);
         }
 
         private const float CircusDuration = 20f;
-        private float Pass => Mathf.Lerp(1.8f, .65f, Mathf.Clamp01(elapsed / CircusDuration));
-        private float ZoneRadius => Mathf.Lerp(.15f, .045f, Mathf.Clamp01(elapsed / CircusDuration));
+        private float Pass => Mathf.Lerp(1.8f, 1.05f, Mathf.Clamp01(elapsed / CircusDuration));
+        private float ZoneRadius => Mathf.Lerp(.18f, .12f, Mathf.Clamp01(elapsed / CircusDuration));
         private readonly Transform[] clubs = new Transform[3];
         private readonly Vector3[] missedAt = new Vector3[3];
         private bool juggling, caught;
@@ -191,6 +192,7 @@ namespace GameHackathon.Core
 
         private void Juggle(bool pressed)
         {
+            child.Pose(clock);
             if (dropTime > 0)
             {
                 dropTime -= Time.deltaTime;
@@ -225,7 +227,7 @@ namespace GameHackathon.Core
                 if (Mathf.Abs(zone - previous) < .22f) { zone = previous < .5f ? .8f : .2f; }
                 int leg = Mathf.FloorToInt(cursorPhase);
                 targetPhase = leg + (leg % 2 == 0 ? zone : 1-zone);
-                if (targetPhase <= cursorPhase + .16f)
+                while (targetPhase <= cursorPhase + .45f / Pass + ZoneRadius)
                 {
                     leg++;
                     targetPhase = leg + (leg % 2 == 0 ? zone : 1-zone);
@@ -233,8 +235,8 @@ namespace GameHackathon.Core
             }
             cursorPhase += Time.deltaTime / Pass;
             elapsed += Time.deltaTime;
-            if (cursorPhase > targetPhase + ZoneRadius) { Miss(); return; }
             if (elapsed >= CircusDuration) { Win(); return; }
+            if (cursorPhase > targetPhase + ZoneRadius) { Miss(); return; }
             if (elapsed-catchTime > .18f) { caught = false; }
             prompt = "Поймать";
             float beat = Mathf.Repeat(cursorPhase, 1);

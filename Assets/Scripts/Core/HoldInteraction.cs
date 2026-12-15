@@ -38,7 +38,7 @@ namespace GameHackathon.Core
 
         protected virtual void Update()
         {
-            if (InGameMenu.IsOpen) { held = 0f; pointerHeld = false; return; }
+            if (SceneTransition.IsRunning || InGameMenu.IsOpen) { held = 0f; pointerHeld = false; return; }
             bool pressed = GameSettings.Held(GameAction.Interact) || pointerHeld;
             if (!pressed) { waitForRelease = false; }
             Advance(pressed && !waitForRelease && Nearest() == this, Time.deltaTime);

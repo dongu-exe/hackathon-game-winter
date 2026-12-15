@@ -33,7 +33,7 @@ namespace GameHackathon.Core
 
         private void Update()
         {
-            if (InGameMenu.IsOpen) { return; }
+            if (SceneTransition.IsRunning || InGameMenu.IsOpen) { return; }
             Vector2 input = new Vector2(
                 (GameSettings.Held(GameAction.Right) ? 1f : 0f) - (GameSettings.Held(GameAction.Left) ? 1f : 0f),
                 (GameSettings.Held(GameAction.Forward) ? 1f : 0f) - (GameSettings.Held(GameAction.Backward) ? 1f : 0f));

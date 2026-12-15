@@ -12,6 +12,8 @@ namespace GameHackathon.Core
 
         protected override void Complete()
         {
+            SceneTransition.Teleport(() =>
+            {
             weather?.SetIndoors(enterIndoor);
             var show = FindAnyObjectByType<CircusShow>();
             if (show != null) { show.Refresh(0f); }
@@ -19,6 +21,7 @@ namespace GameHackathon.Core
             followCamera.yaw = destinationYaw;
             followCamera.Place();
             if (enterIndoor && show != null) { FindAnyObjectByType<Adventure>()?.BeginCircusPerformance(); }
+            });
         }
     }
 }

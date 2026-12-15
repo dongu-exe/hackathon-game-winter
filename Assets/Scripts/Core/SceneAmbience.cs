@@ -21,7 +21,7 @@ namespace GameHackathon.Core
 
         private static void Loaded(Scene scene, LoadSceneMode mode)
         {
-            if (System.Array.IndexOf(AdventureSave.Scenes, scene.name) < 0 && scene.name != "children-apartments") { return; }
+            if (System.Array.IndexOf(AdventureSave.Scenes, scene.name) < 0) { return; }
             if (FindAnyObjectByType<SceneAmbience>() != null) { return; }
             new GameObject("Location background audio").AddComponent<SceneAmbience>();
         }

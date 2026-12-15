@@ -13,7 +13,6 @@ namespace GameHackathon.Editor
 {
     public static partial class ProjectSetup
     {
-        private const string ApartmentScene = "Assets/Locations/ChildrenApartments/Scenes/children-apartments.unity";
         private const string ForgedPrefabs = "Assets/Locations/ForgedFiguresPark/Prefabs/";
 
         private static void UpgradeTravellerVisual(GameObject root)
@@ -259,91 +258,5 @@ namespace GameHackathon.Editor
             audio.outdoorVolume = .08f; audio.crowdVolume = .18f; EditorUtility.SetDirty(audio);
         }
 
-        private static void CreateApartments()
-        {
-            Directory.CreateDirectory("Assets/Locations/ChildrenApartments/Scenes");
-            var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-            AddCameraAndLight(new Vector3(3, 2.3f, -2.7f), Vector3.up);
-            var moon = GameObject.Find("Directional Light"); UnityEngine.Object.DestroyImmediate(moon);
-            RenderSettings.ambientLight = new Color(.13f, .12f, .14f); RenderSettings.fog = false;
-            Camera.main.backgroundColor = new Color(.025f, .04f, .08f); Camera.main.farClipPlane = 45;
-            var player = CreateCampaignPlayer(new Vector3(1.9f, .1f, -.5f)); var weather = CreateSnow(player.transform); weather.startIndoors = true; weather.SetIndoors(true);
-            var story = new GameObject("Four Christmas wishes").AddComponent<ApartmentStory>(); story.player = player; story.followCamera = Camera.main.GetComponent<ThirdPersonCamera>();
-            story.rooms = new GameObject[4]; story.gifts = new Transform[4]; story.children = new Transform[4]; story.exits = new LocationPortal[4];
-            var arrival = new GameObject("Apartment arrival anchors").AddComponent<LocationArrival>(); arrival.player = player;
-            arrival.followCamera = Camera.main.GetComponent<ThirdPersonCamera>(); arrival.indoor = true;
-            var anchors = new List<Transform>(); string[] destinations = { "forged-figures-park", "donbass-arena-base", "yugorsky-park", "circus-kosmos" };
-            for (int i = 0; i < 4; i++)
-            {
-                Vector3 origin = new Vector3(i * 60, 0, 0);
-                var room = ImportCampaignModel("Apartments", "apartment-" + (i + 1), null); room.transform.position = origin; story.rooms[i] = room;
-                var anchor = new GameObject("Room" + (i + 1)).transform; anchor.position = origin + new Vector3(1.9f, .1f, -.5f); anchors.Add(anchor);
-                if (i == 0) { var start = new GameObject("Arrival").transform; start.position = anchor.position; anchors.Add(start); }
-                story.children[i] = Actor(i % 2 == 0 ? "girl" : "boy", room.transform, origin + new Vector3(0, .57f, .5f), 0, .62f).transform;
-                Actor("ded-moroz", room.transform, origin + new Vector3(-1.1f, .04f, -.9f), 160, .88f);
-                if (i == 0) { Actor("grandmother", room.transform, origin + new Vector3(1.8f, .03f, .2f), 20, .87f); }
-                else if (i == 2)
-                {
-                    Vector3[] positions = { new Vector3(-2, .02f, .8f), new Vector3(-1.2f, .02f, 1.6f), new Vector3(1.2f, .02f, 1.6f), new Vector3(2, .02f, .8f) };
-                    for (int j = 0; j < 4; j++) { Actor(j == 0 ? "girl" : "boy", room.transform, origin + positions[j], 0, .56f + j * .025f); }
-                    Actor("mother", room.transform, origin + new Vector3(3.7f, .03f, -.7f), 15, .95f);
-                }
-                else
-                {
-                    Actor("mother", room.transform, origin + new Vector3(-1.8f, .03f, 1.5f), 0, .94f);
-                    Actor("father", room.transform, origin + new Vector3(2.9f, .03f, .45f), 10);
-                }
-                var gift = Primitive("Gift handed to child", room.transform, new Vector3(-1, 1, -.55f), new Vector3(.35f, .28f, .3f), CircusMaterial("Gift" + i, new[] { Color.red, new Color(.25f,.6f,.7f), new Color(.7f,.5f,.2f), new Color(.55f,.3f,.6f) }[i]), false);
-                story.gifts[i] = gift.transform;
-                foreach (var collider in story.children[i].GetComponentsInChildren<Collider>()) { collider.enabled = false; }
-                AddPortal(player, origin + new Vector3(2.4f, .1f, -2.1f), destinations[i], "Arrival", new[] { "Парк кованых фигур", "Донбасс Арена", "Югорский парк", "Цирк «Космос»" }[i]);
-                story.exits[i] = UnityEngine.Object.FindObjectsByType<LocationPortal>().First(x => x.transform.position.x > origin.x && x.transform.position.x < origin.x + 5);
-                story.exits[i].transform.SetParent(room.transform, true); story.exits[i].radius = 1.4f;
-                float intensity = new[] { 1.8f, 10f, 6f, 5f }[i];
-                AddPointLight(origin + new Vector3(i == 0 ? -2.7f : 0, i == 0 ? 1.65f : 2.8f, i == 0 ? .9f : 0), new Color(1f, .81f, .59f), intensity, 11, room.transform);
-                AddPointLight(origin + new Vector3(1.1f, 2.4f, -1.4f), new Color(1f, .86f, .69f), i == 0 ? 1.2f : 2f, 6, room.transform);
-                AddApartmentGarlands(room.transform, i);
-                Primitive("Apartment transparent window", room.transform, new Vector3(0, 2.1f, -(i == 0 ? 7 : i == 1 ? 8 : i == 2 ? 8.5f : 9) * .5f), new Vector3(i == 0 ? 3.5f : 5, 1.8f, .04f), ShopGlass());
-            }
-            arrival.anchors = anchors.ToArray(); ConvertSceneMaterials();
-            foreach (var renderer in UnityEngine.Object.FindObjectsByType<Renderer>())
-            {
-                var materials = renderer.sharedMaterials;
-                for (int i = 0; i < materials.Length; i++)
-                {
-                    var original = materials[i]; if (!original.HasProperty("_AmbientColor")) { continue; }
-                    string materialPath = "Assets/Art/Materials/Winter/Apartment_" + original.name + ".mat";
-                    var copy = AssetDatabase.LoadAssetAtPath<Material>(materialPath);
-                    if (copy == null) { copy = new Material(original); AssetDatabase.CreateAsset(copy, materialPath); }
-                    copy.SetColor("_AmbientColor", new Color(.26f, .24f, .23f)); EditorUtility.SetDirty(copy); materials[i] = copy;
-                }
-                renderer.sharedMaterials = materials;
-            }
-            AddPauseMenu(); EditorSceneManager.SaveScene(scene, ApartmentScene);
-        }
-
-        private static void AddApartmentGarlands(Transform room, int index)
-        {
-            var animation = room.gameObject.AddComponent<GarlandLights>(); var lamps = new List<Light>();
-            foreach (var filter in room.GetComponentsInChildren<MeshFilter>())
-            {
-                // OBJ groups share a mesh; emissive bulb materials are animated independently below.
-                foreach (var renderer in filter.GetComponents<Renderer>())
-                {
-                    foreach (var material in renderer.sharedMaterials)
-                    { if (material.name.Contains(new[] { "light", "bulb2", "bulb3", "bulb4" }[index])) { animation.sourceMaterials.Add(material); } }
-                }
-            }
-            Vector3 tree = new Vector3(-(index == 0 ? 8 : index == 1 ? 10 : index == 2 ? 11 : 9) * .5f + 1.35f, 1.4f, -(index == 0 ? 7 : index == 1 ? 8 : index == 2 ? 8.5f : 9) * .5f + 1.5f);
-            for (int j = 0; j < 3; j++)
-            {
-                var lamp = new GameObject("Working fairy lights", typeof(Light)); lamp.transform.SetParent(room, false); lamp.transform.localPosition = tree + new Vector3(j * .17f, j * .25f, 0);
-                var light = lamp.GetComponent<Light>(); light.type = LightType.Point;
-                light.color = new[] { new Color(1f,.68f,.24f), new Color(.25f,.7f,1f), new Color(1f,.2f,.15f), new Color(.6f,.35f,1f) }[index];
-                light.range = 3.2f; light.intensity = .7f; lamps.Add(light);
-            }
-            animation.lights = lamps.ToArray(); animation.phase = index * 1.3f;
-            animation.bulbToken = "apartment-" + (index + 1) + "_" + new[] { "light", "bulb2", "bulb3", "bulb4" }[index];
-        }
     }
 }

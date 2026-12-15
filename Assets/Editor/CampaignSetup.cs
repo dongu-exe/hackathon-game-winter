@@ -61,7 +61,7 @@ namespace GameHackathon.Editor
             CreateWinterLocation("CentralPark", SquareScene, 112, new Vector3(0, .25f, -68));
             UpdateArenaForCampaign();
             // Forged Figures Park is maintained by its author; preserve its scene and local assets.
-            CreateApartments();
+            CreateStoryCutscene();
             CreateMainMenu();
             ConfigureCampaignBuild();
             AssetDatabase.SaveAssets();
@@ -161,12 +161,12 @@ namespace GameHackathon.Editor
             AddArrival(player, start, new Vector3(0, .25f, id == "CircusKosmos" ? 60 : 62.4f));
             if (id == "YugorskyPark")
             {
-                AddPortal(player, new Vector3(6.4f, .25f, -72), "children-apartments", "Room3", "Квартира третьего ребёнка");
-                AddPortal(player, new Vector3(6.4f, .25f, 70.4f), "children-apartments", "Room4", "Квартира четвёртого ребёнка");
+                AddPortal(player, new Vector3(6.4f, .25f, -72), "StoryCutscene", "Room3", "Желание третьего ребёнка");
+                AddPortal(player, new Vector3(6.4f, .25f, 70.4f), "StoryCutscene", "Room4", "Желание четвёртого ребёнка");
             }
             else if (id == "CircusKosmos")
             {
-                AddPortal(player, new Vector3(6.56f, .25f, -63.96f), "children-apartments", "Room4", "Квартира четвёртого ребёнка");
+                AddPortal(player, new Vector3(6.56f, .25f, -63.96f), "StoryCutscene", "Room4", "Желание четвёртого ребёнка");
                 AddPortal(player, new Vector3(39.36f, .25f, -59.04f), "central-park", "Arrival", "Центральный парк");
                 AddInteriorDoor(player, weather, new Vector3(0, .7f, -31), new Vector3(0, .25f, -25), 0,
                     true, "Для входа в цирк зажмите E", 5f);
@@ -177,7 +177,7 @@ namespace GameHackathon.Editor
             else
             {
                 AddPortal(player, new Vector3(7.2f, .25f, -67.2f), "circus-kosmos", "Arrival", "Цирк «Космос»");
-                AddPortal(player, new Vector3(7.2f, .25f, 67.2f), "children-apartments", "Room1", "Квартира первого ребёнка");
+                AddPortal(player, new Vector3(7.2f, .25f, 67.2f), "StoryCutscene", "Room1", "Желание первого ребёнка");
             }
             if (id == "YugorskyPark") { AddWalkInShop(player, weather, new Vector3(52, .03f, -51.2f)); }
             if (id == "CircusKosmos")
@@ -412,8 +412,8 @@ namespace GameHackathon.Editor
             entrance.radius = 22f; entrance.holdSeconds = 1.2f; entrance.prompt = "Для входа на арену зажмите E";
             AddInteriorDoor(player, weather, new Vector3(0, .15f, -28), new Vector3(0, .15f, -122), 180,
                 false, "Для выхода со стадиона зажмите E", 3.5f);
-            AddPortal(player, new Vector3(12, .15f, -190), "children-apartments", "Room3", "Квартира третьего ребёнка");
-            AddPortal(player, new Vector3(-12, .15f, -190), "children-apartments", "Room2", "Квартира второго ребёнка");
+            AddPortal(player, new Vector3(12, .15f, -190), "StoryCutscene", "Room3", "Желание третьего ребёнка");
+            AddPortal(player, new Vector3(-12, .15f, -190), "StoryCutscene", "Room2", "Желание второго ребёнка");
             AddArrival(player, new Vector3(0, .15f, -125), new Vector3(0, .15f, -125));
             player.Teleport(new Vector3(0, .15f, -125), Quaternion.identity);
             var mascot = GameObject.Find("Arena mascot — Ugolyok");
@@ -444,7 +444,7 @@ namespace GameHackathon.Editor
             AddPauseMenu();
             Vector3 arrival = player.transform.position;
             AddArrival(player, arrival, arrival);
-            AddPortal(player, arrival + new Vector3(5, 0, -4), "children-apartments", "Room2", "Квартира второго ребёнка");
+            AddPortal(player, arrival + new Vector3(5, 0, -4), "StoryCutscene", "Room2", "Желание второго ребёнка");
             AddWalkInShop(player, UnityEngine.Object.FindAnyObjectByType<OutdoorSnow>(), new Vector3(48, .10f, -44));
             RefineNightAndLamps();
             EditorSceneManager.SaveScene(SceneManager.GetActiveScene());
@@ -469,7 +469,7 @@ namespace GameHackathon.Editor
         private static void ConfigureCampaignBuild()
         {
             EditorBuildSettings.scenes = new[] {
-                new EditorBuildSettingsScene(MenuScene, true), new EditorBuildSettingsScene(ApartmentScene, true), new EditorBuildSettingsScene(ForgedScene, true), new EditorBuildSettingsScene(BaseScene, true),
+                new EditorBuildSettingsScene(MenuScene, true), new EditorBuildSettingsScene(StoryScene, true), new EditorBuildSettingsScene(ForgedScene, true), new EditorBuildSettingsScene(BaseScene, true),
                 new EditorBuildSettingsScene(YugorskyScene, true), new EditorBuildSettingsScene(CircusScene, true),
                 new EditorBuildSettingsScene(SquareScene, true)
             };

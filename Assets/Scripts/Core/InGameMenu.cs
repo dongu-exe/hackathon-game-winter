@@ -38,7 +38,7 @@ namespace GameHackathon.Core
             SetOpen(false); Time.timeScale = 1f;
             LocationPortal.Arrived();
             AdventureSave.Leave();
-            SceneManager.LoadSceneAsync(scene);
+            SceneTransition.Load(scene);
         }
 
         private void OnDestroy() { if (IsOpen) { SetOpen(false); } }

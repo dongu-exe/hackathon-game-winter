@@ -283,5 +283,6 @@ if __name__=='__main__':
     person('ugolyok','mole')
     from build_people import story_person
     for kind in ('ded-moroz','girl','boy','mother','father','grandmother','traveller','trainer'):story_person(Actor,kind)
+    for kind,variant in [('girl','park-child'),('boy','football-child'),('girl','mammoth-child'),('boy','circus-child')]:story_person(Actor,kind,variant)
     (ROOT/'SourceAssets/models/mascots/catalog.json').write_text(json.dumps({'units':'metres','assets':CATALOG},ensure_ascii=False,indent=2))
     print('Articulated actor models, joint manifests and Unity mesh parts exported')

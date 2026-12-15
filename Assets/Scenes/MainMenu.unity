@@ -253,7 +253,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e0a8699e0222b9b02a769d738b9c810a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: GameHackathon.Core::GameHackathon.Core.MainMenuController
-  background: {fileID: 2800000, guid: c18abe1d2531e1b29a045f90cd738fe2, type: 3}
+  background: {fileID: 2800000, guid: a10eecacd86f726e1bdfb9ef59d6c208, type: 3}
+  slides:
+  - {fileID: 2800000, guid: a10eecacd86f726e1bdfb9ef59d6c208, type: 3}
+  - {fileID: 2800000, guid: 666ac6c9ae7c7a131ac5abaee2bf091b, type: 3}
+  - {fileID: 2800000, guid: e424cdc325b28111bbb37aac0d62516d, type: 3}
 --- !u!4 &1195383789
 Transform:
   m_ObjectHideFlags: 0
