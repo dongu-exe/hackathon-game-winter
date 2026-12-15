@@ -1,94 +1,284 @@
-[
-  {
-    "id": "Linden",
-    "name": "Липа",
-    "type": "tree",
-    "dimensions_m": [
-      11.346,
-      10.403,
-      12.078
-    ],
-    "pivot": [
-      0,
-      0,
-      0
-    ],
-    "triangles": 1014,
-    "source": "Original · Location03",
-    "license": "Project original",
-    "files": [
-      "Linden.bbmodel",
-      "Linden.obj",
-      "Linden.mtl"
-    ]
-  },
-  {
-    "id": "Maple",
-    "name": "Клён",
-    "type": "tree",
-    "dimensions_m": [
-      10.189,
-      9.516,
-      10.456
-    ],
-    "pivot": [
-      0,
-      0,
-      0
-    ],
-    "triangles": 1014,
-    "source": "Original · Location03",
-    "license": "Project original",
-    "files": [
-      "Maple.bbmodel",
-      "Maple.obj",
-      "Maple.mtl"
-    ]
-  },
-  {
-    "id": "Poplar",
-    "name": "Тополь",
-    "type": "tree",
-    "dimensions_m": [
-      6.134,
-      15.568,
-      6.019
-    ],
-    "pivot": [
-      0,
-      0,
-      0
-    ],
-    "triangles": 1014,
-    "source": "Original · Location03",
-    "license": "Project original",
-    "files": [
-      "Poplar.bbmodel",
-      "Poplar.obj",
-      "Poplar.mtl"
-    ]
-  },
-  {
-    "id": "Ash",
-    "name": "Ясень",
-    "type": "tree",
-    "dimensions_m": [
-      11.853,
-      12.444,
-      12.655
-    ],
-    "pivot": [
-      0,
-      0,
-      0
-    ],
-    "triangles": 1014,
-    "source": "Original · Location03",
-    "license": "Project original",
-    "files": [
-      "Ash.bbmodel",
-      "Ash.obj",
-      "Ash.mtl"
-    ]
-  }
-]
+{
+  "units": "metres",
+  "up_axis": "Y",
+  "pivot": [
+    0,
+    0,
+    0
+  ],
+  "license": "CC0-1.0; original generated geometry dedicated to the public domain",
+  "assets": [
+    {
+      "id": "oak",
+      "type": "tree",
+      "species": "oak",
+      "dimensions_m": [
+        10.885,
+        15.0,
+        9.959
+      ],
+      "bounds_m": [
+        [
+          -5.059,
+          5.826
+        ],
+        [
+          0.0,
+          15.0
+        ],
+        [
+          -5.064,
+          4.895
+        ]
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "triangles": 422,
+      "source": "original procedural mesh",
+      "files": {
+        "bbmodel": "oak.bbmodel",
+        "obj": "oak.obj",
+        "mtl": "oak.mtl"
+      }
+    },
+    {
+      "id": "maple",
+      "type": "tree",
+      "species": "maple",
+      "dimensions_m": [
+        7.741,
+        10.0,
+        7.097
+      ],
+      "bounds_m": [
+        [
+          -3.598,
+          4.143
+        ],
+        [
+          0.0,
+          10.0
+        ],
+        [
+          -3.609,
+          3.488
+        ]
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "triangles": 422,
+      "source": "original procedural mesh",
+      "files": {
+        "bbmodel": "maple.bbmodel",
+        "obj": "maple.obj",
+        "mtl": "maple.mtl"
+      }
+    },
+    {
+      "id": "birch",
+      "type": "tree",
+      "species": "birch",
+      "dimensions_m": [
+        5.927,
+        14.0,
+        5.382
+      ],
+      "bounds_m": [
+        [
+          -2.755,
+          3.172
+        ],
+        [
+          0.0,
+          14.0
+        ],
+        [
+          -2.736,
+          2.646
+        ]
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "triangles": 758,
+      "source": "original procedural mesh",
+      "files": {
+        "bbmodel": "birch.bbmodel",
+        "obj": "birch.obj",
+        "mtl": "birch.mtl"
+      }
+    },
+    {
+      "id": "pine",
+      "type": "tree",
+      "species": "pine",
+      "dimensions_m": [
+        9.16,
+        18.0,
+        8.565
+      ],
+      "bounds_m": [
+        [
+          -4.573,
+          4.587
+        ],
+        [
+          0.0,
+          18.0
+        ],
+        [
+          -4.633,
+          3.932
+        ]
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "triangles": 484,
+      "source": "original procedural mesh",
+      "files": {
+        "bbmodel": "pine.bbmodel",
+        "obj": "pine.obj",
+        "mtl": "pine.mtl"
+      }
+    },
+    {
+      "id": "spruce",
+      "type": "tree",
+      "species": "spruce",
+      "dimensions_m": [
+        6.894,
+        16.0,
+        6.789
+      ],
+      "bounds_m": [
+        [
+          -3.447,
+          3.447
+        ],
+        [
+          0.0,
+          16.0
+        ],
+        [
+          -3.5,
+          3.289
+        ]
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "triangles": 276,
+      "source": "original procedural mesh",
+      "files": {
+        "bbmodel": "spruce.bbmodel",
+        "obj": "spruce.obj",
+        "mtl": "spruce.mtl"
+      }
+    },
+    {
+      "id": "Linden",
+      "name": "Липа",
+      "type": "tree",
+      "dimensions_m": [
+        11.346,
+        10.403,
+        12.078
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "triangles": 1014,
+      "source": "Original · Location03",
+      "license": "Project original",
+      "files": [
+        "forged-figures-park/Linden.bbmodel",
+        "forged-figures-park/Linden.obj",
+        "forged-figures-park/Linden.mtl"
+      ]
+    },
+    {
+      "id": "Maple",
+      "name": "Клён",
+      "type": "tree",
+      "dimensions_m": [
+        10.189,
+        9.516,
+        10.456
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "triangles": 1014,
+      "source": "Original · Location03",
+      "license": "Project original",
+      "files": [
+        "forged-figures-park/Maple.bbmodel",
+        "forged-figures-park/Maple.obj",
+        "forged-figures-park/Maple.mtl"
+      ]
+    },
+    {
+      "id": "Poplar",
+      "name": "Тополь",
+      "type": "tree",
+      "dimensions_m": [
+        6.134,
+        15.568,
+        6.019
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "triangles": 1014,
+      "source": "Original · Location03",
+      "license": "Project original",
+      "files": [
+        "forged-figures-park/Poplar.bbmodel",
+        "forged-figures-park/Poplar.obj",
+        "forged-figures-park/Poplar.mtl"
+      ]
+    },
+    {
+      "id": "Ash",
+      "name": "Ясень",
+      "type": "tree",
+      "dimensions_m": [
+        11.853,
+        12.444,
+        12.655
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "triangles": 1014,
+      "source": "Original · Location03",
+      "license": "Project original",
+      "files": [
+        "forged-figures-park/Ash.bbmodel",
+        "forged-figures-park/Ash.obj",
+        "forged-figures-park/Ash.mtl"
+      ]
+    }
+  ]
+}

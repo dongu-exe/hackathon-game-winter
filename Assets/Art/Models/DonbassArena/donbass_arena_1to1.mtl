@@ -1,0 +1,83 @@
+newmtl glass_dark
+Kd 0.12549 0.20784 0.25490
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl glass_blue
+Kd 0.20784 0.33333 0.39216
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl glass_light
+Kd 0.29020 0.43922 0.50196
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl steel
+Kd 0.73333 0.76863 0.76471
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl roof
+Kd 0.82745 0.85490 0.82353
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl roof_shadow
+Kd 0.51765 0.56863 0.56863
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl plinth
+Kd 0.33333 0.35294 0.35294
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl door
+Kd 0.08235 0.12941 0.15686
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl orange
+Kd 0.92157 0.41176 0.13725
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl orange_light
+Kd 1.00000 0.56078 0.19608
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl pitch
+Kd 0.18824 0.42353 0.18824
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl pitch_light
+Kd 0.24706 0.49020 0.20784
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl field_white
+Kd 0.87843 0.88235 0.83922
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl concrete
+Kd 0.34118 0.35686 0.35686
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2

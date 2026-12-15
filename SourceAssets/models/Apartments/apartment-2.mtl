@@ -1,0 +1,107 @@
+newmtl apartment-2_wall
+Kd 0.86275 0.81176 0.70980
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl apartment-2_trim
+Kd 0.87059 0.83137 0.74902
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl apartment-2_floor
+Kd 0.53725 0.39608 0.24706
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl apartment-2_wood
+Kd 0.35686 0.20784 0.12157
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl apartment-2_fabric
+Kd 0.15686 0.32941 0.33725
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl apartment-2_green
+Kd 0.14118 0.31373 0.21176
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl apartment-2_glass
+Kd 0.36078 0.52941 0.58824
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl apartment-2_metal
+Kd 0.20000 0.22745 0.24314
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl apartment-2_gold
+Kd 0.83529 0.65098 0.25098
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl apartment-2_red
+Kd 0.67059 0.16863 0.15686
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl apartment-2_white
+Kd 0.90196 0.88235 0.81961
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl apartment-2_light
+Kd 1.00000 0.84314 0.57255
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl apartment-2_bulb2
+Kd 0.43922 0.79216 0.87451
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl apartment-2_bulb3
+Kd 0.89804 0.40784 0.29412
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl apartment-2_bulb4
+Kd 0.66275 0.56863 0.87843
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl apartment-2_dark
+Kd 0.10980 0.11765 0.13725
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl apartment-2_paper
+Kd 0.82745 0.78431 0.70196
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl apartment-2_helmet
+Kd 0.85490 0.66667 0.16078
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2

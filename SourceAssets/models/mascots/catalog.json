@@ -1,0 +1,305 @@
+{
+  "units": "metres",
+  "assets": [
+    {
+      "id": "mammoth",
+      "type": "mammoth",
+      "dimensionsMetres": [
+        2.138,
+        3.76,
+        5.594
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "triangles": 5876,
+      "heightMetres": 3.76,
+      "source": "Original generated mesh; reference notes in docs/research/mascots.md",
+      "license": "CC0-1.0 geometry; Ugolyok character identity belongs to FC Shakhtar",
+      "partsFolder": "mammoth/parts",
+      "files": [
+        "mammoth/mammoth.bbmodel",
+        "mammoth/mammoth.obj",
+        "mammoth/mammoth.mtl",
+        "mammoth/rig.json"
+      ]
+    },
+    {
+      "id": "elephant",
+      "type": "elephant",
+      "dimensionsMetres": [
+        2.116,
+        3.51,
+        4.991
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "triangles": 5132,
+      "heightMetres": 3.51,
+      "source": "Original generated mesh; reference notes in docs/research/mascots.md",
+      "license": "CC0-1.0 geometry; Ugolyok character identity belongs to FC Shakhtar",
+      "partsFolder": "elephant/parts",
+      "files": [
+        "elephant/elephant.bbmodel",
+        "elephant/elephant.obj",
+        "elephant/elephant.mtl",
+        "elephant/rig.json"
+      ]
+    },
+    {
+      "id": "tiger",
+      "type": "tiger",
+      "dimensionsMetres": [
+        0.933,
+        1.31,
+        3.331
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "triangles": 3856,
+      "heightMetres": 1.31,
+      "source": "Original generated mesh; reference notes in docs/research/mascots.md",
+      "license": "CC0-1.0 geometry; Ugolyok character identity belongs to FC Shakhtar",
+      "partsFolder": "tiger/parts",
+      "files": [
+        "tiger/tiger.bbmodel",
+        "tiger/tiger.obj",
+        "tiger/tiger.mtl",
+        "tiger/rig.json"
+      ]
+    },
+    {
+      "id": "dog",
+      "type": "dog",
+      "dimensionsMetres": [
+        0.56,
+        0.786,
+        1.999
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "triangles": 3472,
+      "heightMetres": 0.786,
+      "source": "Original generated mesh; reference notes in docs/research/mascots.md",
+      "license": "CC0-1.0 geometry; Ugolyok character identity belongs to FC Shakhtar",
+      "partsFolder": "dog/parts",
+      "files": [
+        "dog/dog.bbmodel",
+        "dog/dog.obj",
+        "dog/dog.mtl",
+        "dog/rig.json"
+      ]
+    },
+    {
+      "id": "ugolyok",
+      "type": "ugolyok",
+      "dimensionsMetres": [
+        1.358,
+        2.392,
+        1.225
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "triangles": 10808,
+      "heightMetres": 2.392,
+      "source": "Original generated mesh; reference notes in docs/research/mascots.md",
+      "license": "CC0-1.0 geometry; Ugolyok character identity belongs to FC Shakhtar",
+      "partsFolder": "ugolyok/parts",
+      "files": [
+        "ugolyok/ugolyok.bbmodel",
+        "ugolyok/ugolyok.obj",
+        "ugolyok/ugolyok.mtl",
+        "ugolyok/rig.json"
+      ]
+    },
+    {
+      "id": "ded-moroz",
+      "type": "ded-moroz",
+      "dimensionsMetres": [
+        1.455,
+        2.47,
+        0.9
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "triangles": 2824,
+      "heightMetres": 2.47,
+      "source": "Original generated mesh; reference notes in docs/research/mascots.md",
+      "license": "CC0-1.0 geometry; Ugolyok character identity belongs to FC Shakhtar",
+      "partsFolder": "ded-moroz/parts",
+      "files": [
+        "ded-moroz/ded-moroz.bbmodel",
+        "ded-moroz/ded-moroz.obj",
+        "ded-moroz/ded-moroz.mtl",
+        "ded-moroz/rig.json"
+      ]
+    },
+    {
+      "id": "trainer",
+      "type": "trainer",
+      "dimensionsMetres": [
+        1.354,
+        2.25,
+        0.611
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "triangles": 2232,
+      "heightMetres": 2.25,
+      "source": "Original generated mesh; reference notes in docs/research/mascots.md",
+      "license": "CC0-1.0 geometry; Ugolyok character identity belongs to FC Shakhtar",
+      "partsFolder": "trainer/parts",
+      "files": [
+        "trainer/trainer.bbmodel",
+        "trainer/trainer.obj",
+        "trainer/trainer.mtl",
+        "trainer/rig.json"
+      ]
+    },
+    {
+      "id": "girl",
+      "type": "girl",
+      "dimensionsMetres": [
+        1.354,
+        2.04,
+        0.585
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "triangles": 2708,
+      "heightMetres": 2.04,
+      "source": "Original generated mesh; reference notes in docs/research/mascots.md",
+      "license": "CC0-1.0 geometry; Ugolyok character identity belongs to FC Shakhtar",
+      "partsFolder": "girl/parts",
+      "files": [
+        "girl/girl.bbmodel",
+        "girl/girl.obj",
+        "girl/girl.mtl",
+        "girl/rig.json"
+      ]
+    },
+    {
+      "id": "boy",
+      "type": "boy",
+      "dimensionsMetres": [
+        1.354,
+        1.99,
+        0.585
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "triangles": 2220,
+      "heightMetres": 1.99,
+      "source": "Original generated mesh; reference notes in docs/research/mascots.md",
+      "license": "CC0-1.0 geometry; Ugolyok character identity belongs to FC Shakhtar",
+      "partsFolder": "boy/parts",
+      "files": [
+        "boy/boy.bbmodel",
+        "boy/boy.obj",
+        "boy/boy.mtl",
+        "boy/rig.json"
+      ]
+    },
+    {
+      "id": "mother",
+      "type": "mother",
+      "dimensionsMetres": [
+        1.354,
+        2.04,
+        0.585
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "triangles": 2372,
+      "heightMetres": 2.04,
+      "source": "Original generated mesh; reference notes in docs/research/mascots.md",
+      "license": "CC0-1.0 geometry; Ugolyok character identity belongs to FC Shakhtar",
+      "partsFolder": "mother/parts",
+      "files": [
+        "mother/mother.bbmodel",
+        "mother/mother.obj",
+        "mother/mother.mtl",
+        "mother/rig.json"
+      ]
+    },
+    {
+      "id": "father",
+      "type": "father",
+      "dimensionsMetres": [
+        1.354,
+        1.99,
+        0.585
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "triangles": 2220,
+      "heightMetres": 1.99,
+      "source": "Original generated mesh; reference notes in docs/research/mascots.md",
+      "license": "CC0-1.0 geometry; Ugolyok character identity belongs to FC Shakhtar",
+      "partsFolder": "father/parts",
+      "files": [
+        "father/father.bbmodel",
+        "father/father.obj",
+        "father/father.mtl",
+        "father/rig.json"
+      ]
+    },
+    {
+      "id": "grandmother",
+      "type": "grandmother",
+      "dimensionsMetres": [
+        1.354,
+        2.04,
+        0.628
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "triangles": 2628,
+      "heightMetres": 2.04,
+      "source": "Original generated mesh; reference notes in docs/research/mascots.md",
+      "license": "CC0-1.0 geometry; Ugolyok character identity belongs to FC Shakhtar",
+      "partsFolder": "grandmother/parts",
+      "files": [
+        "grandmother/grandmother.bbmodel",
+        "grandmother/grandmother.obj",
+        "grandmother/grandmother.mtl",
+        "grandmother/rig.json"
+      ]
+    }
+  ]
+}

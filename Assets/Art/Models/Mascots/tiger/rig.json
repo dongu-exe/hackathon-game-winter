@@ -1,0 +1,108 @@
+{
+  "id": "tiger",
+  "name": "Bengal tiger — articulated circus animal",
+  "units": "metres",
+  "heightApprox": 1.31,
+  "rig": "rigid joints; head, limbs and appendages separate; idle and walk-in-place supported",
+  "parts": [
+    {
+      "name": "Body",
+      "parent": "",
+      "pivot": [
+        0,
+        0.72,
+        0.0
+      ]
+    },
+    {
+      "name": "Head",
+      "parent": "Body",
+      "pivot": [
+        0,
+        0.9072,
+        -0.8178
+      ]
+    },
+    {
+      "name": "LegFrontL",
+      "parent": "Body",
+      "pivot": [
+        -0.29,
+        0.6839999999999999,
+        -0.6351
+      ]
+    },
+    {
+      "name": "ShinFrontL",
+      "parent": "LegFrontL",
+      "pivot": [
+        -0.31,
+        0.31679999999999997,
+        -0.6003
+      ]
+    },
+    {
+      "name": "LegHindL",
+      "parent": "Body",
+      "pivot": [
+        -0.29,
+        0.6839999999999999,
+        0.7133999999999999
+      ]
+    },
+    {
+      "name": "ShinHindL",
+      "parent": "LegHindL",
+      "pivot": [
+        -0.31,
+        0.31679999999999997,
+        0.7482
+      ]
+    },
+    {
+      "name": "LegFrontR",
+      "parent": "Body",
+      "pivot": [
+        0.29,
+        0.6839999999999999,
+        -0.6351
+      ]
+    },
+    {
+      "name": "ShinFrontR",
+      "parent": "LegFrontR",
+      "pivot": [
+        0.31,
+        0.31679999999999997,
+        -0.6003
+      ]
+    },
+    {
+      "name": "LegHindR",
+      "parent": "Body",
+      "pivot": [
+        0.29,
+        0.6839999999999999,
+        0.7133999999999999
+      ]
+    },
+    {
+      "name": "ShinHindR",
+      "parent": "LegHindR",
+      "pivot": [
+        0.31,
+        0.31679999999999997,
+        0.7482
+      ]
+    },
+    {
+      "name": "Tail",
+      "parent": "Body",
+      "pivot": [
+        0,
+        0.7704,
+        0.8874
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+Use case: stylized-concept
+Asset type: landscape background for a Unity mobile game main menu, wide 16:9.
+Primary request: A low-poly snow-covered rolling field in the Donbas. On the right edge, close to the camera, a small dug mine entrance reinforced with aged wooden beams, about the height of a person, a dark opening, snow on the timber and earth. Beside it stands an old worn red metro-style letter M sign, crooked and subtly glowing. On the far left horizon, a single dark conical mining spoil tip (terrikon), distant from the mine, partly hidden behind a thin layer of winter fog. Gently rolling faceted snow hills, a little low drifting mist across the field. No people, no vehicles.
+Style: polished low-poly 3D game environment, broad flat polygon faces, crisp recognizable timber construction, restrained cold blue-grey winter palette with the small red sign as accent. Soft overcast winter daylight, atmospheric depth, beautiful but calm.
+Composition: full-bleed widescreen. Keep the left lower third visually quiet and uncluttered for two real interactive Unity buttons which will be overlaid later. Mine in the right third, terrikon in the distant upper left, clear depth separation.
+Constraints: no baked-in buttons, no words, no title, no watermark, no frame. The only letter is the red M on the mine sign. This is final usable game background artwork.
+
+Final edit: Remove the red M metro sign and its tall supports. Preserve the mine, snowy hills, left terrikon, fog, framing and style. No signs, letters or baked-in buttons. Built-in image_gen used for generation and edit.

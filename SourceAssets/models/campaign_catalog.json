@@ -1,0 +1,104 @@
+{
+  "units": "metres",
+  "assets": [
+    {
+      "id": "park_bench",
+      "folder": "SharedWinter",
+      "source": "Reused from Forged Figures Park",
+      "units": "metres",
+      "files": {
+        "bbmodel": "park_bench.bbmodel",
+        "obj": "park_bench.obj",
+        "mtl": "park_bench.mtl"
+      }
+    },
+    {
+      "id": "park_lamp",
+      "folder": "SharedWinter",
+      "source": "Reused from Forged Figures Park",
+      "units": "metres",
+      "files": {
+        "bbmodel": "park_lamp.bbmodel",
+        "obj": "park_lamp.obj",
+        "mtl": "park_lamp.mtl"
+      }
+    },
+    {
+      "id": "bronze_mammoth",
+      "folder": "SharedWinter",
+      "units": "metres",
+      "license": "CC0-1.0; original generated geometry",
+      "files": {
+        "bbmodel": "bronze_mammoth.bbmodel",
+        "obj": "bronze_mammoth.obj",
+        "mtl": "bronze_mammoth.mtl"
+      }
+    },
+    {
+      "id": "holiday_spruce",
+      "folder": "SharedWinter",
+      "units": "metres",
+      "license": "CC0-1.0; original generated geometry",
+      "files": {
+        "bbmodel": "holiday_spruce.bbmodel",
+        "obj": "holiday_spruce.obj",
+        "mtl": "holiday_spruce.mtl"
+      }
+    },
+    {
+      "id": "yugorsky_park",
+      "folder": "YugorskyPark",
+      "units": "metres",
+      "license": "CC0-1.0; original generated geometry",
+      "files": {
+        "bbmodel": "yugorsky_park.bbmodel",
+        "obj": "yugorsky_park.obj",
+        "mtl": "yugorsky_park.mtl"
+      }
+    },
+    {
+      "id": "circus_kosmos_exterior",
+      "folder": "CircusKosmos",
+      "units": "metres",
+      "license": "CC0-1.0; original generated geometry",
+      "files": {
+        "bbmodel": "circus_kosmos_exterior.bbmodel",
+        "obj": "circus_kosmos_exterior.obj",
+        "mtl": "circus_kosmos_exterior.mtl"
+      }
+    },
+    {
+      "id": "circus_kosmos_interior",
+      "folder": "CircusKosmos",
+      "units": "metres",
+      "license": "CC0-1.0; original generated geometry",
+      "files": {
+        "bbmodel": "circus_kosmos_interior.bbmodel",
+        "obj": "circus_kosmos_interior.obj",
+        "mtl": "circus_kosmos_interior.mtl"
+      }
+    },
+    {
+      "id": "circus_garden",
+      "folder": "CircusKosmos",
+      "units": "metres",
+      "license": "CC0-1.0; original generated geometry",
+      "files": {
+        "bbmodel": "circus_garden.bbmodel",
+        "obj": "circus_garden.obj",
+        "mtl": "circus_garden.mtl"
+      }
+    },
+    {
+      "id": "lenin_square_winter",
+      "folder": "CentralPark",
+      "units": "metres",
+      "license": "CC0-1.0; original generated geometry",
+      "files": {
+        "bbmodel": "lenin_square_winter.bbmodel",
+        "obj": "lenin_square_winter.obj",
+        "mtl": "lenin_square_winter.mtl"
+      }
+    }
+  ]
+}

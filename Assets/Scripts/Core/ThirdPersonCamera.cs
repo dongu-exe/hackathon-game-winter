@@ -11,7 +11,8 @@ namespace GameHackathon.Core
 
         private void LateUpdate()
         {
-            if (Input.GetMouseButton(1))
+            if (InGameMenu.IsOpen) { return; }
+            if (GameSettings.Held(GameAction.Look))
             {
                 yaw += Input.GetAxis("Mouse X") * 3f;
                 pitch = Mathf.Clamp(pitch - Input.GetAxis("Mouse Y") * 2f, -40f, 55f);

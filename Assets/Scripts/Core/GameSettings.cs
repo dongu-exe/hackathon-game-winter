@@ -1,0 +1,98 @@
+using System;
+using UnityEngine;
+
+namespace GameHackathon.Core
+{
+    public enum GameAction { Forward, Backward, Left, Right, Sprint, Jump, Interact, Look }
+
+    public static class GameSettings
+    {
+        private static readonly KeyCode[] defaults = { KeyCode.W, KeyCode.S, KeyCode.A, KeyCode.D, KeyCode.LeftShift, KeyCode.Space, KeyCode.E, KeyCode.Mouse1 };
+        private static readonly string[] labels = { "Вперёд", "Назад", "Влево", "Вправо", "Бег", "Прыжок", "Взаимодействие", "Камера" };
+        private static readonly KeyCode[] keys = new KeyCode[8];
+        private static Vector2 scroll;
+        private static int capturing = -1;
+        public static float Brightness { get; private set; } = 1f;
+        public static bool IsCapturing => capturing >= 0;
+        public static event Action Changed;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        public static void Load()
+        {
+            for (int i = 0; i < keys.Length; i++)
+            {
+                var saved = (KeyCode)PlayerPrefs.GetInt("key-" + (GameAction)i, (int)defaults[i]);
+                keys[i] = Enum.IsDefined(typeof(KeyCode), saved) && saved != KeyCode.None && saved != KeyCode.Escape ? saved : defaults[i];
+            }
+            Brightness = Mathf.Clamp(PlayerPrefs.GetFloat("brightness", 1f), .5f, 1.75f);
+            AudioListener.volume = Mathf.Clamp01(PlayerPrefs.GetFloat("master-volume", 1f));
+            capturing = -1; Changed?.Invoke();
+        }
+
+        public static KeyCode Key(GameAction action) => keys[(int)action];
+        public static bool Held(GameAction action) => Input.GetKey(Key(action))
+            || (action == GameAction.Sprint && Key(action) == KeyCode.LeftShift && Input.GetKey(KeyCode.RightShift));
+        public static bool Pressed(GameAction action) => Input.GetKeyDown(Key(action));
+        public static string KeyLabel(GameAction action) => Key(action).ToString().Replace("LeftShift", "Shift").Replace("Space", "Пробел").Replace("Mouse1", "ПКМ");
+        public static void CancelCapture() { capturing = -1; }
+
+        public static bool Bind(GameAction action, KeyCode key)
+        {
+            if (key == KeyCode.None || key == KeyCode.Escape || !Enum.IsDefined(typeof(KeyCode), key)) { return false; }
+            int index = (int)action;
+            for (int i = 0; i < keys.Length; i++)
+            { if (i != index && keys[i] == key) { keys[i] = keys[index]; PlayerPrefs.SetInt("key-" + (GameAction)i, (int)keys[i]); } }
+            keys[index] = key; PlayerPrefs.SetInt("key-" + action, (int)key); PlayerPrefs.Save(); Changed?.Invoke();
+            return true;
+        }
+
+        public static void SetDisplay(float volume, float brightness)
+        {
+            AudioListener.volume = Mathf.Clamp01(volume); Brightness = Mathf.Clamp(brightness, .5f, 1.75f);
+            PlayerPrefs.SetFloat("master-volume", AudioListener.volume); PlayerPrefs.SetFloat("brightness", Brightness);
+            PlayerPrefs.Save(); Changed?.Invoke();
+        }
+
+        public static void Draw(Rect rect, Action close)
+        {
+            ParkUI.Panel(rect);
+            float pad = Screen.height * .025f, row = Screen.height * .052f;
+            var body = ParkUI.Body; body.fontSize = Mathf.RoundToInt(Screen.height * .025f);
+            var button = ParkUI.Button; button.fontSize = body.fontSize;
+            GUI.Label(new Rect(rect.x, rect.y + pad * .3f, rect.width, row), "Настройки", ParkUI.Title);
+            Rect view = new Rect(rect.x + pad, rect.y + row + pad, rect.width - pad * 2, rect.height - row * 2.4f - pad * 2);
+            scroll = GUI.BeginScrollView(view, scroll, new Rect(0, 0, view.width - 22, row * 17));
+            float width = view.width - 28;
+            GUI.Label(new Rect(0, 0, width, row), "Громкость: " + Mathf.RoundToInt(AudioListener.volume * 100) + "%", body);
+            float volume = GUI.HorizontalSlider(new Rect(0, row, width, row * .4f), AudioListener.volume, 0, 1);
+            GUI.Label(new Rect(0, row * 1.6f, width, row), "Яркость: " + Mathf.RoundToInt(Brightness * 100) + "%", body);
+            float brightness = GUI.HorizontalSlider(new Rect(0, row * 2.6f, width, row * .4f), Brightness, .5f, 1.75f);
+            if (!Mathf.Approximately(volume, AudioListener.volume) || !Mathf.Approximately(brightness, Brightness)) { SetDisplay(volume, brightness); }
+            GUI.Label(new Rect(0, row * 3.2f, width, row), "Управление · Esc — отмена назначения", body);
+            for (int i = 0; i < keys.Length; i++)
+            {
+                float y = row * (4.3f + i);
+                GUI.Label(new Rect(0, y, width * .52f, row * .85f), labels[i], body);
+                if (GUI.Button(new Rect(width * .55f, y, width * .45f, row * .85f), capturing == i ? "Нажмите клавишу…" : KeyLabel((GameAction)i), button)) { capturing = i; }
+            }
+            if (GUI.Button(new Rect(0, row * 12.7f, width, row), "Клавиши по умолчанию", button))
+            {
+                for (int i = 0; i < keys.Length; i++) { keys[i] = defaults[i]; PlayerPrefs.DeleteKey("key-" + (GameAction)i); }
+                PlayerPrefs.Save(); capturing = -1; Changed?.Invoke();
+            }
+            GUI.Label(new Rect(0, row * 14, width, row * 2.5f), "Super Circus — Kevin MacLeod\nincompetech.com · CC BY 4.0", body);
+            GUI.EndScrollView();
+            if (GUI.Button(new Rect(rect.x + pad, rect.yMax - row - pad, rect.width - pad * 2, row), "Назад", button))
+            { CancelCapture(); close(); }
+            Event e = Event.current;
+            if (capturing >= 0 && e.type == EventType.MouseDown && e.button > 0)
+            { if (Bind((GameAction)capturing, (KeyCode)((int)KeyCode.Mouse0 + e.button))) { CancelCapture(); } e.Use(); }
+            if (capturing >= 0 && e.type == EventType.KeyDown)
+            {
+                if (e.keyCode == KeyCode.Escape) { CancelCapture(); }
+                else if (Bind((GameAction)capturing, e.keyCode)) { CancelCapture(); }
+                e.Use();
+            }
+        }
+    }
+}

@@ -1,0 +1,107 @@
+newmtl fur
+Kd 0.39608 0.27059 0.18039
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl fur_light
+Kd 0.54902 0.39608 0.25882
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl fur_dark
+Kd 0.25490 0.17647 0.13333
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl ivory
+Kd 0.88235 0.83922 0.70980
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl black
+Kd 0.10196 0.09804 0.10196
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl white
+Kd 0.88235 0.88235 0.83529
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl grey
+Kd 0.48627 0.51765 0.52549
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl grey_light
+Kd 0.58824 0.61176 0.60000
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl pink
+Kd 0.70980 0.44314 0.40784
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl orange
+Kd 0.88235 0.39216 0.09804
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl tiger
+Kd 0.74118 0.43529 0.17647
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl eye
+Kd 0.68235 0.59216 0.23137
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl skin
+Kd 0.74902 0.55686 0.44314
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl hair
+Kd 0.26275 0.17647 0.13333
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl coat
+Kd 0.52157 0.41176 0.56078
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl coat_dark
+Kd 0.41176 0.09020 0.12941
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl gold
+Kd 0.78824 0.65882 0.31373
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl blue
+Kd 0.15686 0.24314 0.32941
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2

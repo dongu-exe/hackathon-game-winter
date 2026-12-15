@@ -1,0 +1,271 @@
+"""Articulated low-poly actors in metres, native Blockbench hierarchy and Unity rigid-joint parts."""
+import copy
+import json
+import math
+import shutil
+import sys
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / '.agents/skills/make-donetsk-object/scripts'))
+from bbmodel import Model
+from geometry import cylinder, ellipsoid
+
+COLORS = {'fur': (101, 69, 46), 'fur_light': (140, 101, 66), 'fur_dark': (65, 45, 34),
+          'ivory': (225, 214, 181), 'black': (26, 25, 26), 'white': (225, 225, 213),
+          'grey': (124, 132, 134), 'grey_light': (150, 156, 153), 'pink': (181, 113, 104),
+          'orange': (225, 100, 25), 'tiger': (189, 111, 45), 'eye': (174, 151, 59),
+          'skin': (191, 142, 113), 'hair': (67, 45, 34), 'coat': (151, 31, 40),
+          'coat_dark': (105, 23, 33), 'gold': (201, 168, 80), 'blue': (40, 62, 84)}
+CATALOG = []
+
+
+class Actor:
+    def __init__(self, ident, title):
+        self.ident = ident; self.model = Model(title, dict(COLORS)); self.parts = []; self.active = None
+
+    def joint(self, name, pivot, parent=None):
+        self.model.group(name)
+        self.model.groups[-1]['origin'] = list(pivot)
+        self.active = {'name': name, 'parent': parent or '', 'pivot': list(pivot), 'elements': []}
+        self.parts.append(self.active)
+
+    def blob(self, name, center, radii, color, sides=14, rings=6):
+        if self.ident == 'ugolyok': sides = max(sides, 24); rings = max(rings, 12)
+        return ellipsoid(self.model, name, center, radii, color, 3, sides, rings, .005)
+
+    def tube(self, name, start, end, radius, color, top=None, sides=10):
+        return cylinder(self.model, name, start, end, radius, color, max(sides, 20) if self.ident == 'ugolyok' else sides, top)
+
+    def export(self, height_hint):
+        base = ROOT / 'SourceAssets/models/mascots' / self.ident
+        target = ROOT / 'Assets/Art/Models/Mascots' / self.ident
+        (base / 'parts').mkdir(parents=True, exist_ok=True); (target / 'parts').mkdir(parents=True, exist_ok=True)
+        by_name = {g['name']: g for g in self.model.groups}
+        outline = {p['name']: self.model.outliner[i] for i, p in enumerate(self.parts)}
+        roots = []
+        for p in self.parts:
+            if p['parent']: outline[p['parent']]['children'].append(outline[p['name']])
+            else: roots.append(outline[p['name']])
+        # Each exported part is local to its anatomical joint; Unity assembles the same hierarchy.
+        for i, p in enumerate(self.parts):
+            ids = {x for x in outline[p['name']]['children'] if isinstance(x, str)}
+            part = Model(p['name'], dict(self.model.colors)); part.group(p['name'])
+            for e in self.model.elements:
+                if e['uuid'] not in ids: continue
+                e = copy.deepcopy(e)
+                for key in ('from', 'to', 'origin'):
+                    if key in e: e[key] = [e[key][k] - p['pivot'][k] for k in range(3)]
+                if e['type'] == 'mesh': e['vertices'] = {key: [v[k] - p['pivot'][k] for k in range(3)] for key, v in e['vertices'].items()}
+                part.elements.append(e); part.outliner[0]['children'].append(e['uuid'])
+            part.export_obj(base / 'parts' / (p['name'] + '.obj'))
+            for ext in ('.obj', '.mtl'): shutil.copy2(base / 'parts' / (p['name'] + ext), target / 'parts' / (p['name'] + ext))
+        self.model.outliner = roots
+        (base / (self.ident + '.bbmodel')).write_text(json.dumps(self.model.to_dict(), ensure_ascii=False))
+        self.model.export_obj(base / (self.ident + '.obj'))
+        manifest = {'id': self.ident, 'name': self.model.name, 'units': 'metres', 'heightApprox': height_hint,
+                    'rig': 'rigid joints; head, limbs and appendages separate; idle and walk-in-place supported',
+                    'parts': [{k: v for k, v in p.items() if k != 'elements'} for p in self.parts]}
+        (base / 'rig.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2))
+        shutil.copy2(base / 'rig.json', target / 'rig.json')
+        for ext in ('.obj', '.mtl'): shutil.copy2(base / (self.ident + ext), target / (self.ident + ext))
+        points = [v for e in self.model.elements for v in e.get('vertices', {}).values()]
+        points += [e[k] for e in self.model.elements if e['type'] == 'cube' for k in ('from', 'to')]
+        dimensions = [round(max(v[k] for v in points) - min(v[k] for v in points), 3) for k in range(3)]
+        triangles = sum(sum(len(f['vertices']) - 2 for f in e['faces'].values()) if e['type'] == 'mesh' else 12 for e in self.model.elements)
+        CATALOG.append({'id': self.ident, 'type': self.ident, 'dimensionsMetres': dimensions, 'pivot': [0, 0, 0], 'triangles': triangles, 'heightMetres': dimensions[1], 'source': 'Original generated mesh; reference notes in docs/research/mascots.md',
+                        'license': 'CC0-1.0 geometry; Ugolyok character identity belongs to FC Shakhtar',
+                        'partsFolder': self.ident + '/parts', 'files': [self.ident + '/' + n for n in (self.ident + '.bbmodel', self.ident + '.obj', self.ident + '.mtl', 'rig.json')]})
+
+
+def proboscidean(ident, mammoth):
+    a = Actor(ident, 'Woolly mammoth — articulated anatomy' if mammoth else 'Circus Asian elephant — articulated anatomy')
+    fur = 'fur' if mammoth else 'grey'; light = 'fur_light' if mammoth else 'grey_light'
+    y = 2.15 if mammoth else 1.9
+    a.joint('Body', (0, y, 0))
+    a.blob('Heavy ribcage', (0, y, .15), (1.0, 1.10, 1.60), fur, 18, 8)
+    a.blob('Shoulder mass', (0, y + .42, -.68), (.93, 1.18 if mammoth else .9, 1.12), fur, 16, 7)
+    a.blob('Rounded pelvis', (0, y, 1.1), (.88, .95, .88), fur)
+    if mammoth:
+        for side in (-1, 1):
+            for i in range(15):
+                z = -1.3 + i * .2
+                a.tube('Shaggy flank fur tip', (side * .82, 1.62, z),
+                       (side * (.92 + .04 * math.sin(i)), .83 + .18 * math.sin(i * 2), z + .08), .10,
+                       'fur_dark' if i % 3 == 0 else light, .015, 5)
+    a.joint('Head', (0, y + .45, -1.15), 'Body')
+    a.blob('High domed forehead', (0, y + .70, -1.5), (.75, .91, .78), fur, 16, 7)
+    a.blob('Muzzle and trunk root', (0, y + .12, -1.95), (.55, .55, .48), light)
+    for side in (-1, 1):
+        a.blob('Eye socket', (side * .60, y + .56, -1.94), (.15, .12, .10), 'fur_dark' if mammoth else 'grey_light')
+        a.blob('Dark eye with catchlight', (side * .665, y + .58, -1.99), (.033, .035, .022), 'black', 10, 4)
+        a.blob('Eye glint', (side * .69, y + .60, -2.02), (.008, .009, .006), 'white', 7, 3)
+        if mammoth:
+            pts = [(side * .42, y + .02, -2.06), (side * .64, y - .35, -2.55),
+                   (side * .88, y - .42, -3.08), (side * 1.0, y - .12, -3.45),
+                   (side * .80, y + .36, -3.58), (side * .43, y + .58, -3.38)]
+        else: pts = [(side * .35, y + .02, -2.08), (side * .42, y - .13, -2.52), (side * .39, y -.03, -2.82)]
+        for j in range(len(pts) - 1):
+            a.tube('Curved ivory tusk', pts[j], pts[j+1], max(.025, .14 - j * .023), 'ivory', max(.008, .117 - j * .023), 12)
+        a.joint('Ear' + ('L' if side < 0 else 'R'), (side * .65, y + .5, -1.25), 'Head')
+        a.blob('Ear outer lobe', (side * .85, y + .38, -1.24), (.19, .45 if mammoth else .73, .4 if mammoth else .66), fur)
+        a.blob('Ear inner crease', (side * 1.015, y + .38, -1.29), (.035, .28 if mammoth else .49, .24 if mammoth else .43), light)
+    pts = [(0, y + .1, -2.12), (0, y - .65, -2.40), (.03, .52, -2.63), (.15, .38, -2.99)]
+    for i in range(3):
+        a.joint('Trunk' + str(i), pts[i], 'Head' if i == 0 else 'Trunk' + str(i-1))
+        a.tube('Flexible trunk segment', pts[i], pts[i+1], .27 - i * .065, light, .205 - i * .065, 14)
+        for j in range(4):
+            t = (j + 1) / 5; q = tuple(pts[i][k] * (1-t) + pts[i+1][k] * t for k in range(3))
+            a.blob('Trunk skin crease', q, (.24 - i * .06, .024, .20 - i * .05), fur, 12, 3)
+    for side in (-1, 1):
+        for front, z in ((True, -.9), (False, 1.12)):
+            suffix = ('Front' if front else 'Hind') + ('L' if side < 0 else 'R')
+            a.joint('Leg' + suffix, (side * .64, 1.72, z), 'Body')
+            a.tube('Thick upper leg', (side * .64, 1.85, z), (side * .70, .83, z + .05), .37, fur, .29, 12)
+            a.joint('Shin' + suffix, (side * .70, .83, z + .05), 'Leg' + suffix)
+            a.tube('Lower leg', (side * .70, .88, z + .05), (side * .72, .20, z - .02), .29, light, .28, 12)
+            a.blob('Padded foot', (side * .72, .20, z - .09), (.34, .20, .43), fur, 14, 5)
+            for dx in (-.17, 0, .17): a.blob('Toenail', (side * .72 + dx, .13, z - .46), (.065, .075, .035), 'ivory', 7, 3)
+    a.joint('Tail', (0, 2.15, 1.55), 'Body')
+    a.tube('Tail', (0, 2.15, 1.55), (.08, 1.0, 1.87), .055, fur, .035, 8)
+    a.blob('Tail tuft', (.08, .95, 1.87), (.10, .19, .10), 'fur_dark')
+    a.export(3.9 if mammoth else 3.25)
+
+
+def quadruped(ident, tiger):
+    a = Actor(ident, 'Bengal tiger — articulated circus animal' if tiger else 'Circus collie — articulated dog')
+    scale = 1 if tiger else .60
+    a.joint('Body', (0, 1.0 * scale, 0))
+    # Anatomical longitudinal torso with stripes following curved skin, pale underside.
+    verts=[]; faces={'tiger': [], 'black': [], 'white': []}
+    for row in range(17):
+        z = -1.0 + row / 16 * 2.1; w = .28 + .15 * math.sin(row / 16 * math.pi)
+        for j in range(18):
+            t = j * math.tau / 18
+            verts.append((math.cos(t)*w*scale, (1.01 + math.sin(t)*.43)*scale, z*scale))
+    for row in range(16):
+        for j in range(18):
+            t = (j+.5)*math.tau/18
+            pale = math.sin(t) < -.45
+            stripe = (row + int(1.7*math.sin(t*3))) % 4 == 0
+            color = 'white' if pale else 'black' if (stripe if tiger else abs(math.cos(t)) > .2) else 'tiger'
+            x=row*18+j; y=row*18+(j+1)%18
+            faces[color].extend([[x,y,x+18],[y,y+18,x+18]])
+    for color, fs in faces.items():
+        if fs: a.model.mesh('Anatomical torso ' + color, verts, fs, color)
+    a.joint('Head', (0, 1.26*scale, -.94*scale), 'Body')
+    a.blob('Skull', (0, 1.35*scale, -1.15*scale), (.36*scale,.36*scale,.37*scale), 'tiger' if tiger else 'black')
+    for side in (-1,1):
+        a.blob('White muzzle pad', (side*.13*scale,1.20*scale,-1.47*scale),(.18*scale,.15*scale,.19*scale),'white')
+        a.blob('Eye', (side*.255*scale,1.43*scale,-1.39*scale),(.035*scale,.032*scale,.020*scale),'eye',10,4)
+        a.blob('Pupil', (side*.255*scale,1.43*scale,-1.425*scale),(.013*scale,.026*scale,.010*scale),'black',8,3)
+        a.blob('Ear', (side*.25*scale,1.64*scale,-1.05*scale),(.13*scale,.18*scale,.10*scale),'black')
+        a.blob('Ear inset', (side*.25*scale,1.65*scale,-1.13*scale),(.075*scale,.11*scale,.025*scale),'white')
+        if tiger:
+            for i in range(3): a.tube('Cheek stripe',(side*.31*scale,(1.24+i*.1)*scale,-1.13*scale),(side*.24*scale,(1.22+i*.1)*scale,-1.40*scale),.025*scale,'black',.012*scale,5)
+    a.blob('Nose', (0,1.27*scale,-1.63*scale),(.07*scale,.045*scale,.055*scale),'pink' if tiger else 'black')
+    for side in (-1,1):
+        for front,z in ((True,-.73),(False,.82)):
+            suffix=('Front' if front else 'Hind')+('L' if side<0 else 'R')
+            a.joint('Leg'+suffix,(side*.29*scale,.95*scale,z*scale),'Body')
+            a.tube('Upper limb',(side*.29*scale,1.0*scale,z*scale),(side*.31*scale,.44*scale,(z+.04)*scale),.14*scale,'tiger' if tiger else 'black',.10*scale)
+            a.joint('Shin'+suffix,(side*.31*scale,.44*scale,(z+.04)*scale),'Leg'+suffix)
+            a.tube('Lower limb',(side*.31*scale,.46*scale,(z+.04)*scale),(side*.32*scale,.12*scale,(z-.03)*scale),.10*scale,'tiger' if tiger else 'white',.085*scale)
+            a.blob('Paw',(side*.32*scale,.105*scale,(z-.13)*scale),(.15*scale,.105*scale,.23*scale),'white')
+            if tiger:
+                for y in (.63,.78): a.tube('Limb stripe',(side*.29*scale,(y-.025)*scale,z*scale),(side*.29*scale,(y+.025)*scale,z*scale),.142*scale,'black',None,10)
+    a.joint('Tail',(0,1.07*scale,1.02*scale),'Body')
+    pts=[(0,1.07*scale,1.02*scale),(.1*scale,.85*scale,1.5*scale),(.24*scale,.9*scale,1.95*scale),(.38*scale,1.13*scale,2.1*scale)]
+    for i in range(3):
+        for j in range(4):
+            lo=tuple(pts[i][k]+(pts[i+1][k]-pts[i][k])*j/4 for k in range(3));hi=tuple(pts[i][k]+(pts[i+1][k]-pts[i][k])*(j+1)/4 for k in range(3))
+            a.tube('Ringed tail',lo,hi,.065*scale,'black' if j%2 else 'tiger' if tiger else 'white',.055*scale,8)
+    for element in a.model.elements:
+        if 'origin' in element: element['origin'][1] *= .72; element['origin'][2] *= .87
+        for v in element.get('vertices', {}).values(): v[1] *= .72; v[2] *= .87
+    for part in a.parts: part['pivot'][1] *= .72; part['pivot'][2] *= .87
+    for group in a.model.groups: group['origin'][1] *= .72; group['origin'][2] *= .87
+    a.export(1.31*scale)
+
+
+def person(ident, kind):
+    a=Actor(ident, {'santa':'Ded Moroz — winter park mascot','trainer':'Circus ringmaster — trainer','mole':'Ugolyok — Shakhtar 2012 mascot'}.get(kind, kind.title() + ' — apartment actor'))
+    mole=kind=='mole'; santa=kind=='santa'; coat='orange' if mole else 'coat'
+    a.model.colors.update({'coat': {'girl':(114,58,98),'boy':(57,106,141),'mother':(80,113,91),'father':(73,89,109),'grandmother':(133,105,143)}.get(kind,COLORS['coat'])})
+    a.joint('Body',(0,1.05,0))
+    a.blob('Tailored torso',(0,1.18,0),(.39,.50,.23),coat)
+    if santa:
+        a.tube('Long fur-lined coat',(0,.30,0),(0,1.40,0),.43,'coat',.34,18)
+        a.tube('White coat hem',(0,.27,0),(0,.39,0),.45,'white',.45,18)
+    if mole:
+        for x in (-.24,0,.24): a.model.cube('Shakhtar black vertical jersey stripe',(x,1.2,-.228),(.10,.74,.035),'black')
+        a.model.cube('Club chest badge',( -.20,1.48,-.265),(.11,.14,.025),'gold')
+    else:
+        a.model.cube('Coat opening gold braid',(0,1.10,-.235),(.035,.80,.025),'gold')
+        for y in (.85,1.03,1.21,1.39): a.blob('Gold button',(.08,y,-.248),(.026,.026,.018),'gold',8,3)
+    a.model.cube('Waist belt',(0,.91,-.01),(.69,.09,.46),'black')
+    a.model.cube('Belt buckle',(0,.91,-.255),(.13,.10,.03),'gold')
+    a.joint('Head',(0,1.58,0),'Body')
+    if mole:
+        a.blob('Large mascot mole head',(0,1.85,0),(.48,.43,.42),'grey')
+        a.blob('Mole long muzzle',(0,1.73,-.36),(.30,.20,.38),'grey_light')
+        a.blob('Mole pink nose',(0,1.78,-.69),(.18,.12,.12),'pink')
+        for side in (-1,1):
+            a.blob('White eye',(side*.19,1.97,-.36),(.11,.12,.07),'white')
+            a.blob('Eye pupil',(side*.19,1.97,-.425),(.04,.06,.02),'black')
+        for x in (-.15,0,.15): a.tube('Tuft of hair',(x,2.12,.03),(x*.7,2.39,.02),.085,'black',.01,6)
+    else:
+        a.blob('Head',(0,1.73,0),(.19,.235,.18),'skin')
+        a.blob('Nose',(0,1.73,-.19),(.045,.065,.065),'skin')
+        for side in (-1,1):
+            a.blob('Ear',(side*.19,1.72,0),(.045,.075,.05),'skin')
+            a.blob('Eye',(side*.075,1.79,-.17),(.024,.022,.018),'black',8,3)
+        if santa:
+            a.blob('White beard',(0,1.47,-.15),(.22,.31,.16),'white')
+            a.blob('White moustache',(0,1.69,-.22),(.17,.055,.05),'white')
+            a.tube('Ded Moroz hat',(0,1.91,0),(.03,2.17,.02),.215,'coat',.06,14)
+            a.tube('Hat fur band',(0,1.90,0),(0,1.98,0),.23,'white',.23,14)
+        elif kind == 'trainer':
+            a.tube('Ringmaster top hat brim',(0,1.94,0),(0,1.98,0),.25,'black',None,16)
+            a.tube('Ringmaster top hat',(0,1.98,0),(0,2.25,0),.175,'black',.19,16)
+            a.tube('Hat ribbon',(0,1.99,0),(0,2.04,0),.18,'gold',None,16)
+    if kind in ('girl','mother','grandmother'):
+        a.blob('Styled hair',(0,1.84,.025),(.22,.20,.19),'hair',20,8)
+        if kind == 'girl':
+            for side in (-1,1):a.blob('Hair braid',(side*.21,1.57,.03),(.065,.25,.07),'hair')
+        if kind == 'grandmother':
+            a.blob('Silver hair bun',(0,1.88,.16),(.12,.12,.11),'white')
+            for side in (-1,1):a.tube('Spectacle lens rim',(side*.075,1.80,-.17),(side*.075,1.80,-.19),.05,'gold',None,12)
+    elif kind in ('boy','father'):
+        a.blob('Short hair',(0,1.91,.015),(.195,.08,.18),'hair')
+    if mole:
+        for side in (-1,1):
+            a.blob('Upper cheek',(side*.31,1.73,-.31),(.16,.18,.17),'grey_light')
+            a.blob('Mole ear',(side*.43,1.99,.04),(.11,.15,.075),'grey')
+            a.tube('Football shorts',(side*.18,.85,0),(side*.18,.60,0),.17,'black',.15)
+        a.tube('Jersey round collar',(0,1.52,0),(0,1.58,0),.22,'black',.20)
+        for x in (-.30,.30):a.tube('Costume brow',(x,2.08,-.28),(x*.4,2.10,-.36),.045,'grey',.035)
+    for side in (-1,1):
+        suffix='L' if side<0 else 'R'
+        a.joint('Arm'+suffix,(side*.35,1.44,0),'Body')
+        a.tube('Sleeve',(side*.35,1.45,0),(side*.52,.98,-.015),.145,coat,.11)
+        a.tube('Sleeve cuff',(side*.50,1.03,-.015),(side*.54,.93,-.02),.13,'white' if santa else 'gold',.13)
+        a.blob('Glove or hand',(side*.55,.85,-.03),(.13,.16,.12),'white' if mole or santa else 'skin')
+        if mole:
+            for i in range(3):a.tube('Mole ivory claw',(side*(.48+i*.06),.82,-.12),(side*(.48+i*.06),.73,-.16),.024,'ivory',.004,6)
+        a.joint('Leg'+suffix,(side*.18,.82,0),'Body')
+        a.tube('Trouser leg',(side*.18,.85,0),(side*.19,.22,.01),.14,'black' if not mole else 'white',.105)
+        a.blob('Boot',(side*.19,.13,-.09),(.15,.13,.28),'black' if not mole else 'white')
+    if santa:
+        a.joint('Staff',(.6,.9,-.03),'ArmR')
+        a.tube('Frost staff',(.67,.05,-.10),(.67,2.2,-.10),.035,'gold',None,8)
+        a.blob('Staff crystal',(.67,2.29,-.10),(.11,.18,.11),'white')
+    a.export(2.4 if mole else 2.3)
+
+
+if __name__=='__main__':
+    proboscidean('mammoth',True); proboscidean('elephant',False)
+    quadruped('tiger',True); quadruped('dog',False)
+    person('ugolyok','mole'); person('ded-moroz','santa'); person('trainer','trainer')
+    for kind in ('girl','boy','mother','father','grandmother'):person(kind,kind)
+    (ROOT/'SourceAssets/models/mascots/catalog.json').write_text(json.dumps({'units':'metres','assets':CATALOG},ensure_ascii=False,indent=2))
+    print('Seven articulated actor models, joint manifests and Unity mesh parts exported')

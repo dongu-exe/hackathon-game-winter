@@ -27,12 +27,13 @@ namespace GameHackathon.Core
 
         private void Update()
         {
+            if (InGameMenu.IsOpen) { return; }
             Vector2 input = new Vector2(
-                (Input.GetKey(KeyCode.D) ? 1f : 0f) - (Input.GetKey(KeyCode.A) ? 1f : 0f),
-                (Input.GetKey(KeyCode.W) ? 1f : 0f) - (Input.GetKey(KeyCode.S) ? 1f : 0f));
+                (GameSettings.Held(GameAction.Right) ? 1f : 0f) - (GameSettings.Held(GameAction.Left) ? 1f : 0f),
+                (GameSettings.Held(GameAction.Forward) ? 1f : 0f) - (GameSettings.Held(GameAction.Backward) ? 1f : 0f));
             Move(input, Time.deltaTime,
-                Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift),
-                Input.GetKeyDown(KeyCode.Space));
+                GameSettings.Held(GameAction.Sprint),
+                GameSettings.Pressed(GameAction.Jump));
         }
 
         public void Move(Vector2 input, float deltaTime, bool sprint = false, bool jump = false)

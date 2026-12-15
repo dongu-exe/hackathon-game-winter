@@ -21,7 +21,7 @@
 Unity 6000.7.0f1, URP 17.7, Android/iOS; одна единица — один метр, Y вверх.
 Общие ресурсы — `Assets/Art`, `Assets/Prefabs`, код — `Assets/Scripts/Core`.
 Исходники Blockbench и библиотека моделей — `SourceAssets/models`; экспорты в Unity
-хранятся в `Assets/Art/Models`. Музыка — `Assets/sounds/<LocationId>`, настройки
+обновляет `scripts/sync_assets.py`. Музыка — `Assets/sounds/<LocationId>`, настройки
 `LocationMusicSettings` — в Data локации. Сохраняй источник и лицензию сторонних ассетов.
 
 Четыре разработчика работают каждый в своей сцене и личной ветке.
