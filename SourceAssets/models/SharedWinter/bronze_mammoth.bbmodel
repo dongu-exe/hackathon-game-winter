@@ -49,7 +49,7 @@
     {
       "type": "mesh",
       "name": "Heavy body",
-      "uuid": "aa54935f-befd-47ac-beda-0116f9fdb3c6",
+      "uuid": "cb9a0ca0-7e16-4d75-8aa4-5bd4831e5f21",
       "origin": [
         0,
         0,
@@ -3018,7 +3018,7 @@
     {
       "type": "mesh",
       "name": "Shoulder hump",
-      "uuid": "a9e84138-db54-45d9-a22c-ddd1f39ac1e2",
+      "uuid": "e9a6e24d-79d8-4966-a46f-c2fb543294f4",
       "origin": [
         0,
         0,
@@ -5007,7 +5007,7 @@
     {
       "type": "mesh",
       "name": "Head",
-      "uuid": "badde9e1-e1b7-4dc6-991e-b732fcf7493a",
+      "uuid": "a13e1dc8-a827-4085-9e60-99183f2a5b99",
       "origin": [
         0,
         0,
@@ -6996,7 +6996,7 @@
     {
       "type": "mesh",
       "name": "Small ear",
-      "uuid": "5521463b-2eb2-4c54-bc33-352497c0957c",
+      "uuid": "1150565c-28e0-45cc-81e0-ee524bbee16c",
       "origin": [
         0,
         0,
@@ -8054,7 +8054,7 @@
     {
       "type": "mesh",
       "name": "Leg",
-      "uuid": "06788fb1-70c9-4f2a-969d-06312503dcbb",
+      "uuid": "571d6859-8b58-4c4f-94d5-ecbac1498869",
       "origin": [
         0,
         0,
@@ -8416,7 +8416,7 @@
     {
       "type": "mesh",
       "name": "Leg",
-      "uuid": "b4e7e064-9953-4f33-a27e-1f2debeb197c",
+      "uuid": "b37a6050-4421-43aa-9cb9-1b7c3bbb0e90",
       "origin": [
         0,
         0,
@@ -8778,7 +8778,7 @@
     {
       "type": "mesh",
       "name": "Eye",
-      "uuid": "9a8ee333-ad85-4951-978f-383170d483f5",
+      "uuid": "dffdd5cf-236a-42c8-b135-f718582dbe16",
       "origin": [
         0,
         0,
@@ -9395,7 +9395,7 @@
     {
       "type": "mesh",
       "name": "Sweeping bronze tusk",
-      "uuid": "c8c40bee-f806-49bc-a8d8-0f97b759d40a",
+      "uuid": "fbdbdfe1-b8cc-45fa-8f82-697ea085c07c",
       "origin": [
         0,
         0,
@@ -9710,7 +9710,7 @@
     {
       "type": "mesh",
       "name": "Sweeping bronze tusk",
-      "uuid": "6b11e1bd-c3bf-4af8-95bc-34a73ce7d019",
+      "uuid": "bea75f6c-531e-4f9d-8c69-8e4098e76cc4",
       "origin": [
         0,
         0,
@@ -10025,7 +10025,7 @@
     {
       "type": "mesh",
       "name": "Sweeping bronze tusk",
-      "uuid": "a88faa2a-c288-4e4e-b159-7b02fa1bd184",
+      "uuid": "5e9bca67-d9ea-4fd6-9488-b4cf4237b9b1",
       "origin": [
         0,
         0,
@@ -10340,7 +10340,7 @@
     {
       "type": "mesh",
       "name": "Sweeping bronze tusk",
-      "uuid": "13ceb02e-f70d-4951-9601-aeaee03dcd1b",
+      "uuid": "d2bf16ce-2c31-4e4a-8765-2d7795958605",
       "origin": [
         0,
         0,
@@ -10655,7 +10655,7 @@
     {
       "type": "mesh",
       "name": "Small ear",
-      "uuid": "fb57ced0-0173-41b6-980c-153120629c64",
+      "uuid": "fb791686-4d3f-4116-94d7-3c6460be6a22",
       "origin": [
         0,
         0,
@@ -11713,7 +11713,7 @@
     {
       "type": "mesh",
       "name": "Leg",
-      "uuid": "92b7b5fe-2fee-43c1-ac74-125c00e507da",
+      "uuid": "e0ddced2-5c30-4c15-8c40-fb57b0cdebe7",
       "origin": [
         0,
         0,
@@ -12075,7 +12075,7 @@
     {
       "type": "mesh",
       "name": "Leg",
-      "uuid": "809dd66b-f060-421e-a50a-e3574b99f9f4",
+      "uuid": "a297f574-0f37-4bee-a342-fb5824fbdc4b",
       "origin": [
         0,
         0,
@@ -12437,7 +12437,7 @@
     {
       "type": "mesh",
       "name": "Eye",
-      "uuid": "9d638ecc-20d6-48ab-aee7-caf2288597e7",
+      "uuid": "ed7f8a0b-4e5c-46b4-b42d-8f85d3772a04",
       "origin": [
         0,
         0,
@@ -13054,7 +13054,7 @@
     {
       "type": "mesh",
       "name": "Sweeping bronze tusk",
-      "uuid": "0ca5dc64-e4ea-41d5-b623-dc4d9894eccd",
+      "uuid": "938e29ff-dd84-4f48-8cb2-524aebd0e2a2",
       "origin": [
         0,
         0,
@@ -13369,7 +13369,7 @@
     {
       "type": "mesh",
       "name": "Sweeping bronze tusk",
-      "uuid": "5291c6d2-ad28-424c-b0ef-3368d1f1b706",
+      "uuid": "b440d6cc-8fee-473c-b9cb-7dbe768fd32d",
       "origin": [
         0,
         0,
@@ -13684,7 +13684,7 @@
     {
       "type": "mesh",
       "name": "Sweeping bronze tusk",
-      "uuid": "56505b34-4db0-4e80-9139-6c40b7e356aa",
+      "uuid": "28b41d75-d939-40f4-a5da-fc5b405de023",
       "origin": [
         0,
         0,
@@ -13999,7 +13999,7 @@
     {
       "type": "mesh",
       "name": "Sweeping bronze tusk",
-      "uuid": "9737c976-c166-4b0b-8cdf-d8a57b492481",
+      "uuid": "05c82184-d203-4b83-b6c9-26ede25db367",
       "origin": [
         0,
         0,
@@ -14314,7 +14314,7 @@
     {
       "type": "mesh",
       "name": "Trunk",
-      "uuid": "267b039f-c5eb-4988-aa35-392d9130de71",
+      "uuid": "ad009964-0b80-4b6f-9d2b-765461045445",
       "origin": [
         0,
         0,
@@ -14723,7 +14723,7 @@
     {
       "type": "mesh",
       "name": "Trunk",
-      "uuid": "9b46a1e0-dd00-467f-aa62-9407d946ce93",
+      "uuid": "6c418dbd-2642-4629-b52f-3ee1b0600d23",
       "origin": [
         0,
         0,
@@ -15132,7 +15132,7 @@
     {
       "type": "mesh",
       "name": "Trunk",
-      "uuid": "c3eb3751-ed01-4e14-9255-8f4554d14412",
+      "uuid": "be26104b-f00f-4d09-95d3-fde69918bd44",
       "origin": [
         0,
         0,
@@ -15541,7 +15541,7 @@
     {
       "type": "mesh",
       "name": "Trunk",
-      "uuid": "a2585f80-f8fe-46b4-849f-4236a08b7893",
+      "uuid": "8ecc3bdd-83f3-4909-b68f-9d4c99b47a86",
       "origin": [
         0,
         0,
@@ -15950,7 +15950,7 @@
     {
       "type": "mesh",
       "name": "Tail",
-      "uuid": "39e19bb5-53ec-4c0d-a9e7-b1a35be550f2",
+      "uuid": "11776779-0f01-441c-9cc7-b4a1f742487c",
       "origin": [
         0,
         0,
@@ -16219,7 +16219,7 @@
   "textures": [
     {
       "name": "architectural_palette.png",
-      "uuid": "dff74739-8933-431b-80cc-57fbf6ab82f6",
+      "uuid": "e94b622b-7b08-433b-95b3-dcc9bdf76012",
       "id": "0",
       "particle": false,
       "uv_width": 34,
@@ -16230,7 +16230,7 @@
   "groups": [
     {
       "name": "Faceted bronze body and head",
-      "uuid": "2a1af2e6-7d0a-41eb-92d6-03e6688fcf27",
+      "uuid": "8face925-3f59-4ccb-8de2-507bac1e4d84",
       "origin": [
         0,
         0,
@@ -16241,33 +16241,33 @@
   ],
   "outliner": [
     {
-      "uuid": "2a1af2e6-7d0a-41eb-92d6-03e6688fcf27",
+      "uuid": "8face925-3f59-4ccb-8de2-507bac1e4d84",
       "isOpen": false,
       "children": [
-        "aa54935f-befd-47ac-beda-0116f9fdb3c6",
-        "a9e84138-db54-45d9-a22c-ddd1f39ac1e2",
-        "badde9e1-e1b7-4dc6-991e-b732fcf7493a",
-        "5521463b-2eb2-4c54-bc33-352497c0957c",
-        "06788fb1-70c9-4f2a-969d-06312503dcbb",
-        "b4e7e064-9953-4f33-a27e-1f2debeb197c",
-        "9a8ee333-ad85-4951-978f-383170d483f5",
-        "c8c40bee-f806-49bc-a8d8-0f97b759d40a",
-        "6b11e1bd-c3bf-4af8-95bc-34a73ce7d019",
-        "a88faa2a-c288-4e4e-b159-7b02fa1bd184",
-        "13ceb02e-f70d-4951-9601-aeaee03dcd1b",
-        "fb57ced0-0173-41b6-980c-153120629c64",
-        "92b7b5fe-2fee-43c1-ac74-125c00e507da",
-        "809dd66b-f060-421e-a50a-e3574b99f9f4",
-        "9d638ecc-20d6-48ab-aee7-caf2288597e7",
-        "0ca5dc64-e4ea-41d5-b623-dc4d9894eccd",
-        "5291c6d2-ad28-424c-b0ef-3368d1f1b706",
-        "56505b34-4db0-4e80-9139-6c40b7e356aa",
-        "9737c976-c166-4b0b-8cdf-d8a57b492481",
-        "267b039f-c5eb-4988-aa35-392d9130de71",
-        "9b46a1e0-dd00-467f-aa62-9407d946ce93",
-        "c3eb3751-ed01-4e14-9255-8f4554d14412",
-        "a2585f80-f8fe-46b4-849f-4236a08b7893",
-        "39e19bb5-53ec-4c0d-a9e7-b1a35be550f2"
+        "cb9a0ca0-7e16-4d75-8aa4-5bd4831e5f21",
+        "e9a6e24d-79d8-4966-a46f-c2fb543294f4",
+        "a13e1dc8-a827-4085-9e60-99183f2a5b99",
+        "1150565c-28e0-45cc-81e0-ee524bbee16c",
+        "571d6859-8b58-4c4f-94d5-ecbac1498869",
+        "b37a6050-4421-43aa-9cb9-1b7c3bbb0e90",
+        "dffdd5cf-236a-42c8-b135-f718582dbe16",
+        "fbdbdfe1-b8cc-45fa-8f82-697ea085c07c",
+        "bea75f6c-531e-4f9d-8c69-8e4098e76cc4",
+        "5e9bca67-d9ea-4fd6-9488-b4cf4237b9b1",
+        "d2bf16ce-2c31-4e4a-8765-2d7795958605",
+        "fb791686-4d3f-4116-94d7-3c6460be6a22",
+        "e0ddced2-5c30-4c15-8c40-fb57b0cdebe7",
+        "a297f574-0f37-4bee-a342-fb5824fbdc4b",
+        "ed7f8a0b-4e5c-46b4-b42d-8f85d3772a04",
+        "938e29ff-dd84-4f48-8cb2-524aebd0e2a2",
+        "b440d6cc-8fee-473c-b9cb-7dbe768fd32d",
+        "28b41d75-d939-40f4-a5da-fc5b405de023",
+        "05c82184-d203-4b83-b6c9-26ede25db367",
+        "ad009964-0b80-4b6f-9d2b-765461045445",
+        "6c418dbd-2642-4629-b52f-3ee1b0600d23",
+        "be26104b-f00f-4d09-95d3-fde69918bd44",
+        "8ecc3bdd-83f3-4909-b68f-9d4c99b47a86",
+        "11776779-0f01-441c-9cc7-b4a1f742487c"
       ]
     }
   ]

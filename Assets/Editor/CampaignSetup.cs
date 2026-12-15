@@ -44,9 +44,12 @@ namespace GameHackathon.Editor
             Directory.CreateDirectory("Assets/Art/Materials/Winter");
             AssetDatabase.Refresh();
             ConfigureRenderPipeline();
-            CreateTravellerPrefab();
+            ConfigureGameIcon();
+            ConfigureLocationAudio();
             BuildActorPrefabs();
+            CreateTravellerPrefab();
             BuildSharedFurniture();
+            ConfigureTreeCollisions();
             foreach (string name in new[] { "bronze_mammoth", "holiday_spruce" })
             {
                 var instance = ImportCampaignModel("SharedWinter", name, null, name != "snow_crown" && name != "holiday_spruce");
@@ -57,7 +60,7 @@ namespace GameHackathon.Editor
             CreateWinterLocation("CircusKosmos", CircusScene, 78, new Vector3(0, .25f, -63.96f));
             CreateWinterLocation("CentralPark", SquareScene, 112, new Vector3(0, .25f, -68));
             UpdateArenaForCampaign();
-            UpdateForgedParkForWinter();
+            // Forged Figures Park is maintained by its author; preserve its scene and local assets.
             CreateApartments();
             CreateMainMenu();
             ConfigureCampaignBuild();
@@ -201,6 +204,7 @@ namespace GameHackathon.Editor
             var original = UnityEngine.Object.FindAnyObjectByType<ThirdPersonPlayer>();
             var copy = UnityEngine.Object.Instantiate(original.gameObject);
             copy.name = "Traveller";
+            UpgradeTravellerVisual(copy);
             foreach (var behaviour in copy.GetComponentsInChildren<MonoBehaviour>())
             {
                 if (behaviour != null && behaviour.GetType().Name == "ParkWalk")
@@ -346,6 +350,11 @@ namespace GameHackathon.Editor
                 settings = ScriptableObject.CreateInstance<LocationMusicSettings>();
                 settings.volume = .025f; AssetDatabase.CreateAsset(settings, path);
             }
+            if (id != "CircusKosmos")
+            {
+                settings.instrumental = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/sounds/DonbassArena/once-more-metal.wav");
+                settings.volume = .10f / 3f; settings.loop = true;
+            }
             settings.name = id + "Music"; EditorUtility.SetDirty(settings);
             new GameObject("Location music").AddComponent<LocationMusic>().settings = settings;
         }
@@ -365,9 +374,9 @@ namespace GameHackathon.Editor
                     bool pavement = name == "path" || name == "paving" || name == "Pavers";
                     if (!snow && !pavement)
                     {
-                        if (name == "cp_light_gold" || name == "cp_light_ice")
+                        if (name == "cp_light_gold" || name == "cp_light_ice" || name == "cp_sculpture")
                         {
-                            original.SetColor("_EmissionColor", original.GetColor("_BaseColor") * (name == "cp_light_ice" ? .30f : .52f));
+                            original.SetColor("_EmissionColor", original.GetColor("_BaseColor") * (name == "cp_light_gold" ? 1.2f : name == "cp_sculpture" ? .32f : .8f));
                             EditorUtility.SetDirty(original);
                         }
                         continue;
@@ -427,6 +436,7 @@ namespace GameHackathon.Editor
             EditorSceneManager.OpenScene(ForgedScene);
             ClearTransitionPads();
             var player = UnityEngine.Object.FindAnyObjectByType<ThirdPersonPlayer>();
+            UpgradeTravellerVisual(player.gameObject);
             CreateSnow(player.transform);
             ReplaceForgedTrees();
             RefineForgedLawns();

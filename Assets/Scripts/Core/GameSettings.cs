@@ -3,29 +3,46 @@ using UnityEngine;
 
 namespace GameHackathon.Core
 {
-    public enum GameAction { Forward, Backward, Left, Right, Sprint, Jump, Interact, Look }
+    public enum GameAction { Forward, Backward, Left, Right, Sprint, Interact, Look, Hit, Continue }
 
     public static class GameSettings
     {
-        private static readonly KeyCode[] defaults = { KeyCode.W, KeyCode.S, KeyCode.A, KeyCode.D, KeyCode.LeftShift, KeyCode.Space, KeyCode.E, KeyCode.Mouse1 };
-        private static readonly string[] labels = { "Вперёд", "Назад", "Влево", "Вправо", "Бег", "Прыжок", "Взаимодействие", "Камера" };
-        private static readonly KeyCode[] keys = new KeyCode[8];
+        private static readonly KeyCode[] defaults = { KeyCode.W, KeyCode.S, KeyCode.A, KeyCode.D, KeyCode.LeftShift, KeyCode.E, KeyCode.Mouse1, KeyCode.Space, KeyCode.Return };
+        private static readonly string[] labels = { "Вперёд", "Назад", "Влево", "Вправо", "Бег", "Взаимодействие / осмотр", "Камера", "Попадание в зону", "Продолжить" };
+        private static readonly KeyCode[] keys = (KeyCode[])defaults.Clone();
         private static Vector2 scroll;
         private static int capturing = -1;
         public static float Brightness { get; private set; } = 1f;
         public static bool IsCapturing => capturing >= 0;
         public static event Action Changed;
+        private static string Pref(string key) => Application.isBatchMode ? "qa-" + key : key;
+
+        public static void ResetBindings()
+        {
+            for (int i = 0; i < keys.Length; i++)
+            {
+                keys[i] = defaults[i];
+                PlayerPrefs.DeleteKey(Pref("key-" + (GameAction)i));
+            }
+            PlayerPrefs.DeleteKey(Pref("key-Jump"));
+            PlayerPrefs.Save(); capturing = -1; Changed?.Invoke();
+        }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         public static void Load()
         {
+#if UNITY_EDITOR
+            const string resetRequest = "UserSettings/reset-controls.request";
+            if (!Application.isBatchMode && System.IO.File.Exists(resetRequest))
+            { ResetBindings(); System.IO.File.Delete(resetRequest); }
+#endif
             for (int i = 0; i < keys.Length; i++)
             {
-                var saved = (KeyCode)PlayerPrefs.GetInt("key-" + (GameAction)i, (int)defaults[i]);
+                var saved = (KeyCode)PlayerPrefs.GetInt(Pref("key-" + (GameAction)i), (int)defaults[i]);
                 keys[i] = Enum.IsDefined(typeof(KeyCode), saved) && saved != KeyCode.None && saved != KeyCode.Escape ? saved : defaults[i];
             }
-            Brightness = Mathf.Clamp(PlayerPrefs.GetFloat("brightness", 1f), .5f, 1.75f);
-            AudioListener.volume = Mathf.Clamp01(PlayerPrefs.GetFloat("master-volume", 1f));
+            Brightness = Mathf.Clamp(PlayerPrefs.GetFloat(Pref("brightness"), 1f), .5f, 1.75f);
+            AudioListener.volume = Mathf.Clamp01(PlayerPrefs.GetFloat(Pref("master-volume"), 1f));
             capturing = -1; Changed?.Invoke();
         }
 
@@ -33,7 +50,7 @@ namespace GameHackathon.Core
         public static bool Held(GameAction action) => Input.GetKey(Key(action))
             || (action == GameAction.Sprint && Key(action) == KeyCode.LeftShift && Input.GetKey(KeyCode.RightShift));
         public static bool Pressed(GameAction action) => Input.GetKeyDown(Key(action));
-        public static string KeyLabel(GameAction action) => Key(action).ToString().Replace("LeftShift", "Shift").Replace("Space", "Пробел").Replace("Mouse1", "ПКМ");
+        public static string KeyLabel(GameAction action) => Key(action).ToString().Replace("LeftShift", "Shift").Replace("Space", "Пробел").Replace("Mouse1", "ПКМ").Replace("Return", "Enter");
         public static void CancelCapture() { capturing = -1; }
 
         public static bool Bind(GameAction action, KeyCode key)
@@ -41,15 +58,15 @@ namespace GameHackathon.Core
             if (key == KeyCode.None || key == KeyCode.Escape || !Enum.IsDefined(typeof(KeyCode), key)) { return false; }
             int index = (int)action;
             for (int i = 0; i < keys.Length; i++)
-            { if (i != index && keys[i] == key) { keys[i] = keys[index]; PlayerPrefs.SetInt("key-" + (GameAction)i, (int)keys[i]); } }
-            keys[index] = key; PlayerPrefs.SetInt("key-" + action, (int)key); PlayerPrefs.Save(); Changed?.Invoke();
+            { if (i != index && keys[i] == key) { keys[i] = keys[index]; PlayerPrefs.SetInt(Pref("key-" + (GameAction)i), (int)keys[i]); } }
+            keys[index] = key; PlayerPrefs.SetInt(Pref("key-" + action), (int)key); PlayerPrefs.Save(); Changed?.Invoke();
             return true;
         }
 
         public static void SetDisplay(float volume, float brightness)
         {
             AudioListener.volume = Mathf.Clamp01(volume); Brightness = Mathf.Clamp(brightness, .5f, 1.75f);
-            PlayerPrefs.SetFloat("master-volume", AudioListener.volume); PlayerPrefs.SetFloat("brightness", Brightness);
+            PlayerPrefs.SetFloat(Pref("master-volume"), AudioListener.volume); PlayerPrefs.SetFloat(Pref("brightness"), Brightness);
             PlayerPrefs.Save(); Changed?.Invoke();
         }
 
@@ -61,7 +78,7 @@ namespace GameHackathon.Core
             var button = ParkUI.Button; button.fontSize = body.fontSize;
             GUI.Label(new Rect(rect.x, rect.y + pad * .3f, rect.width, row), "Настройки", ParkUI.Title);
             Rect view = new Rect(rect.x + pad, rect.y + row + pad, rect.width - pad * 2, rect.height - row * 2.4f - pad * 2);
-            scroll = GUI.BeginScrollView(view, scroll, new Rect(0, 0, view.width - 22, row * 17));
+            scroll = GUI.BeginScrollView(view, scroll, new Rect(0, 0, view.width - 22, row * 18));
             float width = view.width - 28;
             GUI.Label(new Rect(0, 0, width, row), "Громкость: " + Mathf.RoundToInt(AudioListener.volume * 100) + "%", body);
             float volume = GUI.HorizontalSlider(new Rect(0, row, width, row * .4f), AudioListener.volume, 0, 1);
@@ -75,12 +92,11 @@ namespace GameHackathon.Core
                 GUI.Label(new Rect(0, y, width * .52f, row * .85f), labels[i], body);
                 if (GUI.Button(new Rect(width * .55f, y, width * .45f, row * .85f), capturing == i ? "Нажмите клавишу…" : KeyLabel((GameAction)i), button)) { capturing = i; }
             }
-            if (GUI.Button(new Rect(0, row * 12.7f, width, row), "Клавиши по умолчанию", button))
+            if (GUI.Button(new Rect(0, row * 13.7f, width, row), "Клавиши по умолчанию", button))
             {
-                for (int i = 0; i < keys.Length; i++) { keys[i] = defaults[i]; PlayerPrefs.DeleteKey("key-" + (GameAction)i); }
-                PlayerPrefs.Save(); capturing = -1; Changed?.Invoke();
+                ResetBindings();
             }
-            GUI.Label(new Rect(0, row * 14, width, row * 2.5f), "Super Circus — Kevin MacLeod\nincompetech.com · CC BY 4.0", body);
+            GUI.Label(new Rect(0, row * 15, width, row * 2.5f), "Super Circus — Kevin MacLeod\nincompetech.com · CC BY 4.0", body);
             GUI.EndScrollView();
             if (GUI.Button(new Rect(rect.x + pad, rect.yMax - row - pad, rect.width - pad * 2, row), "Назад", button))
             { CancelCapture(); close(); }

@@ -37,6 +37,14 @@
       "branch": "alexander",
       "status": "awaiting-manual-test",
       "scene": "Assets/Locations/CentralPark/Scenes/central-park.unity"
+    },
+    {
+      "id": "ChildrenApartments",
+      "name": "Четыре квартиры — новогодние желания",
+      "developer": "Александр",
+      "branch": "alexander",
+      "status": "awaiting-manual-test",
+      "scene": "Assets/Locations/ChildrenApartments/Scenes/children-apartments.unity"
     }
   ],
   "developers": [

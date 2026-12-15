@@ -74,7 +74,7 @@ def export(model, folder, name):
     compact_model(model, folder, name)
     path = ROOT / 'SourceAssets/models' / folder / name
     model.save(path.with_suffix('.bbmodel'))
-    model.export_obj(path.with_suffix('.obj'))
+    model.export_obj(path.with_suffix('.obj'), chunk_size=32 if folder in ('YugorskyPark','CircusKosmos','CentralPark') else None)
     target = ROOT / 'Assets/Art/Models' / folder
     target.mkdir(parents=True, exist_ok=True)
     for suffix in ('.obj', '.mtl'):
@@ -115,11 +115,11 @@ def wall_segment(model, name, radius, angle, width_angle, bottom, height, color)
                rotation_y=90 - math.degrees(a))
 
 
-def ring(model, name, inner, outer, y, color, sides=96, top_y=None):
+def ring(model, name, inner, outer, y, color, sides=96, top_y=None, center=(0, 0)):
     vertices = []
     for radius, level in ((inner, y), (outer, y if top_y is None else top_y)):
-        vertices += [(radius * math.cos(i * math.tau / sides), level,
-                      radius * math.sin(i * math.tau / sides)) for i in range(sides)]
+        vertices += [(center[0] + radius * math.cos(i * math.tau / sides), level,
+                      center[1] + radius * math.sin(i * math.tau / sides)) for i in range(sides)]
     return model.mesh(name, vertices, [[i, (i + 1) % sides,
         (i + 1) % sides + sides, i + sides] for i in range(sides)], color)
 
@@ -599,10 +599,19 @@ def holiday_tree():
         'cp_fir': (31, 77, 62), 'cp_light_gold': (255, 213, 122), 'cp_light_ice': (177, 225, 247)})
     model.group('Evergreen tiers with snow edges')
     cylinder(model, 'Trunk', (0, 0, 0), (0, 4, 0), .42, 'cp_wood', 8)
-    for i in range(10):
-        y = 1.0 + i * 1.85
-        radius = 6.6 * (1 - i / 11)
-        cylinder(model, 'Fir crown tier', (0, y, 0), (0, y + 4.0, 0), radius, 'cp_fir', 14, .05)
+    for i in range(14):
+        y = .9 + i * 1.40; radius = 6.4 * (1-i/15)
+        cylinder(model,'Dense inner spruce crown',(0,y,0),(0,y+2.8,0),radius*.72,'cp_fir',16,.08)
+        for j in range(11):
+            angle=j*math.tau/11+i*.32
+            tip=(math.cos(angle)*radius,y-.18,math.sin(angle)*radius)
+            start=(math.cos(angle)*radius*.18,y+.56,math.sin(angle)*radius*.18)
+            cylinder(model,'Drooping fir branch',start,tip,.32*(1-i/18),'cp_fir',7,.025)
+            for side in (-1,1):
+                t=angle+side*.38
+                end=(math.cos(t)*radius*.82,y+.12,math.sin(t)*radius*.82)
+                base=(math.cos(angle)*radius*.43,y+.40,math.sin(angle)*radius*.43)
+                cylinder(model,'Fan-shaped spruce bough',base,end,.23*(1-i/18),'cp_fir',6,.025)
 
     model.group('Gold garlands and red gold ornaments')
     for i in range(120):
@@ -653,7 +662,7 @@ def add_palace(model):
         x,z=-101+math.cos(a)*10.3,-7+math.sin(a)*10.3
         cylinder(model,'Turret pilaster',(x,.7,z),(x,29.3,z),.14,'cp_white',8)
     for y in (4.8,9,13.2,17.4,21.6,25.8,29.3):
-        ring(model,'Turret moulded cornice',10.15,10.6,y,'cp_white',48)
+        ring(model,'Turret moulded cornice',10.15,10.6,y,'cp_white',48,center=(-101,-7))
     model.cube('Green mansard east wing',(-112,24.5,15),(23,2,52.5),'cp_roof')
     for row in range(10):
         z=-6+row*4.6
@@ -695,17 +704,8 @@ def square():
     for x in (-64, -32, 0, 32, 64): path(model, x, 0, 3, 170)
     for z in (-72, -40, 0, 40, 72): path(model, 0, z, 160, 3)
     add_palace(model)
-    model.group('Post office and theatre city edges, approximate massing')
-    model.cube('Post office main wing', (105, 12, 15), (25, 24, 76), 'cp_concrete')
-    model.cube('Post office tower', (105, 17, -25), (22, 34, 20), 'cp_palace')
-    model.cube('Post office snow cornice', (105, 34.2, -25), (24, .8, 22), 'cp_frame')
-    for floor in range(6):
-        for row in range(13):
-            model.cube('Post office window', (92.4, 3 + floor * 3.5, -18 + row * 5.2),
-                       (.1, 1.9, 1.4), 'cp_glass')
-    model.cube('Theatre back volume', (0, 11, 117), (65, 22, 25), 'cp_palace')
-    for x in range(-27, 30, 6): cylinder(model, 'Theatre portico column', (x, .1, 102), (x, 17, 102), .65, 'cp_frame', 8)
-    model.cube('Theatre snow pediment', (0, 18, 102), (68, 2, 8), 'cp_frame')
+    from city_details import civic_landmarks, city_edges
+    civic_landmarks(model, text)
     model.group('Lenin monument, granite pedestal and pylon')
     model.cube('Monument lower base', (0, .5, 57), (12, 1, 10), 'cp_granite')
     model.cube('Tall granite pedestal', (0, 4.2, 57), (4.7, 7.4, 4), 'cp_granite')
@@ -805,27 +805,7 @@ def square():
     text(model, 'С НОВЫМ ГОДОМ!', (0, 4.7, -65), 1.3, 'cp_light_ice')
     for x in (-12, 12): cylinder(model, 'New Year greeting arch support', (x, .15, -65), (x, 5.8, -65), .075, 'cp_metal', 6)
     text(model, 'РОССИЯ', (0, 1.8, 32), 2.2, 'cp_light_ice')
-    model.group('Civic architecture — articulated windows, cornices, doors and shopfronts')
-    for x in (-110, 105):
-        front = -94.6 if x < 0 else 92.15
-        for floor in range(7 if x < 0 else 6):
-            y = 1.6 + floor * 3.5
-            model.cube('Continuous facade cornice', (front, y, 15), (.32, .18, 75), 'cp_frame')
-            for z in range(-17, 48, 5):
-                for side in (-1, 1): model.cube('Classical window side trim', (front + (.03 if x < 0 else -.03), y + 1.5, z + side * .9), (.22, 2.2, .14), 'cp_frame')
-                model.cube('Projecting window sill', (front + (.1 if x < 0 else -.1), y + .5, z), (.5, .15, 2), 'cp_frame')
-        for z in (-12, 4, 20, 36):
-            model.cube('Ground-floor shop glazing', (front, 1.65, z), (.17, 2.7, 4), 'cp_glass')
-            model.cube('Entrance awning', (front + (1.0 if x < 0 else -1), 3.5, z), (2.1, .18, 4.6), 'cp_wood')
-    for x in (-125, -95):
-        model.cube('Palace corner pavilion', (x, 17, -23), (7, 34, 9), 'cp_palace')
-        cylinder(model, 'Palace corner roof lantern', (x, 34, -23), (x, 37, -23), 4, 'cp_roof', 8, 1)
-    for z in (-105, 95):
-        for x in (-109, 109):
-            model.cube('Surrounding city block', (x, 10, z), (38, 20, 36), 'cp_palace' if x < 0 else 'cp_concrete')
-            for floor in range(5):
-                for dx in range(-15, 17, 5):
-                    model.cube('City block window', (x + dx, 2.5 + floor * 3.5, z - 18.1), (1.8, 2, .12), 'cp_glass')
+    city_edges(model)
     street(model, -87, 0, 11, 265)
     street(model, 86, 0, 11, 265)
     for x in (-87, 86):

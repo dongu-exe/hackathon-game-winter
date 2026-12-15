@@ -1,8 +1,8 @@
 {
   "id": "boy",
-  "name": "Boy — apartment actor",
+  "name": "Boy — expressive winter story character",
   "units": "metres",
-  "heightApprox": 2.3,
+  "heightApprox": 2.05,
   "rig": "rigid joints; head, limbs and appendages separate; idle and walk-in-place supported",
   "parts": [
     {
@@ -15,11 +15,47 @@
       ]
     },
     {
+      "name": "LegL",
+      "parent": "Body",
+      "pivot": [
+        -0.145,
+        0.83,
+        0
+      ]
+    },
+    {
+      "name": "ShinL",
+      "parent": "LegL",
+      "pivot": [
+        -0.16,
+        0.43,
+        0.015
+      ]
+    },
+    {
+      "name": "LegR",
+      "parent": "Body",
+      "pivot": [
+        0.145,
+        0.83,
+        0
+      ]
+    },
+    {
+      "name": "ShinR",
+      "parent": "LegR",
+      "pivot": [
+        0.16,
+        0.43,
+        0.015
+      ]
+    },
+    {
       "name": "Head",
       "parent": "Body",
       "pivot": [
         0,
-        1.58,
+        1.56,
         0
       ]
     },
@@ -27,36 +63,54 @@
       "name": "ArmL",
       "parent": "Body",
       "pivot": [
-        -0.35,
-        1.44,
+        -0.34,
+        1.38,
         0
       ]
     },
     {
-      "name": "LegL",
-      "parent": "Body",
+      "name": "ForearmL",
+      "parent": "ArmL",
       "pivot": [
-        -0.18,
-        0.82,
-        0
+        -0.46,
+        1.1,
+        -0.035
+      ]
+    },
+    {
+      "name": "HandL",
+      "parent": "ForearmL",
+      "pivot": [
+        -0.48,
+        0.86,
+        -0.12
       ]
     },
     {
       "name": "ArmR",
       "parent": "Body",
       "pivot": [
-        0.35,
-        1.44,
+        0.34,
+        1.38,
         0
       ]
     },
     {
-      "name": "LegR",
-      "parent": "Body",
+      "name": "ForearmR",
+      "parent": "ArmR",
       "pivot": [
-        0.18,
-        0.82,
-        0
+        0.46,
+        1.1,
+        -0.035
+      ]
+    },
+    {
+      "name": "HandR",
+      "parent": "ForearmR",
+      "pivot": [
+        0.48,
+        0.86,
+        -0.12
       ]
     }
   ]

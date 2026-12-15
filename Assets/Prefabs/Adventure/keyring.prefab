@@ -50,15 +50,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7635826562936255635, guid: 537a47e1e62fc5b4ba6d59b952528156, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: 879dbe9bc771b3742bcd5084b84b028d, type: 2}
     - target: {fileID: -7635826562936255635, guid: 537a47e1e62fc5b4ba6d59b952528156, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: 2dd4e326fc1ec034b8c2614f5e813ab2, type: 2}
     - target: {fileID: -7635826562936255635, guid: 537a47e1e62fc5b4ba6d59b952528156, type: 3}
       propertyPath: 'm_Materials.Array.data[2]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: fe7901774a18ab54c95c0179c0848495, type: 2}
     - target: {fileID: 919132149155446097, guid: 537a47e1e62fc5b4ba6d59b952528156, type: 3}
       propertyPath: m_Name

@@ -18,6 +18,9 @@ namespace GameHackathon.Editor
         private static T Field<T>(object instance, string name) =>
             (T)instance.GetType().GetField(name, Private).GetValue(instance);
 
+        private static T Property<T>(object instance, string name) =>
+            (T)instance.GetType().GetProperty(name, Private).GetValue(instance);
+
         private static void Press(Adventure game) => typeof(Adventure).GetField("tapped", Private).SetValue(game, true);
 
         private static void Check(bool valid, string message)
@@ -37,13 +40,43 @@ namespace GameHackathon.Editor
             for (int chapter = 0; chapter < 5; chapter++)
             {
                 string scene = AdventureSave.Scenes[chapter];
-                while (SceneManager.GetActiveScene().name != scene) { yield return 1; }
+                while (SceneManager.GetActiveScene().name != scene)
+                {
+                    var story = Object.FindAnyObjectByType<ApartmentStory>();
+                    if (story != null)
+                    {
+                        yield return 6;
+                        Check(story.Room == chapter, "Apartment " + (chapter + 1));
+                        story.Pose(10);
+                        Check(story.Finished && AdventureSave.Current.introductionSeen, "Gift and wish saved");
+                        LocationPortal.Load(scene);
+                        while (SceneManager.GetActiveScene().name != scene) { yield return 1; }
+                    }
+                    else { yield return 1; }
+                }
                 yield return 6;
                 var game = Object.FindAnyObjectByType<Adventure>();
                 var player = Object.FindAnyObjectByType<ThirdPersonPlayer>();
                 var state = AdventureSave.Current;
                 Check(game && player && state.chapter == chapter, "Arrival " + scene);
                 Check(!Object.FindAnyObjectByType<LocationPortal>(), "Portals disabled");
+                if (chapter == 1 || chapter == 3)
+                {
+                    Check(player.enabled && !Object.FindAnyObjectByType<OutdoorSnow>().IsIndoor, "Start outside landmark");
+                    if (chapter == 1)
+                    {
+                        var entrance = Object.FindAnyObjectByType<ArenaEntrance>();
+                        player.Teleport(entrance.transform.position, Quaternion.identity); entrance.Advance(true, 1.3f);
+                    }
+                    else
+                    {
+                        var entrance = Array.Find(Object.FindObjectsByType<InteriorDoor>(), x => x.enterIndoor);
+                        player.Teleport(entrance.transform.position, Quaternion.identity); entrance.Advance(true, 1.3f);
+                        Check(player.transform.position.z < -22, "Circus foyer before show");
+                        player.Teleport(new Vector3(0,.25f,0), Quaternion.identity);
+                    }
+                    yield return 2; Press(game); yield return 3;
+                }
                 Check(player.enabled == (chapter != 1 && chapter != 3), "Movement");
                 var menu = Object.FindAnyObjectByType<InGameMenu>();
                 menu.SetOpen(true);
@@ -111,6 +144,7 @@ namespace GameHackathon.Editor
                     var door = Object.FindAnyObjectByType<ShopDoor>();
                     shop.followCamera.yaw = 0;
                     player.Teleport(door.transform.position + Vector3.back*2.6f + Vector3.up*.14f, Quaternion.identity);
+                    if (!door.automatic) { door.Toggle(); }
                     yield return 18;
                     Check(door.IsOpen, "Door opens");
                     for (int i = 0; i < 19; i++)
@@ -197,32 +231,37 @@ namespace GameHackathon.Editor
 
         private static IEnumerable<int> Circus(Adventure game, AdventureSave state)
         {
-            Press(game);
-            yield return 2;
-            Press(game);
-            yield return 2;
-            Check(Field<float>(game, "dropTime") > 0 && !Field<bool>(game, "juggling"), "Early press");
-            yield return 20;
-            Press(game);
-            yield return 26;
-            Check(!Field<bool>(game, "juggling"), "Missed pass");
-            yield return 20;
-            Press(game);
-            yield return 2;
-            int hits = 0;
-            while (!state.reward)
+            float previousDelta = Time.captureDeltaTime;
+            Time.captureDeltaTime = .02f;
+            try
             {
-                if (!Field<bool>(game, "juggling")) { throw new Exception("Dropped after " + hits); }
-                float time = Field<float>(game, "elapsed");
-                float zone = .38f + ((Field<int>(game, "pass")*7+2)%5) * .06f;
-                if (!Field<bool>(game, "caught") && Mathf.Abs(Mathf.PingPong(time/2, 1) - zone) < .048f)
+                Press(game); yield return 2;
+                Press(game); yield return 2;
+                Check(Field<float>(game, "dropTime") > 0 && !Field<bool>(game, "juggling"), "Early press fails");
+                yield return 70;
+                Press(game); yield return 75;
+                Check(!Field<bool>(game, "juggling"), "Missed target fails");
+                yield return 70;
+                Press(game); yield return 2;
+                float initialRadius = Property<float>(game, "ZoneRadius"), initialPeriod = Property<float>(game, "Pass");
+                int hits = 0;
+                while (!state.reward)
                 {
-                    Press(game);
-                    hits++;
+                    if (!Field<bool>(game, "juggling")) { throw new Exception("Dropped after " + hits); }
+                    if (Mathf.Abs(Property<float>(game, "Cursor") - Property<float>(game, "Zone")) < Property<float>(game, "ZoneRadius") * .6f)
+                    {
+                        int pass = Field<int>(game, "pass"); float zone = Property<float>(game, "Zone");
+                        Press(game); yield return 1;
+                        Check(Field<int>(game, "pass") == pass+1 && Mathf.Abs(Property<float>(game, "Zone") - zone) >= .2f, "Immediate next zone");
+                        hits++;
+                    }
+                    else { yield return 1; }
                 }
-                yield return 1;
+                Check(Field<float>(game, "elapsed") >= 20 && hits > 5, "Survived twenty seconds");
+                Check(Property<float>(game, "ZoneRadius") < initialRadius*.5f && Property<float>(game, "Pass") < initialPeriod*.5f,
+                    "Target shrinks and pointer accelerates");
             }
-            Check(hits == 30 && Field<float>(game, "elapsed") >= 60, "60 seconds and 30 catches");
+            finally { Time.captureDeltaTime = previousDelta; }
         }
 
         public static void Run()

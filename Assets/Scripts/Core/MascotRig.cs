@@ -8,6 +8,7 @@ namespace GameHackathon.Core
         public Transform head, tail;
         public Transform[] legs, shins, trunk, ears, arms;
         public bool walking;
+        [Range(0, 1)] public float gesture;
         public float strideSpeed = 2f;
         private float clock;
         private Quaternion headRest, tailRest;
@@ -42,7 +43,7 @@ namespace GameHackathon.Core
             for (int i = 0; i < ears.Length; i++)
             { ears[i].localRotation = earRest[i] * Quaternion.Euler(0, Mathf.Sin(elapsed * .8f) * 4f, 0); }
             for (int i = 0; i < arms.Length; i++)
-            { arms[i].localRotation = armRest[i] * Quaternion.Euler(walking ? Mathf.Sin(phase + i * Mathf.PI) * 12f : Mathf.Sin(elapsed * .8f + i) * 1.5f, 0, 0); }
+            { arms[i].localRotation = armRest[i] * Quaternion.Euler((walking ? Mathf.Sin(phase + i * Mathf.PI) * 12f : Mathf.Sin(elapsed * .8f + i) * 1.5f) + gesture * 42f, 0, (i % 2 == 0 ? 1 : -1) * gesture * 20f); }
         }
     }
 }

@@ -33,17 +33,35 @@ namespace GameHackathon.Core
             Elapsed = elapsed;
             if (Finished) { return; }
             float close = Mathf.SmoothStep(0, 1, Mathf.Clamp01((elapsed - 2) / 4));
-            Camera.main.transform.position = origin + Vector3.Lerp(new Vector3(3.0f, 2.3f, -2.7f), new Vector3(1.7f, 1.65f, -1.65f), close);
-            Camera.main.transform.LookAt(origin + new Vector3(-.2f, 1.2f, .35f));
+            Camera.main.transform.position = origin + Vector3.Lerp(new Vector3(1.9f, 1.9f, 1.4f), new Vector3(1.7f, 1.65f, -1.65f), close);
+            Camera.main.transform.LookAt(origin + Vector3.Lerp(new Vector3(-.6f, 1.4f, -.9f), new Vector3(0, 1.3f, .5f), close));
+            var childRig = children[Room].GetComponent<MascotRig>();
+            childRig.gesture = elapsed > 3 ? .65f : .1f;
+            foreach (var actor in rooms[Room].GetComponentsInChildren<MascotRig>())
+            { if (actor.actorId == "ded-moroz") { actor.gesture = elapsed < 4 ? .8f : .25f; } }
             gifts[Room].position = origin + Vector3.Lerp(new Vector3(-1.0f, 1.0f, -.55f), new Vector3(0, 1.25f, .18f), Mathf.SmoothStep(0, 1, Mathf.Clamp01(elapsed / 3)));
             if (elapsed < 9) { return; }
+            var save = AdventureSave.Current;
+            if (save != null && save.chapter == Room) { save.introductionSeen = true; save.Write(); }
             Finished = true; player.enabled = true; followCamera.enabled = true;
             followCamera.distance = 2.2f; followCamera.pitch = 9; followCamera.Place(); exits[Room].enabled = true;
         }
-        private void Update() { if (!InGameMenu.IsOpen) { Pose(Elapsed + Time.deltaTime); } }
+        private void Update()
+        {
+            if (InGameMenu.IsOpen) { return; }
+            Pose(Elapsed + Time.deltaTime);
+            if (Finished && GameSettings.Pressed(GameAction.Continue)) { Continue(); }
+        }
+        private void Continue() => LocationPortal.Load(exits[Room].destinationScene, exits[Room].destinationAnchor);
         private void OnGUI()
         {
-            if (InGameMenu.IsOpen || Finished) { return; }
+            if (InGameMenu.IsOpen) { return; }
+            if (Finished)
+            {
+                string key = Application.isMobilePlatform ? "" : " [" + GameSettings.KeyLabel(GameAction.Continue) + "]";
+                if (ParkUI.ButtonAt(ParkUI.ActionRect(), "Продолжить" + key, true)) { Continue(); }
+                return;
+            }
             float h = Screen.height * .14f;
             Rect rect = new Rect(Screen.width * .18f, Screen.height - h - 24, Screen.width * .64f, h);
             ParkUI.Panel(rect);

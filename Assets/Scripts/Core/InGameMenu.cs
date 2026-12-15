@@ -14,6 +14,7 @@ namespace GameHackathon.Core
 
         private void Update()
         {
+            if (IsOpen && !SettingsOpen && GameSettings.Pressed(GameAction.Continue)) { SetOpen(false); return; }
             if (Input.GetKeyDown(KeyCode.Escape))
             { if (GameSettings.IsCapturing) { GameSettings.CancelCapture(); } else { SetOpen(!IsOpen); } }
         }

@@ -16,6 +16,36 @@ namespace GameHackathon.Editor
         private const string ApartmentScene = "Assets/Locations/ChildrenApartments/Scenes/children-apartments.unity";
         private const string ForgedPrefabs = "Assets/Locations/ForgedFiguresPark/Prefabs/";
 
+        private static void UpgradeTravellerVisual(GameObject root)
+        {
+            if (PrefabUtility.IsPartOfPrefabInstance(root))
+            { PrefabUtility.UnpackPrefabInstance(root, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction); }
+            var children = new List<GameObject>(); foreach (Transform child in root.transform) { children.Add(child.gameObject); }
+            foreach (var child in children) { UnityEngine.Object.DestroyImmediate(child); }
+            var visual = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(ActorPrefabs + "traveller.prefab"));
+            visual.name = "Traveller visual"; visual.transform.SetParent(root.transform, false);
+            visual.transform.localRotation = Quaternion.Euler(0, 180, 0);
+            var rig = visual.GetComponent<MascotRig>(); var player = root.GetComponent<ThirdPersonPlayer>();
+            player.leftArm = rig.arms.First(x => x.name == "ArmL"); player.rightArm = rig.arms.First(x => x.name == "ArmR");
+            player.leftLeg = rig.legs.First(x => x.name == "LegL"); player.rightLeg = rig.legs.First(x => x.name == "LegR");
+            foreach (Transform part in visual.GetComponentsInChildren<Transform>())
+            { if (part.name == "Cap") { part.name = "Кепка"; } if (part.name == "Backpack") { part.name = "Рюкзак"; } }
+            UnityEngine.Object.DestroyImmediate(visual.GetComponent<CapsuleCollider>());
+            UnityEngine.Object.DestroyImmediate(rig);
+        }
+
+        private static void ConfigureTreeCollisions()
+        {
+            float[] radii = { .48f, .36f, .24f, .32f, .38f };
+            for (int i = 0; i < Trees.Length; i++)
+            {
+                string path = "Assets/Prefabs/Trees/" + Trees[i] + ".prefab";
+                var tree = PrefabUtility.LoadPrefabContents(path);
+                TreeObstacles.Add(tree, radii[i]);
+                PrefabUtility.SaveAsPrefabAsset(tree, path); PrefabUtility.UnloadPrefabContents(tree);
+            }
+        }
+
         private static void BuildSharedFurniture()
         {
             foreach (var pair in new[] { ("Bench", "park_bench"), ("Light", "park_lamp") })
@@ -72,16 +102,16 @@ namespace GameHackathon.Editor
         {
             ConfigureNightSky(); Camera.main.clearFlags = CameraClearFlags.Skybox;
             RenderSettings.ambientMode = AmbientMode.Flat;
-            RenderSettings.ambientLight = new Color(.13f, .17f, .25f);
+            RenderSettings.ambientLight = new Color(.18f, .21f, .30f);
             foreach (var light in UnityEngine.Object.FindObjectsByType<Light>())
-            { if (light.type == LightType.Directional) { light.intensity = .28f; } }
+            { if (light.type == LightType.Directional) { light.intensity = .34f; } }
             var seen = new HashSet<Material>();
             foreach (var renderer in UnityEngine.Object.FindObjectsByType<Renderer>())
             {
                 foreach (var material in renderer.sharedMaterials)
                 {
                     if (material == null || !seen.Add(material) || !material.HasProperty("_AmbientColor") || material.name.StartsWith("Indoor_")) { continue; }
-                    material.SetColor("_AmbientColor", new Color(.17f, .20f, .28f)); EditorUtility.SetDirty(material);
+                    material.SetColor("_AmbientColor", new Color(.27f, .30f, .38f)); EditorUtility.SetDirty(material);
                 }
             }
             var old = GameObject.Find("Warm lamp lighting"); if (old != null) { UnityEngine.Object.DestroyImmediate(old); }
@@ -90,6 +120,7 @@ namespace GameHackathon.Editor
             var sources = new HashSet<Transform>();
             foreach (var renderer in lampRenderers)
             {
+                IlluminateLampGlass(renderer);
                 Transform lamp = renderer.transform;
                 if (!sources.Add(lamp)) { continue; }
                 Vector3 top = new Vector3(renderer.bounds.center.x, renderer.bounds.max.y - .30f, renderer.bounds.center.z);
@@ -101,6 +132,38 @@ namespace GameHackathon.Editor
                 AddLanternBeam(spot.transform);
                 AddPointLight(top, new Color(1f, .72f, .35f), 1.8f, 4f, root.transform);
             }
+        }
+
+        private static void IlluminateLampGlass(Renderer renderer)
+        {
+            var filter = renderer.GetComponent<MeshFilter>(); if (filter == null) { return; }
+            const string path = "Assets/Art/Models/IlluminatedForgedLamp.asset";
+            var mesh = AssetDatabase.LoadAssetAtPath<Mesh>(path);
+            if (mesh == null)
+            {
+                var source = AssetDatabase.LoadAssetAtPath<GameObject>(ForgedPrefabs + "Light.prefab").GetComponent<MeshFilter>().sharedMesh;
+                mesh = UnityEngine.Object.Instantiate(source); mesh.name = "Forged lantern with emissive glass";
+                var vertices = source.vertices; var glass = new List<int>();
+                mesh.subMeshCount = source.subMeshCount + 1;
+                for (int sub = 0; sub < source.subMeshCount; sub++)
+                {
+                    var solid = new List<int>(); var triangles = source.GetTriangles(sub);
+                    for (int i = 0; i < triangles.Length; i += 3)
+                    {
+                        float y = (vertices[triangles[i]].y + vertices[triangles[i+1]].y + vertices[triangles[i+2]].y) / 3;
+                        var target = y > 3.5f && y < 4.12f ? glass : solid;
+                        target.Add(triangles[i]); target.Add(triangles[i+1]); target.Add(triangles[i+2]);
+                    }
+                    mesh.SetTriangles(solid, sub);
+                }
+                mesh.SetTriangles(glass, source.subMeshCount); AssetDatabase.CreateAsset(mesh, path);
+            }
+            filter.sharedMesh = mesh;
+            var glow = CircusMaterial("LanternGlassGlow", new Color(1f, .86f, .56f));
+            glow.SetColor("_EmissionColor", new Color(3f, 2.2f, 1.1f)); EditorUtility.SetDirty(glow);
+            var materials = renderer.sharedMaterials.Take(2).ToList(); materials.Add(glow); renderer.sharedMaterials = materials.ToArray();
+            if (PrefabUtility.IsPartOfPrefabInstance(renderer))
+            { PrefabUtility.RecordPrefabInstancePropertyModifications(renderer); PrefabUtility.RecordPrefabInstancePropertyModifications(filter); }
         }
 
         private static void AddLanternBeam(Transform lamp)
@@ -177,6 +240,25 @@ namespace GameHackathon.Editor
             }
         }
 
+        private static void ConfigureLocationAudio()
+        {
+            Directory.CreateDirectory("Assets/Prefabs/Shared/Resources"); AssetDatabase.Refresh();
+            const string path = "Assets/Prefabs/Shared/Resources/LocationAudio.asset";
+            var audio = AssetDatabase.LoadAssetAtPath<LocationAudioLibrary>(path);
+            if (audio == null) { audio = ScriptableObject.CreateInstance<LocationAudioLibrary>(); AssetDatabase.CreateAsset(audio, path); }
+            audio.outdoor = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/sounds/DonbassArena/once-more-metal.wav");
+            audio.crowd = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/sounds/DonbassArena/stadium-crowd.mp3");
+            if (audio.outdoor == null || audio.crowd == null) { throw new InvalidOperationException("Location audio is missing"); }
+            foreach (var clip in new[] { audio.outdoor, audio.crowd })
+            {
+                var importer = (AudioImporter)AssetImporter.GetAtPath(AssetDatabase.GetAssetPath(clip));
+                var settings = importer.defaultSampleSettings; settings.loadType = AudioClipLoadType.Streaming;
+                settings.compressionFormat = AudioCompressionFormat.Vorbis; settings.quality = .6f;
+                importer.defaultSampleSettings = settings; importer.SaveAndReimport();
+            }
+            audio.outdoorVolume = .10f / 3f; audio.crowdVolume = .18f; EditorUtility.SetDirty(audio);
+        }
+
         private static void CreateApartments()
         {
             Directory.CreateDirectory("Assets/Locations/ChildrenApartments/Scenes");
@@ -185,7 +267,7 @@ namespace GameHackathon.Editor
             var moon = GameObject.Find("Directional Light"); UnityEngine.Object.DestroyImmediate(moon);
             RenderSettings.ambientLight = new Color(.13f, .12f, .14f); RenderSettings.fog = false;
             Camera.main.backgroundColor = new Color(.025f, .04f, .08f); Camera.main.farClipPlane = 45;
-            var player = CreateCampaignPlayer(new Vector3(1.2f, .1f, -1.7f)); var weather = CreateSnow(player.transform); weather.startIndoors = true; weather.SetIndoors(true);
+            var player = CreateCampaignPlayer(new Vector3(1.9f, .1f, -.5f)); var weather = CreateSnow(player.transform); weather.startIndoors = true; weather.SetIndoors(true);
             var story = new GameObject("Four Christmas wishes").AddComponent<ApartmentStory>(); story.player = player; story.followCamera = Camera.main.GetComponent<ThirdPersonCamera>();
             story.rooms = new GameObject[4]; story.gifts = new Transform[4]; story.children = new Transform[4]; story.exits = new LocationPortal[4];
             var arrival = new GameObject("Apartment arrival anchors").AddComponent<LocationArrival>(); arrival.player = player;
@@ -195,7 +277,7 @@ namespace GameHackathon.Editor
             {
                 Vector3 origin = new Vector3(i * 60, 0, 0);
                 var room = ImportCampaignModel("Apartments", "apartment-" + (i + 1), null); room.transform.position = origin; story.rooms[i] = room;
-                var anchor = new GameObject("Room" + (i + 1)).transform; anchor.position = origin + new Vector3(1.2f, .1f, -1.7f); anchors.Add(anchor);
+                var anchor = new GameObject("Room" + (i + 1)).transform; anchor.position = origin + new Vector3(1.9f, .1f, -.5f); anchors.Add(anchor);
                 if (i == 0) { var start = new GameObject("Arrival").transform; start.position = anchor.position; anchors.Add(start); }
                 story.children[i] = Actor(i % 2 == 0 ? "girl" : "boy", room.transform, origin + new Vector3(0, .57f, .5f), 0, .62f).transform;
                 Actor("ded-moroz", room.transform, origin + new Vector3(-1.1f, .04f, -.9f), 160, .88f);
@@ -217,8 +299,9 @@ namespace GameHackathon.Editor
                 AddPortal(player, origin + new Vector3(2.4f, .1f, -2.1f), destinations[i], "Arrival", new[] { "Парк кованых фигур", "Донбасс Арена", "Югорский парк", "Цирк «Космос»" }[i]);
                 story.exits[i] = UnityEngine.Object.FindObjectsByType<LocationPortal>().First(x => x.transform.position.x > origin.x && x.transform.position.x < origin.x + 5);
                 story.exits[i].transform.SetParent(room.transform, true); story.exits[i].radius = 1.4f;
-                float intensity = new[] { 1.8f, 24f, 10f, 6f }[i];
+                float intensity = new[] { 1.8f, 10f, 6f, 5f }[i];
                 AddPointLight(origin + new Vector3(i == 0 ? -2.7f : 0, i == 0 ? 1.65f : 2.8f, i == 0 ? .9f : 0), new Color(1f, .81f, .59f), intensity, 11, room.transform);
+                AddPointLight(origin + new Vector3(1.1f, 2.4f, -1.4f), new Color(1f, .86f, .69f), i == 0 ? 1.2f : 2f, 6, room.transform);
                 AddApartmentGarlands(room.transform, i);
                 Primitive("Apartment transparent window", room.transform, new Vector3(0, 2.1f, -(i == 0 ? 7 : i == 1 ? 8 : i == 2 ? 8.5f : 9) * .5f), new Vector3(i == 0 ? 3.5f : 5, 1.8f, .04f), ShopGlass());
             }

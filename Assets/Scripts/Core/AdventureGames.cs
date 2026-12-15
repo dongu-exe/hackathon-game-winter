@@ -112,15 +112,16 @@ namespace GameHackathon.Core
             ParkUI.Fill(new Rect(center.x-r*.45f, center.y-r*.45f, r*.9f, r*.9f), ParkUI.PanelColor, r);
         }
 
-        private const float Pass = 2f;
-        private const float ZoneRadius = .145f;
+        private const float CircusDuration = 20f;
+        private float Pass => Mathf.Lerp(1.8f, .65f, Mathf.Clamp01(elapsed / CircusDuration));
+        private float ZoneRadius => Mathf.Lerp(.15f, .045f, Mathf.Clamp01(elapsed / CircusDuration));
         private readonly Transform[] clubs = new Transform[3];
         private readonly Vector3[] missedAt = new Vector3[3];
         private bool juggling, caught;
-        private float elapsed, dropTime, catchTime;
+        private float elapsed, dropTime, catchTime, cursorPhase, targetPhase, zone = .55f;
         private int pass;
-        private float Cursor => Mathf.PingPong(elapsed / Pass, 1);
-        private float Zone => .38f + ((pass * 7 + 2) % 5) * .06f;
+        private float Cursor => Mathf.PingPong(cursorPhase, 1);
+        private float Zone => zone;
 
         private void StartCircus()
         {
@@ -154,7 +155,7 @@ namespace GameHackathon.Core
                 item.localPosition = Vector3.down*.235f;
                 clubs[i].position = new Vector3((i-1)*.29f,.47f,-.47f);
             }
-            hint = "Клоун предлагает Дане жонглировать. Ловите по разу на каждом проходе шкалы. Цель — 60 секунд.";
+            hint = "Клоун предлагает Дане жонглировать. Ловите по разу на каждом проходе шкалы. Цель — 20 секунд. Зона сужается, указатель ускоряется.";
         }
 
         private void Miss()
@@ -187,33 +188,34 @@ namespace GameHackathon.Core
                 juggling = true;
                 hint = null;
                 pass = 0;
-                elapsed = 0;
+                elapsed = cursorPhase = 0;
+                zone = .55f; targetPhase = zone;
                 caught = false;
                 pressed = false;
                 catchTime = -1;
             }
-            // Evaluate the same pointer position that was drawn on the preceding frame.
             if (pressed)
             {
-                if (caught || Mathf.Abs(Cursor - Zone) > ZoneRadius) { Miss(); return; }
-                caught = true;
-                catchTime = elapsed;
+                if (Mathf.Abs(Cursor - Zone) > ZoneRadius) { Miss(); return; }
+                caught = true; catchTime = elapsed; pass++;
+                float previous = zone;
+                zone = .175f + Mathf.Repeat(pass * .618034f, 1) * .65f;
+                if (Mathf.Abs(zone - previous) < .22f) { zone = previous < .5f ? .8f : .2f; }
+                int leg = Mathf.FloorToInt(cursorPhase);
+                targetPhase = leg + (leg % 2 == 0 ? zone : 1-zone);
+                if (targetPhase <= cursorPhase + .16f)
+                {
+                    leg++;
+                    targetPhase = leg + (leg % 2 == 0 ? zone : 1-zone);
+                }
             }
+            cursorPhase += Time.deltaTime / Pass;
             elapsed += Time.deltaTime;
-            float phase = elapsed / Pass - pass;
-            float center = pass % 2 == 0 ? Zone : 1-Zone;
-            if (!caught && phase > center + ZoneRadius) { Miss(); return; }
-            if (elapsed >= 60) { Win(); return; }
-            if (phase >= 1)
-            {
-                pass++;
-                phase -= 1;
-                center = pass % 2 == 0 ? Zone : 1-Zone;
-                caught = false;
-            }
-            prompt = caught ? null : "Поймать";
-            // The middle catch in each cascade coincides with the centre of the green zone.
-            float beat = phase < center ? .5f*phase/center : .5f + .5f*(phase-center)/(1-center);
+            if (cursorPhase > targetPhase + ZoneRadius) { Miss(); return; }
+            if (elapsed >= CircusDuration) { Win(); return; }
+            if (elapsed-catchTime > .18f) { caught = false; }
+            prompt = "Поймать";
+            float beat = Mathf.Repeat(cursorPhase, 1);
             float lift = Mathf.Max(0, 1 - (elapsed-catchTime)*4);
             for (int i = 0; i < clubs.Length; i++)
             {
@@ -236,7 +238,7 @@ namespace GameHackathon.Core
             float h = Screen.height;
             var box = new Rect(Screen.width*.5f-h*.17f, top, h*.34f, .095f*h);
             ParkUI.Panel(box);
-            GUI.Label(box, $"{Mathf.FloorToInt(elapsed)} / 60 с", ParkUI.Title);
+            GUI.Label(box, $"{Mathf.FloorToInt(elapsed)} / 20 с", ParkUI.Title);
             float x = Screen.safeArea.xMax - h*.19f, length = h*.55f;
             ParkUI.Panel(new Rect(x - h*.035f, h*.17f, h*.15f, h*.66f));
             ParkUI.Fill(new Rect(x, h*.225f, h*.08f, length), new Color(.22f,.32f,.41f), h*.02f);
