@@ -36,6 +36,8 @@ namespace GameHackathon.Core
                 if (save == null || (uint)save.chapter >= Scenes.Length || save.step < 0 ||
                     save.step > new[] { 5, 5, 2, 0, 4 }[save.chapter] || save.goals < 0 || save.goals > save.step ||
                     save.trail < 0 || save.trail >= 5 || (save.chapter == 4 && save.reward)) { return null; }
+                // Earlier versions had five exhibits before the shop.
+                if (save.chapter == 0) { save.step = Mathf.Min(save.step, 3); }
                 if (save.checkpoint || save.step > 0 || save.reward) { save.introductionSeen = true; }
                 return save;
             }

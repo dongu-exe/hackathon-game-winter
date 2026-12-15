@@ -11,6 +11,12 @@ namespace GameHackathon.Core
 
         private void Start()
         {
+            string scene = gameObject.scene.name;
+            if (System.Array.IndexOf(AdventureSave.Scenes, scene) > 0)
+            {
+                var details = Resources.Load<GameObject>("Details/" + scene);
+                if (details) { Instantiate(details); }
+            }
             string target = string.IsNullOrEmpty(LocationPortal.PendingAnchor) ? "Arrival" : LocationPortal.PendingAnchor;
             {
                 foreach (Transform anchor in anchors)

@@ -82,6 +82,28 @@ namespace GameHackathon.Editor
                 var player = Object.FindAnyObjectByType<ThirdPersonPlayer>();
                 var state = AdventureSave.Current;
                 Check(game && player && state.chapter == chapter, "Arrival " + scene);
+                if (chapter > 0)
+                {
+                    var details = GameObject.Find(scene + "(Clone)");
+                    Check(details && details.GetComponentsInChildren<MeshRenderer>().Length > 1, "Spatial details " + scene);
+                    foreach (var piece in details.GetComponentsInChildren<MeshRenderer>())
+                    {
+                        if (Array.Exists(piece.sharedMaterials, m => !m || !m.shader.isSupported))
+                        { throw new Exception("Missing material on " + piece.name); }
+                    }
+                }
+                Check(!player.enabled && Field<bool>(game, "flying"), "Arrival flight " + scene);
+                float duration = chapter == 0 ? 5 : 3;
+                Check(Property<float>(game, "FlightDuration") == duration, "Flight duration " + duration);
+                var pause = Object.FindAnyObjectByType<InGameMenu>();
+                pause.SetOpen(true);
+                float before = Field<float>(game, "flightTime");
+                yield return 2;
+                Check(Field<float>(game, "flightTime") == before, "Flight paused");
+                pause.SetOpen(false);
+                while (Field<bool>(game, "flying")) { yield return 1; }
+                yield return 2;
+                Check(player.enabled, "Controls after flight");
                 Check(!Object.FindAnyObjectByType<LocationPortal>(), "Portals disabled");
                 if (chapter == 1 || chapter == 3)
                 {
@@ -117,13 +139,13 @@ namespace GameHackathon.Editor
                 {
                     var guide = player.GetComponent<IExhibitGuide>();
                     var pavement = Field<Collider>(game, "pavement");
-                    float[] road = { -5.22f, -9.1f, -3.9f, -.58f, -.58f };
-                    for (int i = 0; i < 5; i++)
+                    float[] offsets = { -3, -3, 3 };
+                    for (int i = 0; i < offsets.Length; i++)
                     {
                         string title = guide.Target;
                         var figure = guide.FindFigure(title);
                         Check(figure, title);
-                        var pos = new Vector3(figure.position.x - (i == 2 ? 2.1f : 2.7f), .18f, road[i]);
+                        var pos = new Vector3(figure.position.x, .18f, figure.position.z + offsets[i]);
                         Check(pavement.Raycast(new Ray(pos + Vector3.up, Vector3.down), out _, 5), "Path to " + title);
                         player.Teleport(pos, Quaternion.identity);
                         yield return 3;
@@ -142,14 +164,14 @@ namespace GameHackathon.Editor
                     while (SceneManager.GetActiveScene().name != "MainMenu") { yield return 1; }
                     yield return 3;
                     var saved = Field<AdventureSave>(Object.FindAnyObjectByType<MainMenuController>(), "saved");
-                    Check(saved.chapter == 0 && saved.step == 5 && saved.checkpoint, "Continue");
+                    Check(saved.chapter == 0 && saved.step == 3 && saved.checkpoint, "Continue");
                     saved.Play();
                     while (SceneManager.GetActiveScene().name != scene) { yield return 1; }
                     yield return 6;
                     game = Object.FindAnyObjectByType<Adventure>();
                     state = AdventureSave.Current;
                     player = Object.FindAnyObjectByType<ThirdPersonPlayer>();
-                    Check(Vector3.Distance(player.transform.position, lawn) < .7f && state.step == 5, "Resume position");
+                    Check(Vector3.Distance(player.transform.position, lawn) < .7f && state.step == 3, "Resume position");
                 }
                 if (chapter == 1)
                 {
@@ -158,13 +180,25 @@ namespace GameHackathon.Editor
                 if (chapter == 2)
                 {
                     var animal = Field<MascotRig>(game, "mammoth");
-                    for (int i = 1; i <= 2; i++)
+                    Check(!Field<Transform>(game, "target") && Field<string>(game, "hint") == null, "Free search on arrival");
+                    int lastCount = 0;
+                    for (int i = 1; i <= 4; i++)
                     {
                         player.Teleport(animal.transform.position + Vector3.back*3 + Vector3.up*.4f, Quaternion.identity);
                         yield return 4;
                         Check(Field<bool>(game, "running"), "Mammoth flees");
                         while (Field<bool>(game, "running")) { yield return 1; }
-                        Check(state.trail == i && Field<int>(game, "printIndex") > 10, "Footprints");
+                        Check(!Field<Transform>(game, "target") && Field<string>(game, "hint") == null, "Search by tracks first");
+                        int count = Field<int>(game, "printIndex");
+                        Check(state.trail == i && count > lastCount && count > 50, "Longer trail " + i + " with " + count + " tracks");
+                        lastCount = count;
+                        if (i > 2) { continue; }
+                        Time.captureDeltaTime = .25f;
+                        while (Field<float>(game, "searchTime") < 19.5f) { yield return 1; }
+                        Check(!Field<Transform>(game, "target") && Field<string>(game, "hint") == null, "Still searching before 20 seconds");
+                        yield return 3;
+                        Time.captureDeltaTime = .075f;
+                        Check(Field<Transform>(game, "target") && !string.IsNullOrEmpty(Field<string>(game, "hint")), "Delayed directions");
                     }
                 }
                 if (chapter == 0 || chapter == 2)
@@ -173,7 +207,7 @@ namespace GameHackathon.Editor
                     var door = Object.FindAnyObjectByType<ShopDoor>();
                     shop.followCamera.yaw = 0;
                     player.Teleport(door.transform.position + Vector3.back*2.6f + Vector3.up*.14f, Quaternion.identity);
-                    if (!door.automatic) { door.Toggle(); }
+                    Check(door.automatic, "Automatic shop door");
                     yield return 18;
                     Check(door.IsOpen, "Door opens");
                     for (int i = 0; i < 19; i++)
@@ -234,6 +268,7 @@ namespace GameHackathon.Editor
             Check(goalkeeper.rig.actorId == "ugolyok", "Ugolyok is the goalkeeper");
             Vector3 assistant = player.transform.position;
             goalkeeper.Guard(0, 0, 0);
+            goalkeeper.RememberPose();
             Check(goalkeeper.TrySave(new Vector3(50, 1.2f, 0), new Vector3(54, 1.2f, 0), .11f, out _), "Swept ball hits goalkeeper");
             Check(!goalkeeper.TrySave(new Vector3(50, 1.2f, 5), new Vector3(54, 1.2f, 5), .11f, out _), "Ball outside goalkeeper misses");
             for (int series = 0; series < 2; series++)
@@ -250,6 +285,9 @@ namespace GameHackathon.Editor
                             series == 0 && shot == 0 ? distance < .1f && Mathf.Abs(aim) < 2.3f : Mathf.Abs(aim) > 3.95f) { break; }
                         yield return 1;
                     }
+                    Press(game);
+                    yield return 1;
+                    Check(Field<bool>(game, "verticalAim") && !Field<bool>(game, "kicking"), "Select shot height");
                     Quaternion guard = goalkeeper.rig.arms[0].localRotation;
                     Press(game);
                     yield return 5;
@@ -262,7 +300,11 @@ namespace GameHackathon.Editor
                         Check(goalkeeper.IsAirborne && goalkeeper.transform.position.y > .45f, "Mascot jumps above ground");
                         Check(Vector3.Distance(player.transform.position, assistant) < .01f, "Assistant stays beside penalty taker");
                     }
-                    yield return 20;
+                    yield return 5;
+                    int goalsAtLine = state.goals;
+                    bool savedAtLine = Field<bool>(game, "blocked");
+                    yield return 15;
+                    Check(state.goals == goalsAtLine && Field<bool>(game, "blocked") == savedAtLine, "Stable verdict");
                     Check(state.step == shot+1, "Shot " + state.step);
                     if (series == 0 && shot == 0) { Check(Field<bool>(game, "blocked") && state.goals == 0, "Mascot touch prevents a goal"); }
                 }
@@ -287,7 +329,7 @@ namespace GameHackathon.Editor
                 Press(game); yield return 2;
                 Check(Field<float>(game, "dropTime") > 0 && !Field<bool>(game, "juggling"), "Early press fails");
                 yield return 70;
-                Press(game); yield return 75;
+                Press(game); yield return 85;
                 Check(!Field<bool>(game, "juggling"), "Missed target fails");
                 yield return 70;
                 Press(game); yield return 2;

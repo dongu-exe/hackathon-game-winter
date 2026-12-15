@@ -270,7 +270,12 @@ def yugorsky():
                        (65, -68, 34, 35), (-70, -68, 15, 13), (-57, -18, 38, 35),
                        (59, 1, 26, 42), (61, 76, 46, 22), (0, 79, 45, 8), (41, 42, 23, 23),
                        (-18, 95, 10, 10), (40, -42, 24, 16), (-42, 13, 30, 20)]
+    # Grade only the terrain here. Keep the existing tree distribution and random seed.
     terrain(model, 110)
+    for tile in model.elements:
+        for point in tile['vertices'].values():
+            if -50 <= point[0] <= 2 and -42 <= point[2] <= -14:
+                point[1] = 0
     model.group('Wide pedestrian axes and central plazas')
     path(model, 0, 0, 10, 210)
     path(model, 0, -75, 194, 5)
@@ -405,8 +410,13 @@ def yugorsky():
                                   'x': xx, 'y': terrain_height(xx, zz, 110), 'z': zz,
                                   'scale': rng.uniform(.38, .68), 'yaw': rng.randrange(360)})
             for dx, dz in ((2, 1), (-2, -1)):
-                h = terrain_height(xx + dx, zz + dz, 110)
-                ellipsoid(model, 'Dormant ornamental grass clump', (xx + dx, h + .35, zz + dz),
+                gx, gz = xx + dx, zz + dz
+                if -47 < gx < -1 and -40 < gz < -16:
+                    # Plant along the back of the rail, clear of the herd.
+                    gx += 2 if gz < -30 else -2
+                    gz = -19
+                h = 0 if -50 <= gx <= 2 and -42 <= gz <= -14 else terrain_height(gx, gz, 110)
+                ellipsoid(model, 'Dormant ornamental grass clump', (gx, h + .35, gz),
                           (.65, .35, .65), 'cp_wood_worn', int(abs(xx)), 6, 3, 0)
     data['lamps'] = [p for p in data['lamps'] if all(math.hypot(p['x']-m['x'], p['z']-m['z']) > 13 for m in data['mammoths'])]
     data['trees'] = [p for p in data['trees'] if not (-48 < p['x'] < 1 and -43 < p['z'] < -15)]
@@ -447,18 +457,12 @@ def circus():
     for i in range(8):
         a = i * math.tau / 8
         wall_segment(model, 'Opaque ground-floor plinth', 27.35, a, .78, .08, .65, 'cp_concrete')
-    text(model, 'ЦИРК КОСМОС', (0, 23.6, -29.8), 1.9, 'cp_gold')
-    for x in (-17.8, -16.3):
-        points = [(x, 24, -27.8)]
-        for i in range(8):
-            a = i * math.pi / 4; r = 1.5 if i % 2 == 0 else .3
-            points.append((x + math.cos(a) * r, 24 + math.sin(a) * r, -27.8))
-        model.mesh('Four-point Kosmos roof star', points, [[0, 1 + i, 1 + (i + 1) % 8] for i in range(8)], 'cp_gold')
     model.group('Closed entrance doors, show posters and ticket windows')
     for x in (-4.2, -2.1, 0, 2.1, 4.2):
         model.cube('Entrance metal door frame', (x, 1.45, -27.35), (1.95, 2.8, .26), 'cp_frame')
-        model.cube('Closed smoked glass door', (x, 1.45, -27.52), (1.65, 2.55, .08), 'cp_dark')
+        # The scene overrides the gold material slot before the dark glass slot.
         model.cube('Door pull handle', (x + .55, 1.4, -27.64), (.05, .6, .05), 'cp_gold')
+        model.cube('Closed smoked glass door', (x, 1.45, -27.52), (1.65, 2.55, .08), 'cp_dark')
     for row in range(5):
         model.cube('Broad entrance stair', (0, .08 * (5 - row), -28.1 - row * .5),
                    (18, .16 * (5 - row), .55), 'cp_concrete')

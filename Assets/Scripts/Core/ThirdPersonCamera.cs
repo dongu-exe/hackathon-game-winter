@@ -9,11 +9,25 @@ namespace GameHackathon.Core
         public float yaw;
         public float pitch = 14f;
 
+        private void OnDisable()
+        {
+            if (Application.isMobilePlatform) { return; }
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+        }
+
         private void LateUpdate()
         {
             if (InGameMenu.IsOpen) { return; }
-            if (GameSettings.Held(GameAction.Look))
+            if (!Application.isMobilePlatform && Application.isFocused && Input.touchCount == 0)
             {
+                if (Cursor.lockState != CursorLockMode.Locked)
+                {
+                    Cursor.lockState = CursorLockMode.Locked;
+                    Cursor.visible = false;
+                    Place();
+                    return;
+                }
                 yaw += Input.GetAxis("Mouse X") * 3f;
                 pitch = Mathf.Clamp(pitch - Input.GetAxis("Mouse Y") * 2f, -40f, 55f);
             }

@@ -78,6 +78,35 @@ class Actor:
                         'partsFolder': self.ident + '/parts', 'files': [self.ident + '/' + n for n in (self.ident + '.bbmodel', self.ident + '.obj', self.ident + '.mtl', 'rig.json')]})
 
 
+def tusk(model, points):
+    # A single tapering surface avoids gaps where the ivory bends back on itself.
+    rings, vertices, faces = [], [], []
+    knots = [points[0], *points, points[-1]]
+    for i in range(len(points)-1):
+        for j in range(4):
+            t = j / 4
+            rings.append([.5 * (2*b + (c-a)*t + (2*a-5*b+4*c-d)*t*t +
+                                (3*b-a-3*c+d)*t*t*t) for a,b,c,d in zip(*knots[i:i+4])])
+    rings.append(points[-1])
+    sides = 10
+    for i, center in enumerate(rings):
+        tangent = [b-a for a,b in zip(rings[max(0,i-1)], rings[min(i+1,len(rings)-1)])]
+        length = math.hypot(*tangent)
+        x,y,z = [v/length for v in tangent]
+        yz = math.hypot(y,z)
+        u,v = (0,z/yz,-y/yz), (-yz,x*y/yz,x*z/yz)
+        radius = .148 - .138 * (i/(len(rings)-1))**1.25
+        for j in range(sides):
+            angle = j * math.tau / sides
+            vertices.append([p+radius*(a*math.cos(angle)+b*math.sin(angle)) for p,a,b in zip(center,u,v)])
+            if i:
+                a = (i-1)*sides + j
+                b = (i-1)*sides + (j+1)%sides
+                faces.append([a,b,b+sides,a+sides])
+    faces.extend([list(reversed(range(sides))),list(range(len(vertices)-sides,len(vertices)))])
+    model.mesh('Swept ivory tusk',vertices,faces,'ivory')
+
+
 def proboscidean(ident, mammoth):
     a = Actor(ident, 'Woolly mammoth — articulated anatomy' if mammoth else 'Circus Asian elephant — articulated anatomy')
     fur = 'fur' if mammoth else 'grey'; light = 'fur_light' if mammoth else 'grey_light'
@@ -90,26 +119,37 @@ def proboscidean(ident, mammoth):
         a.blob('Anatomical shoulder blade',(side*.68,y+.10,-.77),(.35,.91,.72),fur,20,10)
         a.blob('Anatomical hip muscle',(side*.64,y-.12,1.0),(.38,.75,.66),fur,20,10)
     if mammoth:
+        # Continuous undercoat follows the belly and tucks into the shoulders.
+        a.blob('Winter undercoat', (0, 1.57, .13), (.87, .64, 1.36), 'fur_dark', 22, 10)
+        a.blob('Sloping mantle', (0, 2.85, -.44), (.91, .98, 1.27), fur, 24, 10)
         for side in (-1, 1):
-            for i in range(15):
-                z = -1.3 + i * .2
-                a.tube('Shaggy flank fur tip', (side * .82, 1.62, z),
-                       (side * (.92 + .04 * math.sin(i)), .83 + .18 * math.sin(i * 2), z + .08), .10,
-                       'fur_dark' if i % 3 == 0 else light, .015, 5)
+            a.blob('Rounded winter flank', (side * .68, 1.91, .11), (.34, .80, 1.16), fur, 22, 10)
+            a.blob('Shoulder ruff', (side * .65, 2.77, -.89), (.29, .66, .64), light)
     a.joint('Head', (0, y + .45, -1.15), 'Body')
     a.blob('High domed forehead', (0, y + .70, -1.5), (.75, .91, .78), fur, 16, 7)
     a.blob('Muzzle and trunk root', (0, y + .12, -1.95), (.55, .55, .48), light)
+    if mammoth:
+        for i in range(-2, 3):
+            a.blob('Swept forelock', (i * .17, 3.40 - abs(i) * .055, -1.99 + i*i * .03),
+                   (.18, .24, .24), light)
     for side in (-1, 1):
         a.blob('Eye socket', (side * .60, y + .56, -1.94), (.15, .12, .10), 'fur_dark' if mammoth else 'grey_light')
-        a.blob('Dark eye with catchlight', (side * .665, y + .58, -1.99), (.033, .035, .022), 'black', 10, 4)
-        a.blob('Eye glint', (side * .69, y + .60, -2.02), (.008, .009, .006), 'white', 7, 3)
+        a.blob('Dark eye with catchlight', (side * .665, y + .58, -1.99), (.076, .081, .071) if mammoth else (.033, .035, .022), 'black', 10, 4)
         if mammoth:
+            a.blob('Eye glint', (side * .705, y + .613, -2.045), (.021, .023, .017), 'white', 7, 3)
+        else:
+            a.blob('Eye glint', (side * .69, y + .60, -2.02), (.008, .009, .006), 'white', 7, 3)
+        if mammoth:
+            a.blob('Soft cheek', (side * .52, 2.43, -1.91), (.202, .177, .172), fur)
             pts = [(side * .42, y + .02, -2.06), (side * .64, y - .35, -2.55),
                    (side * .88, y - .42, -3.08), (side * 1.0, y - .12, -3.45),
                    (side * .80, y + .36, -3.58), (side * .43, y + .58, -3.38)]
-        else: pts = [(side * .35, y + .02, -2.08), (side * .42, y - .13, -2.52), (side * .39, y -.03, -2.82)]
+            tusk(a.model, pts)
+            continue
+        pts = [(side * .35, y + .02, -2.08), (side * .42, y - .13, -2.52), (side * .39, y -.03, -2.82)]
         for j in range(len(pts) - 1):
             a.tube('Curved ivory tusk', pts[j], pts[j+1], max(.025, .14 - j * .023), 'ivory', max(.008, .117 - j * .023), 12)
+    for side in (-1, 1):
         a.joint('Ear' + ('L' if side < 0 else 'R'), (side * .65, y + .5, -1.25), 'Head')
         a.blob('Ear outer lobe', (side * .85, y + .38, -1.24), (.19, .45 if mammoth else .73, .4 if mammoth else .66), fur)
         a.blob('Ear inner crease', (side * 1.015, y + .38, -1.29), (.035, .28 if mammoth else .49, .24 if mammoth else .43), light)

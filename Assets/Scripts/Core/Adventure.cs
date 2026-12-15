@@ -73,6 +73,7 @@ namespace GameHackathon.Core
                 case 4: StartFinale(); break;
             }
             if (save.reward) { ShowPrize(); }
+            else if (!save.checkpoint && save.step == 0) { StartFlyover(); }
         }
 
         private void SetControls(bool active)
@@ -82,7 +83,7 @@ namespace GameHackathon.Core
 
         public void SaveWalk()
         {
-            if (save != null && save == AdventureSave.Current && Walking && !loading && !save.reward)
+            if (save != null && save == AdventureSave.Current && Walking && !flying && !loading && !save.reward)
             {
                 Checkpoint();
             }
@@ -120,6 +121,7 @@ namespace GameHackathon.Core
         private void Update()
         {
             if (loading || InGameMenu.IsOpen || save == null || AdventureSave.Current != save) { return; }
+            if (flying) { Flyover(Time.deltaTime); return; }
             clock += Time.deltaTime;
             bool pointerPressed = tapped;
             bool pressed = pointerPressed || GameSettings.Pressed(GameAction.Interact);
@@ -164,7 +166,7 @@ namespace GameHackathon.Core
 
         private void OnGUI()
         {
-            if (save == null || loading || InGameMenu.IsOpen || AdventureSave.Current != save) { return; }
+            if (save == null || flying || loading || InGameMenu.IsOpen || AdventureSave.Current != save) { return; }
             if (save.reward) { PrizeUI(); return; }
             if (dancers != null) { FinaleUI(); return; }
 

@@ -34,12 +34,12 @@ namespace GameHackathon.Editor
             ConfigureGameIcon();
             GameSettings.ResetBindings(); GameSettings.Load();
             var actions = new[] { GameAction.Forward, GameAction.Backward, GameAction.Left, GameAction.Right,
-                GameAction.Sprint, GameAction.Interact, GameAction.Look, GameAction.Hit, GameAction.Continue };
+                GameAction.Sprint, GameAction.Interact, GameAction.Hit, GameAction.Continue };
             var keys = new[] { KeyCode.W, KeyCode.S, KeyCode.A, KeyCode.D, KeyCode.LeftShift, KeyCode.E,
-                KeyCode.Mouse1, KeyCode.Space, KeyCode.Return };
+                KeyCode.Space, KeyCode.Return };
             for (int i = 0; i < actions.Length; i++)
             { if (GameSettings.Key(actions[i]) != keys[i]) { throw new Exception("Wrong default key: " + actions[i]); } }
-            Debug.Log("DEFAULT_CONTROLS_OK: WASD, Shift, E, RMB, Space, Enter; QA preferences isolated");
+            Debug.Log("DEFAULT_CONTROLS_OK: WASD, Shift, E, mouse motion, Space, Enter; QA preferences isolated");
             ReviewCampaign();
         }
 
