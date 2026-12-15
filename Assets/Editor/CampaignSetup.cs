@@ -170,8 +170,6 @@ namespace GameHackathon.Editor
                 AddPortal(player, new Vector3(39.36f, .25f, -59.04f), "central-park", "Arrival", "Центральный парк");
                 AddInteriorDoor(player, weather, new Vector3(0, .7f, -31), new Vector3(0, .25f, -25), 0,
                     true, "Для входа в цирк зажмите E", 5f);
-                AddInteriorDoor(player, weather, new Vector3(0, .16f, -25), new Vector3(0, .16f, -38), 180,
-                    false, "Для выхода из цирка зажмите E", 3f);
                 var gate = new GameObject("Invisible entrance transition gate").AddComponent<BoxCollider>();
                 gate.center = new Vector3(0, 2.5f, -27.5f); gate.size = new Vector3(9f, 5f, .5f);
 
@@ -185,7 +183,6 @@ namespace GameHackathon.Editor
             if (id == "CircusKosmos")
             {
                 AddCircusAnimals();
-                AddInteriorDoor(player, weather, new Vector3(0, .2f, -9.5f), new Vector3(0, .16f, -38), 180, false, "Выйти из цирка — зажмите E", 4.5f);
             }
             if (id == "CentralPark") { Actor("ded-moroz", root.transform, new Vector3(4, .25f, -18), 180); }
             ConvertSceneMaterials();
@@ -193,7 +190,7 @@ namespace GameHackathon.Editor
             RefineSnowAndPavement();
             AddPauseMenu();
             RefineNightAndLamps();
-            if (id == "CircusKosmos") { ConfigureCircusShow(player, weather); }
+            if (id == "CircusKosmos") { ConfigureCircusShow(player, weather); AddCircusFountains(); }
             EditorSceneManager.SaveScene(scene, path);
             AssetDatabase.SetLabels(AssetDatabase.LoadAssetAtPath<SceneAsset>(path), new[] { id });
         }
@@ -421,7 +418,8 @@ namespace GameHackathon.Editor
             player.Teleport(new Vector3(0, .15f, -125), Quaternion.identity);
             var mascot = GameObject.Find("Arena mascot — Ugolyok");
             if (mascot != null) { UnityEngine.Object.DestroyImmediate(mascot); }
-            mascot = Actor("ugolyok", null, new Vector3(49, .15f, 6), 90); mascot.name = "Arena mascot — Ugolyok";
+            mascot = Actor("ugolyok", null, new Vector3(52, .08f, 0), 90); mascot.name = "Arena mascot — Ugolyok";
+            mascot.AddComponent<MascotGoalkeeper>().rig = mascot.GetComponent<MascotRig>();
             ReplaceArenaFurniture();
             ApplyWinterMaterials();
             RefineSnowAndPavement();

@@ -58,7 +58,7 @@ namespace GameHackathon.Editor
             show.followCamera = Camera.main.GetComponent<ThirdPersonCamera>();
             show.interior = GameObject.Find("circus_kosmos_interior");
             show.music = show.gameObject.AddComponent<AudioSource>();
-            show.music.clip = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/sounds/CircusKosmos/super-circus-kevin-macleod.mp3");
+            show.music.clip = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/sounds/CircusKosmos/circus-waltz-kevin-macleod.mp3");
             const string settingsPath = "Assets/Locations/CircusKosmos/Data/CircusKosmosMusic.asset";
             var settings = AssetDatabase.LoadAssetAtPath<LocationMusicSettings>(settingsPath);
             if (settings == null)

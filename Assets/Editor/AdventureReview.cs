@@ -43,6 +43,17 @@ namespace GameHackathon.Editor
                 Check(source != null && source.isPlaying && source.spatialBlend == 0, "Reward plays " + cue);
                 Object.Destroy(owner);
             }
+            foreach (string id in new[] { "boy", "girl", "mother", "father", "grandmother", "ded-moroz", "trainer", "traveller", "ugolyok", "mammoth", "elephant", "dog", "tiger" })
+            {
+                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Mascots/" + id + ".prefab");
+                var actor = Object.Instantiate(prefab, new Vector3(5000, 0, 5000), Quaternion.identity).GetComponent<MascotRig>();
+                actor.Pose(0); Quaternion head = actor.head.localRotation; actor.Pose(2.7f);
+                Check(Quaternion.Angle(head, actor.head.localRotation) > .3f, "Living head motion " + id);
+                actor.walking = true; actor.Pose(.125f); Quaternion leg = actor.legs[0].localRotation; actor.Pose(.375f);
+                Check(Quaternion.Angle(leg, actor.legs[0].localRotation) > 1, "Walking motion " + id);
+                Object.Destroy(actor.gameObject);
+            }
+            yield return 1;
             Time.captureDeltaTime = .075f;
             Check(AdventureSave.Read() == null, "No adventure before first game");
             Object.FindAnyObjectByType<MainMenuController>().StartGame();
@@ -86,11 +97,15 @@ namespace GameHackathon.Editor
                     {
                         var entrance = Array.Find(Object.FindObjectsByType<InteriorDoor>(), x => x.enterIndoor);
                         player.Teleport(entrance.transform.position, Quaternion.identity); entrance.Advance(true, 1.3f);
-                        Check(player.transform.position.z < -22, "Circus foyer before show");
-                        player.Teleport(new Vector3(0,.25f,0), Quaternion.identity);
+                        Check(!Field<bool>(game, "waitingForGame"), "Circus game starts on entry");
+                        Check(Array.TrueForAll(Object.FindObjectsByType<InteriorDoor>(), x => x.enterIndoor), "No circus exit interaction");
+                        var fountain = Object.FindAnyObjectByType<FountainMotion>();
+                        fountain.Animate(0); float height = fountain.jets[0].localScale.y; fountain.Animate(1);
+                        Check(Mathf.Abs(height - fountain.jets[0].localScale.y) > .1f, "Circus fountains animated");
                     }
-                    yield return 2; Press(game); yield return 3;
+                    yield return 2; if (chapter == 1) { Press(game); } yield return 3;
                 }
+                Check(player.transform.Find("Traveller visual") != null, "Detailed traveller " + scene);
                 Check(player.enabled == (chapter != 1 && chapter != 3), "Movement");
                 var menu = Object.FindAnyObjectByType<InGameMenu>();
                 menu.SetOpen(true);
@@ -215,6 +230,12 @@ namespace GameHackathon.Editor
         private static IEnumerable<int> Penalties(Adventure game, AdventureSave state)
         {
             var player = Object.FindAnyObjectByType<ThirdPersonPlayer>();
+            var goalkeeper = Field<MascotGoalkeeper>(game, "goalkeeper");
+            Check(goalkeeper.rig.actorId == "ugolyok", "Ugolyok is the goalkeeper");
+            Vector3 assistant = player.transform.position;
+            goalkeeper.Guard(0, 0, 0);
+            Check(goalkeeper.TrySave(new Vector3(50, 1.2f, 0), new Vector3(54, 1.2f, 0), .11f, out _), "Swept ball hits goalkeeper");
+            Check(!goalkeeper.TrySave(new Vector3(50, 1.2f, 5), new Vector3(54, 1.2f, 5), .11f, out _), "Ball outside goalkeeper misses");
             for (int series = 0; series < 2; series++)
             {
                 for (int shot = 0; shot < 5; shot++)
@@ -224,27 +245,30 @@ namespace GameHackathon.Editor
                     {
                         float aim = Field<float>(game, "aim");
                         float distance = Mathf.Abs(aim - Field<float>(game, "keeper"));
-                        bool goal = shot < series + 2;
-                        if (goal ? distance > 2.3f && Mathf.Abs(aim) < 2.95f :
-                            shot == 4 ? Mathf.Abs(aim) > 3.95f : distance < .55f) { break; }
+                        bool goal = series == 1 && shot < 3;
+                        if (goal ? distance > 3.6f && Mathf.Abs(aim) < 3.3f :
+                            series == 0 && shot == 0 ? distance < .1f && Mathf.Abs(aim) < 2.3f : Mathf.Abs(aim) > 3.95f) { break; }
                         yield return 1;
                     }
-                    Quaternion guard = player.leftArm.localRotation;
+                    Quaternion guard = goalkeeper.rig.arms[0].localRotation;
                     Press(game);
                     yield return 5;
-                    if (shot == 0)
+                    if (series == 1 && shot == 0)
                     {
-                        Check(Quaternion.Angle(player.transform.rotation, Quaternion.Euler(0, -90, 0)) > 25,
+                        Check(Quaternion.Angle(goalkeeper.transform.rotation, Quaternion.Euler(0, 90, 0)) > 25,
                             "Goalkeeper dives sideways");
-                        Check(Quaternion.Angle(guard, player.leftArm.localRotation) > 15,
+                        Check(Quaternion.Angle(guard, goalkeeper.rig.arms[0].localRotation) > 15,
                             "Goalkeeper reaches for ball");
+                        Check(goalkeeper.IsAirborne && goalkeeper.transform.position.y > .45f, "Mascot jumps above ground");
+                        Check(Vector3.Distance(player.transform.position, assistant) < .01f, "Assistant stays beside penalty taker");
                     }
                     yield return 20;
                     Check(state.step == shot+1, "Shot " + state.step);
+                    if (series == 0 && shot == 0) { Check(Field<bool>(game, "blocked") && state.goals == 0, "Mascot touch prevents a goal"); }
                 }
                 if (series == 0)
                 {
-                    Check(state.goals == 2 && !state.reward, "Lost series with two goals");
+                    Check(state.goals == 0 && !state.reward, "Saved shot and four misses do not score");
                     Press(game);
                     yield return 3;
                     Check(state.step == 0, "Retry");

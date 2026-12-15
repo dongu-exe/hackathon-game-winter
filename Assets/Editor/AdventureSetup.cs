@@ -27,6 +27,7 @@ namespace GameHackathon.Editor
             }
             kit.boy = AssetDatabase.LoadAssetAtPath<GameObject>(ActorPrefabs + "boy.prefab").GetComponent<MascotRig>();
             kit.girl = AssetDatabase.LoadAssetAtPath<GameObject>(ActorPrefabs + "girl.prefab").GetComponent<MascotRig>();
+            kit.goalkeeper = AssetDatabase.LoadAssetAtPath<GameObject>(ActorPrefabs + "ugolyok.prefab").GetComponent<MascotRig>();
             kit.accent = CircusMaterial("AdventureGold", new Color(1, .66f, .13f));
             kit.accent.SetColor("_EmissionColor", new Color(.6f, .26f, .04f));
             kit.prizes = new GameObject[4];

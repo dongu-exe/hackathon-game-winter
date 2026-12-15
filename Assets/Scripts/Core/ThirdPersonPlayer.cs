@@ -15,7 +15,11 @@ namespace GameHackathon.Core
         private Vector2 origin, stick;
         private ThirdPersonCamera orbit;
 
-        private void Awake() => controller = GetComponent<CharacterController>();
+        private void Awake()
+        {
+            controller = GetComponent<CharacterController>();
+            if (GetComponent<TravellerMotion>() == null) { gameObject.AddComponent<TravellerMotion>(); }
+        }
 
         public void Teleport(Vector3 destination, Quaternion rotation)
         {
