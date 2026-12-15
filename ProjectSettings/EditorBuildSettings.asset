@@ -5,19 +5,22 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 0
+  - enabled: 1
+    path: Assets/Scenes/MainMenu.unity
+    guid: f80b23f6fac12c1e7aa238b43fc13032
+  - enabled: 1
+    path: Assets/Locations/ForgedFiguresPark/Scenes/forged-figures-park.unity
+    guid: 2b4e840a0adf56309b95e43715aa20c2
+  - enabled: 1
     path: Assets/Locations/DonbassArena/Scenes/donbass-arena-base.unity
     guid: 77c4b95b41adb3dc5ba9c4ecbd7295b7
   - enabled: 1
-    path: Assets/Scenes/Bootstrap.unity
-    guid: 2398ccde70643bb2892d4424619139a8
-  - enabled: 0
-    path: Assets/Locations/Location01/Scenes/Location01.unity
-    guid: b1d93bd113e2c0888b0f46bda82710a8
-  - enabled: 0
-    path: Assets/Locations/Location02/Scenes/Location02.unity
-    guid: 5e21e2691a7e9595b8b0e8db17c582b1
-  - enabled: 0
-    path: Assets/Locations/Location03/Scenes/Location03.unity
-    guid: 2b4e840a0adf56309b95e43715aa20c2
+    path: Assets/Locations/YugorskyPark/Scenes/yugorsky-park.unity
+    guid: a191a19c751afc1489a9d1afa5e39c79
+  - enabled: 1
+    path: Assets/Locations/CircusKosmos/Scenes/circus-kosmos.unity
+    guid: 226019049dbb0c6a894ed8607a0356e7
+  - enabled: 1
+    path: Assets/Locations/CentralPark/Scenes/central-park.unity
+    guid: c50f54acb99bc68089e0b060eed78c79
   m_configObjects: {}

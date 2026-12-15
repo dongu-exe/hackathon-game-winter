@@ -1,0 +1,83 @@
+newmtl bark
+Kd 0.40000 0.28235 0.18824
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl bark_light
+Kd 0.55686 0.43137 0.28235
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl birch_white
+Kd 0.86275 0.85490 0.74902
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl birch_dark
+Kd 0.24706 0.22353 0.20000
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl oak_leaf
+Kd 0.26667 0.43529 0.18039
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl oak_light
+Kd 0.39216 0.54510 0.22745
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl maple_leaf
+Kd 0.35686 0.55294 0.21176
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl maple_light
+Kd 0.49804 0.61961 0.24314
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl birch_leaf
+Kd 0.47451 0.62745 0.24706
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl birch_light
+Kd 0.60392 0.71373 0.33333
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl pine_leaf
+Kd 0.17647 0.38824 0.27059
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl pine_light
+Kd 0.25882 0.48627 0.31373
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl spruce_leaf
+Kd 0.14510 0.34118 0.26667
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl spruce_light
+Kd 0.21176 0.44314 0.34902
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2

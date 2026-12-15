@@ -1,0 +1,64 @@
+{
+  "assets": [
+    {
+      "id": "apartment-1",
+      "folder": "Apartments",
+      "units": "metres",
+      "source": "Original generated geometry",
+      "license": "CC0-1.0",
+      "files": {
+        "bbmodel": "apartment-1.bbmodel",
+        "obj": "apartment-1.obj",
+        "mtl": "apartment-1.mtl"
+      }
+    },
+    {
+      "id": "apartment-2",
+      "folder": "Apartments",
+      "units": "metres",
+      "source": "Original generated geometry",
+      "license": "CC0-1.0",
+      "files": {
+        "bbmodel": "apartment-2.bbmodel",
+        "obj": "apartment-2.obj",
+        "mtl": "apartment-2.mtl"
+      }
+    },
+    {
+      "id": "apartment-3",
+      "folder": "Apartments",
+      "units": "metres",
+      "source": "Original generated geometry",
+      "license": "CC0-1.0",
+      "files": {
+        "bbmodel": "apartment-3.bbmodel",
+        "obj": "apartment-3.obj",
+        "mtl": "apartment-3.mtl"
+      }
+    },
+    {
+      "id": "apartment-4",
+      "folder": "Apartments",
+      "units": "metres",
+      "source": "Original generated geometry",
+      "license": "CC0-1.0",
+      "files": {
+        "bbmodel": "apartment-4.bbmodel",
+        "obj": "apartment-4.obj",
+        "mtl": "apartment-4.mtl"
+      }
+    },
+    {
+      "id": "park-shop",
+      "folder": "Shops",
+      "units": "metres",
+      "source": "Original generated geometry",
+      "license": "CC0-1.0",
+      "files": {
+        "bbmodel": "park-shop.bbmodel",
+        "obj": "park-shop.obj",
+        "mtl": "park-shop.mtl"
+      }
+    }
+  ]
+}

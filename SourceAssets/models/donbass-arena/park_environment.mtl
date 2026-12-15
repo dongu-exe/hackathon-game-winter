@@ -1,0 +1,269 @@
+newmtl glass_dark
+Kd 0.12549 0.20784 0.25490
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl glass_blue
+Kd 0.20784 0.33333 0.39216
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl glass_light
+Kd 0.29020 0.43922 0.50196
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl steel
+Kd 0.73333 0.76863 0.76471
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl roof
+Kd 0.82745 0.85490 0.82353
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl roof_shadow
+Kd 0.51765 0.56863 0.56863
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl plinth
+Kd 0.33333 0.35294 0.35294
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl door
+Kd 0.08235 0.12941 0.15686
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl orange
+Kd 0.92157 0.41176 0.13725
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl orange_light
+Kd 1.00000 0.56078 0.19608
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl pitch
+Kd 0.18824 0.42353 0.18824
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl pitch_light
+Kd 0.24706 0.49020 0.20784
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl field_white
+Kd 0.87843 0.88235 0.83922
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl concrete
+Kd 0.34118 0.35686 0.35686
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl bark
+Kd 0.40000 0.28235 0.18824
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl bark_light
+Kd 0.55686 0.43137 0.28235
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl birch_white
+Kd 0.86275 0.85490 0.74902
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl birch_dark
+Kd 0.24706 0.22353 0.20000
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl oak_leaf
+Kd 0.26667 0.43529 0.18039
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl oak_light
+Kd 0.39216 0.54510 0.22745
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl maple_leaf
+Kd 0.35686 0.55294 0.21176
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl maple_light
+Kd 0.49804 0.61961 0.24314
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl birch_leaf
+Kd 0.47451 0.62745 0.24706
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl birch_light
+Kd 0.60392 0.71373 0.33333
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl pine_leaf
+Kd 0.17647 0.38824 0.27059
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl pine_light
+Kd 0.25882 0.48627 0.31373
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl spruce_leaf
+Kd 0.14510 0.34118 0.26667
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl spruce_light
+Kd 0.21176 0.44314 0.34902
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl grass
+Kd 0.43137 0.56863 0.26275
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl grass_light
+Kd 0.49412 0.61569 0.29804
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl paving
+Kd 0.74510 0.73333 0.67451
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl path
+Kd 0.83529 0.78431 0.66667
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl granite
+Kd 0.57255 0.60000 0.58431
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl water
+Kd 0.20784 0.54510 0.61569
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl waterfall
+Kd 0.52157 0.77255 0.79608
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl flower_red
+Kd 0.74902 0.24706 0.29020
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl flower_gold
+Kd 0.85882 0.67843 0.23529
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl hedge
+Kd 0.26275 0.41961 0.18824
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl bench_wood
+Kd 0.54510 0.37255 0.22745
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl lamp
+Kd 0.22745 0.24706 0.24706
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl lamp_glass
+Kd 0.92157 0.89804 0.71373
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl ball_light
+Kd 0.70980 0.71765 0.66667
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl ball_dark
+Kd 0.25882 0.29020 0.28627
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl road
+Kd 0.34510 0.36471 0.35686
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2
+
+newmtl line
+Kd 0.86667 0.85490 0.74902
+Ka 0.1 0.1 0.1
+Ks 0.04 0.04 0.04
+illum 2

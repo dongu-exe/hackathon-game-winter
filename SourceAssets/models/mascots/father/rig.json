@@ -1,0 +1,63 @@
+{
+  "id": "father",
+  "name": "Father — apartment actor",
+  "units": "metres",
+  "heightApprox": 2.3,
+  "rig": "rigid joints; head, limbs and appendages separate; idle and walk-in-place supported",
+  "parts": [
+    {
+      "name": "Body",
+      "parent": "",
+      "pivot": [
+        0,
+        1.05,
+        0
+      ]
+    },
+    {
+      "name": "Head",
+      "parent": "Body",
+      "pivot": [
+        0,
+        1.58,
+        0
+      ]
+    },
+    {
+      "name": "ArmL",
+      "parent": "Body",
+      "pivot": [
+        -0.35,
+        1.44,
+        0
+      ]
+    },
+    {
+      "name": "LegL",
+      "parent": "Body",
+      "pivot": [
+        -0.18,
+        0.82,
+        0
+      ]
+    },
+    {
+      "name": "ArmR",
+      "parent": "Body",
+      "pivot": [
+        0.35,
+        1.44,
+        0
+      ]
+    },
+    {
+      "name": "LegR",
+      "parent": "Body",
+      "pivot": [
+        0.18,
+        0.82,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "id": "dog",
+  "name": "Circus collie — articulated dog",
+  "units": "metres",
+  "heightApprox": 0.786,
+  "rig": "rigid joints; head, limbs and appendages separate; idle and walk-in-place supported",
+  "parts": [
+    {
+      "name": "Body",
+      "parent": "",
+      "pivot": [
+        0,
+        0.432,
+        0.0
+      ]
+    },
+    {
+      "name": "Head",
+      "parent": "Body",
+      "pivot": [
+        0,
+        0.54432,
+        -0.49067999999999995
+      ]
+    },
+    {
+      "name": "LegFrontL",
+      "parent": "Body",
+      "pivot": [
+        -0.174,
+        0.41039999999999993,
+        -0.38106
+      ]
+    },
+    {
+      "name": "ShinFrontL",
+      "parent": "LegFrontL",
+      "pivot": [
+        -0.186,
+        0.19008,
+        -0.36018
+      ]
+    },
+    {
+      "name": "LegHindL",
+      "parent": "Body",
+      "pivot": [
+        -0.174,
+        0.41039999999999993,
+        0.4280399999999999
+      ]
+    },
+    {
+      "name": "ShinHindL",
+      "parent": "LegHindL",
+      "pivot": [
+        -0.186,
+        0.19008,
+        0.44892
+      ]
+    },
+    {
+      "name": "LegFrontR",
+      "parent": "Body",
+      "pivot": [
+        0.174,
+        0.41039999999999993,
+        -0.38106
+      ]
+    },
+    {
+      "name": "ShinFrontR",
+      "parent": "LegFrontR",
+      "pivot": [
+        0.186,
+        0.19008,
+        -0.36018
+      ]
+    },
+    {
+      "name": "LegHindR",
+      "parent": "Body",
+      "pivot": [
+        0.174,
+        0.41039999999999993,
+        0.4280399999999999
+      ]
+    },
+    {
+      "name": "ShinHindR",
+      "parent": "LegHindR",
+      "pivot": [
+        0.186,
+        0.19008,
+        0.44892
+      ]
+    },
+    {
+      "name": "Tail",
+      "parent": "Body",
+      "pivot": [
+        0,
+        0.46224,
+        0.53244
+      ]
+    }
+  ]
+}

@@ -1,4 +1,8 @@
 {
-    "name": "GameHackathon.Core",
-    "rootNamespace": "GameHackathon.Core"
+  "name": "GameHackathon.Core",
+  "rootNamespace": "GameHackathon.Core",
+  "references": [
+    "Unity.RenderPipelines.Universal.Runtime",
+    "Unity.RenderPipelines.Core.Runtime"
+  ]
 }
