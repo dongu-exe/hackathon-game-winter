@@ -5,12 +5,15 @@ namespace GameHackathon.Core
     public sealed class MainMenuController : MonoBehaviour
     {
         public Texture2D background;
+        public Texture2D[] slides;
+        private float carouselStarted;
         private AdventureSave saved;
         public bool SettingsOpen { get; private set; }
         private bool starting;
 
         private void Awake()
         {
+            carouselStarted = Time.unscaledTime;
             Time.timeScale = 1f;
             AudioListener.pause = false;
             GameSettings.Load();
@@ -30,7 +33,7 @@ namespace GameHackathon.Core
 
         private void StartAdventure(AdventureSave adventure)
         {
-            if (starting) { return; }
+            if (starting || SceneTransition.IsRunning) { return; }
             starting = true;
             adventure.Play();
         }
@@ -39,12 +42,19 @@ namespace GameHackathon.Core
 
         private void OnGUI()
         {
-            if (background != null)
+            GUI.color = new Color(GameSettings.Brightness, GameSettings.Brightness, GameSettings.Brightness);
+            Rect screen = new Rect(0, 0, Screen.width, Screen.height);
+            if (slides != null && slides.Length > 0)
             {
-                GUI.color = new Color(GameSettings.Brightness, GameSettings.Brightness, GameSettings.Brightness);
-                GUI.DrawTexture(new Rect(0, 0, Screen.width, Screen.height), background, ScaleMode.ScaleAndCrop);
-                GUI.color = Color.white;
+                float time = Time.unscaledTime - carouselStarted;
+                int current = Mathf.FloorToInt(time / 9) % slides.Length;
+                GUI.DrawTexture(screen, slides[current], ScaleMode.ScaleAndCrop);
+                float blend = Mathf.SmoothStep(0, 1, Mathf.Clamp01((time % 9 - 7) / 2));
+                GUI.color = new Color(GameSettings.Brightness, GameSettings.Brightness, GameSettings.Brightness, blend);
+                GUI.DrawTexture(screen, slides[(current + 1) % slides.Length], ScaleMode.ScaleAndCrop);
             }
+            else if (background != null) { GUI.DrawTexture(screen, background, ScaleMode.ScaleAndCrop); }
+            GUI.color = Color.white;
             float h = Screen.safeArea.height;
             float left = Screen.safeArea.xMin + Screen.safeArea.width * .065f;
             float w = Mathf.Min(Screen.safeArea.width * .47f, h * .61f);
@@ -52,10 +62,10 @@ namespace GameHackathon.Core
             GUI.contentColor = Color.white;
             if (!SettingsOpen)
             {
-                GUI.enabled = !starting;
+                GUI.enabled = !starting && !SceneTransition.IsRunning;
                 ParkUI.Panel(new Rect(left - .035f*h, top - .03f*h, w + .07f*h, h * (saved == null ? .56f : .69f)));
                 var title = ParkUI.Title; title.fontSize = Mathf.RoundToInt(h*.036f);
-                GUI.Label(new Rect(left, top, w, h*.085f), "Донбасс в деталях", title);
+                GUI.Label(new Rect(left, top, w, h*.085f), "Донецк в деталях", title);
                 top += .11f*h;
                 if (saved != null)
                 {

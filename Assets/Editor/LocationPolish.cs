@@ -64,7 +64,7 @@ namespace GameHackathon.Editor
         public static void ApplyActorConsistency()
         {
             AssetDatabase.Refresh();
-            foreach (string scene in new[] { ForgedScene, BaseScene, YugorskyScene, CircusScene, SquareScene, ApartmentScene })
+            foreach (string scene in new[] { ForgedScene, BaseScene, YugorskyScene, CircusScene, SquareScene })
             {
                 EditorSceneManager.OpenScene(scene);
                 var player = UnityEngine.Object.FindAnyObjectByType<ThirdPersonPlayer>();

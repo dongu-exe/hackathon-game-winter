@@ -1,11 +1,17 @@
 """Expressive faceted story characters; helpers use the existing rigid-joint actor exporter."""
 import math
 
-def story_person(Actor, kind):
+def story_person(Actor, kind, variant=None):
     santa=kind=='ded-moroz'; child=kind in ('girl','boy'); traveller=kind=='traveller'; grandmother=kind=='grandmother'
-    a=Actor(kind,kind.title()+' — expressive winter story character')
+    a=Actor(variant or kind,kind.title()+' — expressive winter story character')
     a.model.colors.update({'skin':(213,161,122),'coat':{'girl':(166,49,56),'boy':(177,43,47),'mother':(73,112,89),'father':(66,86,109),'grandmother':(117,91,127),'traveller':(28,101,121),'ded-moroz':(160,28,40),'trainer':(143,29,39)}[kind],
         'iris':(103,69,39),'blush':(192,119,94),'lips':(119,65,56),'hair':(72,43,27),'cream':(236,222,193),'cap':(201,188,153),'brim':(189,117,43),'pack':(117,76,37),'seam':(27,76,90),'trouser':(39,53,64),'sole':(31,28,27),'fur':(231,224,205)})
+    if variant:
+        outfits={'park-child':((35,155,79),(237,187,68),(41,127,162)),
+                 'football-child':((183,36,43),(87,48,30),(109,74,43)),
+                 'mammoth-child':((242,187,40),(56,35,68),(48,112,151)),
+                 'circus-child':((40,72,111),(209,101,28),(45,141,111))}
+        coat,hair,iris=outfits[variant];a.model.colors.update({'coat':coat,'hair':hair,'iris':iris,'sleeve':(239,227,198),'ribbon':(171,36,79),'strap':(30,110,117)})
     def blob(n,p,r,c,s=16,k=8):return a.blob(n,p,r,c,s,k)
     def tube(n,p,q,r,c,t=None,s=14):return a.tube(n,p,q,r,c,t,s)
     a.joint('Body',(0,1.05,0))
@@ -40,15 +46,25 @@ def story_person(Actor, kind):
                 tube('Jacket hood drawstring',(side*.08,1.43,-.17),(side*.09,1.25,-.2),.012,'cream',None,8)
                 tube('Jacket pocket welt',(side*.1,.99,-.191),(side*.24,1.04,-.16),.014,'seam',None,8)
             tube('Jacket zipper',(0,.88,-.198),(0,1.41,-.184),.012,'seam',None,8)
-        elif child:
+        elif child and variant in (None,'football-child'):
             # Knitted snowflake, cuffs and hem distinguish children from formal adults.
             for x in (-.17,.17):
                 for j in range(3):
                     t=j*math.pi/3;dx,dz=math.cos(t)*.05,math.sin(t)*.05
                     tube('Sweater embroidered snowflake',(x-dx,1.15-dz,-.197),(x+dx,1.15+dz,-.197),.009,'cream',None,6)
-        else:
+        elif not variant:
             for y in (.96,1.13,1.30):blob('Cardigan button',(.035,y,-.201),(.021,.021,.012),'gold',8,4)
             tube('Cardigan edge',(0,.86,-.2),(0,1.39,-.19),.013,'cream',None,8)
+    if variant=='park-child':
+        blob('Green hoodie hood',(0,1.43,.10),(.26,.17,.19),'coat',20,8)
+        for side in (-1,1):tube('Hood drawstring',(side*.08,1.42,-.19),(side*.09,1.18,-.21),.009,'cream',None,8)
+    if variant=='mammoth-child':
+        for side in (-1,1):tube('Teal backpack strap',(side*.20,1.42,-.18),(side*.22,.84,-.19),.035,'strap',None,10)
+        blob('School backpack',(0,1.12,.27),(.25,.32,.11),'strap')
+    if variant=='circus-child':
+        blob('Cream shirt front',(0,1.20,-.192),(.115,.25,.024),'sleeve',16,8)
+        for y in (.91,1.05,1.19):blob('Gold waistcoat button',(.02,y,-.229),(.018,.018,.012),'gold',9,4)
+        for side in (-1,1):blob('Red bow tie',(side*.047,1.43,-.221),(.055,.034,.022),'ribbon',12,6)
     # Separate hips and lower legs with shoes, not single rectangular pillars.
     for side in (-1,1):
         suffix='L' if side<0 else 'R';a.joint('Leg'+suffix,(side*.145,.83,0),'Body')
@@ -67,20 +83,28 @@ def story_person(Actor, kind):
         blob('Ear',(side*(.244 if child else .213),1.73,.005),(.045,.078,.045),'skin',16,7)
         blob('Inner ear',(side*(.272 if child else .241),1.73,-.009),(.012,.042,.022),'blush',12,6)
         x=side*.088
-        eye_scale=.88 if child else .72
+        eye_scale=1.04 if child else .72
         blob('Upper eyelid',(x,1.805,-.191),(.072*eye_scale,.080*eye_scale,.028),'skin',18,8)
         blob('Eye white',(x,1.79,-.213),(.063*eye_scale,.075*eye_scale,.019),'white',20,10)
-        blob('Brown iris',(x,1.793,-.231),(.034*eye_scale,.047*eye_scale,.009),'iris',16,8)
-        blob('Dark pupil',(x,1.793,-.240),(.018*eye_scale,.031*eye_scale,.006),'black',14,8)
+        blob('Brown iris',(x,1.793,-.231),((.043 if variant else .034)*eye_scale,(.052 if variant else .047)*eye_scale,.009),'iris',16,8)
+        blob('Dark pupil',(x,1.793,-.240),((.024 if variant else .018)*eye_scale,(.036 if variant else .031)*eye_scale,.006),'black',14,8)
         blob('Eye catchlight',(x-.008,1.808,-.246),(.009*eye_scale,.012*eye_scale,.004),'white',9,5)
         tube('Expressive brow',(x-side*.054,1.883,-.195),(x+side*.045,1.873,-.189),.021,'fur' if santa or grandmother else 'hair',.015,10)
     blob('Nose bridge',(0,1.745,-.202),(.042,.068,.045),'skin',16,8)
     blob('Rounded nose',(0,1.708,-.247),(.057,.045,.052),'skin',18,9)
-    # A visible upward mouth arc and lower lip make the face readable at dialogue distance.
-    for i in range(7):
-        x=-.067+i*.0223;y=1.626+.026*(abs(x)/.067)**1.5
-        blob('Smile line',(x,y,-.207),(.016,.010,.009),'lips',8,4)
-    blob('Lower lip',(0,1.614,-.209),(.042,.011,.011),'blush',12,5)
+    if variant:
+        previous=None
+        for i in range(9):
+            x=-.065+i*.01625;y=1.626+.022*(abs(x)/.065)**1.5
+            point=(x,y,-.235)
+            if previous:tube('Continuous soft smile',previous,point,.0055,'lips',None,8)
+            previous=point
+        blob('Lower lip',(0,1.614,-.233),(.040,.008,.006),'blush',14,5)
+    else:
+        for i in range(7):
+            x=-.067+i*.0223;y=1.626+.026*(abs(x)/.067)**1.5
+            blob('Smile line',(x,y,-.207),(.016,.010,.009),'lips',8,4)
+        blob('Lower lip',(0,1.614,-.209),(.042,.011,.011),'blush',12,5)
     if santa:
         for side in (-1,1):
             blob('White temple hair',(side*.18,1.77,.018),(.09,.20,.16),'fur',18,9)
@@ -108,6 +132,23 @@ def story_person(Actor, kind):
                 if kind=='girl':
                     for i in range(3):blob('Braided hair',(side*.23,1.53-i*.07,.04),(.047,.06,.045),'hair',12,6)
                     tube('Ribbon in braid',(side*.23,1.44,.04),(side*.23,1.47,.04),.055,'gold',None,10)
+        if variant=='park-child':
+            for side in (-1,1):blob('Blonde side ponytail',(side*.27,1.68,.04),(.09,.16,.09),'hair',16,8)
+            for side in (-1,1):blob('Pink hair bow',(-.26+side*.035,1.89,-.09),(.045,.033,.025),'ribbon',12,6)
+        if variant=='mammoth-child':
+            for side in (-1,1):
+                cx=side*.09
+                for j in range(24):
+                    t=j*math.tau/24;u=(j+1)*math.tau/24
+                    tube('Round navy glasses',(cx+.082*math.cos(t),1.79+.092*math.sin(t),-.255),(cx+.082*math.cos(u),1.79+.092*math.sin(u),-.255),.007,'strap',None,6)
+            tube('Glasses bridge',(-.02,1.79,-.26),(.02,1.79,-.26),.007,'strap',None,6)
+            for j in range(5):
+                t=j*math.tau/5;blob('Yellow hair flower petal',(.19+.035*math.cos(t),1.96+.035*math.sin(t),-.13),(.027,.027,.014),'gold',10,5)
+        if variant=='circus-child':
+            for j in range(9):
+                x=-.20+j*.05;blob('Orange curly fringe',(x,1.95+.025*math.sin(j),-.14),(.046,.060,.045),'hair',12,6)
+            for side in (-1,1):
+                for j in range(3):blob('Freckle',(side*(.12+j*.025),1.69-(j%2)*.018,-.206),(.005,.005,.003),'hair',6,3)
         if grandmother:
             blob('Silver hair bun',(0,1.94,.18),(.115,.12,.105),'white',18,8)
             for side in (-1,1):
@@ -137,13 +178,13 @@ def story_person(Actor, kind):
     for side in (-1,1):
         suffix='L' if side<0 else 'R';a.joint('Arm'+suffix,(side*.34,1.38,0),'Body')
         shoulder=(side*.35,1.37,0);elbow=(side*.46,1.10,-.035)
-        tube('Rounded upper sleeve',shoulder,elbow,.14,'coat',.12,18)
-        blob('Sleeve shoulder',shoulder,(.145,.145,.145),'coat',16,8)
-        blob('Soft sleeve elbow',elbow,(.119,.12,.12),'coat',16,8)
+        tube('Rounded upper sleeve',shoulder,elbow,.14,('sleeve' if variant=='circus-child' else 'coat'),.12,18)
+        blob('Sleeve shoulder',shoulder,(.145,.145,.145),('sleeve' if variant=='circus-child' else 'coat'),16,8)
+        blob('Soft sleeve elbow',elbow,(.119,.12,.12),('sleeve' if variant=='circus-child' else 'coat'),16,8)
         a.joint('Forearm'+suffix,elbow,'Arm'+suffix)
         wrist=(side*.48,.86,-.12)
-        tube('Shaped forearm sleeve',elbow,wrist,.12,'coat',.09,18)
-        tube('Soft knitted cuff',(side*.478,.92,-.10),wrist,.10,'fur' if santa else 'coat',.095,18)
+        tube('Shaped forearm sleeve',elbow,wrist,.12,('sleeve' if variant=='circus-child' else 'coat'),.09,18)
+        tube('Soft knitted cuff',(side*.478,.92,-.10),wrist,.10,'fur' if santa else ('sleeve' if variant=='circus-child' else 'coat'),.095,18)
         a.joint('Hand'+suffix,wrist,'Forearm'+suffix)
         color='coat' if santa else 'skin'
         blob('Palm',(side*.48,.79,-.13),(.085,.095,.043),color,16,8)

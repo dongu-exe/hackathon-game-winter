@@ -9,8 +9,8 @@ EditorBuildSettings:
     path: Assets/Scenes/MainMenu.unity
     guid: f80b23f6fac12c1e7aa238b43fc13032
   - enabled: 1
-    path: Assets/Locations/ChildrenApartments/Scenes/children-apartments.unity
-    guid: 40d7698b61fe7dbebb3b5b067b59201a
+    path: Assets/Scenes/StoryCutscene.unity
+    guid: 31dd38894b720077a991cb4bcfd7567d
   - enabled: 1
     path: Assets/Locations/ForgedFiguresPark/Scenes/forged-figures-park.unity
     guid: 2b4e840a0adf56309b95e43715aa20c2

@@ -325,6 +325,106 @@
         "trainer/trainer.mtl",
         "trainer/rig.json"
       ]
+    },
+    {
+      "id": "park-child",
+      "type": "park-child",
+      "dimensionsMetres": [
+        1.156,
+        2.07,
+        0.603
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "triangles": 14976,
+      "heightMetres": 2.07,
+      "source": "Original generated mesh; reference notes in docs/research/mascots.md",
+      "license": "CC0-1.0 geometry; Ugolyok character identity belongs to FC Shakhtar",
+      "partsFolder": "park-child/parts",
+      "files": [
+        "park-child/park-child.bbmodel",
+        "park-child/park-child.obj",
+        "park-child/park-child.mtl",
+        "park-child/rig.json"
+      ]
+    },
+    {
+      "id": "football-child",
+      "type": "football-child",
+      "dimensionsMetres": [
+        1.156,
+        2.07,
+        0.603
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "triangles": 12536,
+      "heightMetres": 2.07,
+      "source": "Original generated mesh; reference notes in docs/research/mascots.md",
+      "license": "CC0-1.0 geometry; Ugolyok character identity belongs to FC Shakhtar",
+      "partsFolder": "football-child/parts",
+      "files": [
+        "football-child/football-child.bbmodel",
+        "football-child/football-child.obj",
+        "football-child/football-child.mtl",
+        "football-child/rig.json"
+      ]
+    },
+    {
+      "id": "mammoth-child",
+      "type": "mammoth-child",
+      "dimensionsMetres": [
+        1.156,
+        2.07,
+        0.687
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "triangles": 15608,
+      "heightMetres": 2.07,
+      "source": "Original generated mesh; reference notes in docs/research/mascots.md",
+      "license": "CC0-1.0 geometry; Ugolyok character identity belongs to FC Shakhtar",
+      "partsFolder": "mammoth-child/parts",
+      "files": [
+        "mammoth-child/mammoth-child.bbmodel",
+        "mammoth-child/mammoth-child.obj",
+        "mammoth-child/mammoth-child.mtl",
+        "mammoth-child/rig.json"
+      ]
+    },
+    {
+      "id": "circus-child",
+      "type": "circus-child",
+      "dimensionsMetres": [
+        1.156,
+        2.07,
+        0.603
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "triangles": 14688,
+      "heightMetres": 2.07,
+      "source": "Original generated mesh; reference notes in docs/research/mascots.md",
+      "license": "CC0-1.0 geometry; Ugolyok character identity belongs to FC Shakhtar",
+      "partsFolder": "circus-child/parts",
+      "files": [
+        "circus-child/circus-child.bbmodel",
+        "circus-child/circus-child.obj",
+        "circus-child/circus-child.mtl",
+        "circus-child/rig.json"
+      ]
     }
   ]
 }

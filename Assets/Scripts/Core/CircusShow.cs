@@ -30,6 +30,7 @@ namespace GameHackathon.Core
 
         public void Refresh(float deltaTime)
         {
+            music.pitch = 1.12f;
             bool indoors = weather.IsIndoor;
             if (interior.activeSelf != indoors) { interior.SetActive(indoors); }
             if (wasIndoor != indoors)

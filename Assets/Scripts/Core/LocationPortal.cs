@@ -20,6 +20,7 @@ namespace GameHackathon.Core
 
         public static void Load(string scene, string anchor = "Arrival")
         {
+            if (SceneTransition.IsRunning) { return; }
             if (!Application.CanStreamedLevelBeLoaded(scene))
             {
                 Debug.LogError("Location not included in build: " + scene);
@@ -27,7 +28,7 @@ namespace GameHackathon.Core
             }
             PendingAnchor = anchor;
             loading = true;
-            SceneManager.LoadSceneAsync(scene, LoadSceneMode.Single);
+            SceneTransition.Load(scene);
         }
     }
 }

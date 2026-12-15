@@ -5,12 +5,13 @@ namespace GameHackathon.Core
 {
     public sealed class SceneAmbience : MonoBehaviour
     {
-        private AudioSource outdoors, stands;
+        private AudioSource outdoors, stands, finale;
         private OutdoorSnow weather;
         private ThirdPersonPlayer player;
         private CircusShow circus;
         private LocationAudioLibrary library;
         private bool arena;
+        private bool dancing;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void Listen()
@@ -21,7 +22,7 @@ namespace GameHackathon.Core
 
         private static void Loaded(Scene scene, LoadSceneMode mode)
         {
-            if (System.Array.IndexOf(AdventureSave.Scenes, scene.name) < 0 && scene.name != "children-apartments") { return; }
+            if (System.Array.IndexOf(AdventureSave.Scenes, scene.name) < 0) { return; }
             if (FindAnyObjectByType<SceneAmbience>() != null) { return; }
             new GameObject("Location background audio").AddComponent<SceneAmbience>();
         }
@@ -35,6 +36,7 @@ namespace GameHackathon.Core
             foreach (var music in FindObjectsByType<LocationMusic>())
             { music.enabled = false; music.GetComponent<AudioSource>().Stop(); }
             outdoors = Loop(library.outdoor); stands = Loop(library.crowd);
+            finale = Loop(Resources.Load<AudioClip>("FinaleMusic/yolochka-instrumental"));
             Refresh(0);
         }
 
@@ -51,9 +53,12 @@ namespace GameHackathon.Core
             bool insideArena = arena && weather != null && weather.IsIndoor && player != null
                 && Mathf.Abs(player.transform.position.x) < 105 && Mathf.Abs(player.transform.position.z) < 75;
             bool insideCircus = circus != null && weather != null && weather.IsIndoor;
-            Fade(outdoors, insideArena || insideCircus ? 0 : library.outdoorVolume, deltaTime);
+            Fade(outdoors, insideArena || insideCircus || dancing ? 0 : library.outdoorVolume, deltaTime);
             Fade(stands, insideArena ? library.crowdVolume : 0, deltaTime);
+            Fade(finale, dancing ? .08f : 0, deltaTime);
         }
+
+        public void StartRoundDance() { dancing = true; }
 
         private static void Fade(AudioSource source, float volume, float deltaTime)
         {

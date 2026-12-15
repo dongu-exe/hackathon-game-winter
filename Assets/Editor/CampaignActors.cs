@@ -19,7 +19,7 @@ namespace GameHackathon.Editor
             if (actors.Length == 0)
             {
                 actors = new[] { "mammoth", "elephant", "tiger", "dog", "trainer", "ugolyok",
-                    "ded-moroz", "girl", "boy", "mother", "father", "grandmother", "traveller" };
+                    "ded-moroz", "girl", "boy", "mother", "father", "grandmother", "traveller", "park-child", "football-child", "mammoth-child", "circus-child" };
             }
             foreach (string id in actors)
             {

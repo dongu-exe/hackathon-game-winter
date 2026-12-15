@@ -120,7 +120,7 @@ namespace GameHackathon.Core
 
         private void Update()
         {
-            if (loading || InGameMenu.IsOpen || save == null || AdventureSave.Current != save) { return; }
+            if (SceneTransition.IsRunning || loading || InGameMenu.IsOpen || save == null || AdventureSave.Current != save) { return; }
             if (flying) { Flyover(Time.deltaTime); return; }
             clock += Time.deltaTime;
             bool pointerPressed = tapped;
@@ -278,13 +278,13 @@ namespace GameHackathon.Core
 
         private static readonly int[] Sides = { -1, 1 };
         private static readonly Color[] Coats = {
-            new Color(.83f,.18f,.32f), new Color(.13f,.54f,.94f), new Color(.15f,.75f,.53f),
-            new Color(.94f,.52f,.1f), new Color(.66f,.32f,.91f)
+            new Color(.14f,.61f,.31f), new Color(.72f,.14f,.17f), new Color(.95f,.73f,.16f),
+            new Color(.16f,.28f,.44f), new Color(.14f,.61f,.31f)
         };
 
         private MascotRig Child(int index, Vector3 position)
         {
-            var actor = Instantiate(index % 2 == 0 ? kit.girl : kit.boy, position, Quaternion.identity);
+            var actor = Instantiate(kit.children != null && kit.children.Length == 4 ? kit.children[index % 4] : index % 2 == 0 ? kit.girl : kit.boy, position, Quaternion.identity);
             actor.name = AdventureSave.Names[index];
             actor.transform.localScale = Vector3.one * (.59f + .026f * index);
             actor.GetComponent<Collider>().enabled = false;

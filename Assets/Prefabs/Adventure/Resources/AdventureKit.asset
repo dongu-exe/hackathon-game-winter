@@ -15,6 +15,11 @@ MonoBehaviour:
   girl: {fileID: 1485486043225433933, guid: 51d7e64c15790f345b8dc7f351347008, type: 3}
   boy: {fileID: 2200183095797461689, guid: 6f47dbc92237de54e92896a8d66aeee4, type: 3}
   goalkeeper: {fileID: 2404837675248878031, guid: f50323ad5847639b8b46c7c925de2a2b, type: 3}
+  children:
+  - {fileID: 8392904015034563578, guid: b00e226f76bc3a158a01cca63e4056fd, type: 3}
+  - {fileID: 6778892315490033157, guid: 69155850530d8abf582fb22d83ffb30f, type: 3}
+  - {fileID: 2593402224922946910, guid: d448bef80bdf0cc6bbdc3f28a6231ab8, type: 3}
+  - {fileID: 4796648074286164063, guid: 40119c4c86e46bfa7b93222f1a92fb25, type: 3}
   shop: {fileID: 4172288600683050407, guid: eea40a63687ce6948a393c33459a3935, type: 3}
   prizes:
   - {fileID: 9113413019992302272, guid: cfa1d5de4b145a84a915a324d1f471e0, type: 3}

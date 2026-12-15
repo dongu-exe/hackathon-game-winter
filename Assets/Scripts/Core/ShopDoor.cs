@@ -20,14 +20,14 @@ namespace GameHackathon.Core
         }
         public void Tick(float deltaTime)
         {
-            angle = Mathf.MoveTowards(angle, IsOpen ? 108 : 0, deltaTime * 110);
+            angle = Mathf.MoveTowards(angle, IsOpen ? -108 : 0, deltaTime * 110);
             leaf.localRotation = Quaternion.Euler(0, angle, 0);
         }
         private void OnGUI()
         {
             if (automatic || !IsNearby || InGameMenu.IsOpen) { return; }
             Rect rect = ParkUI.ActionRect(); ParkUI.Panel(rect);
-            if (GUI.Button(rect, "[" + GameSettings.KeyLabel(GameAction.Interact) + "] " + (IsOpen ? "Закрыть дверь" : "Открыть дверь"), ParkUI.Button)) { Toggle(); }
+            if (ParkUI.ButtonAt(rect, "[" + GameSettings.KeyLabel(GameAction.Interact) + "] " + (IsOpen ? "Закрыть дверь" : "Открыть дверь"))) { Toggle(); }
         }
     }
 }

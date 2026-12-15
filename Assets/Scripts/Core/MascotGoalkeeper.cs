@@ -130,13 +130,13 @@ namespace GameHackathon.Core
 
         public void Dive(float lateral, float target, float elapsed, float height = 1.15f)
         {
-            float reach = Mathf.Clamp(target - lateral, -1.6f, 1.6f);
-            float lean = Mathf.Clamp(reach / 1.25f, -1, 1);
-            float flight = Mathf.Clamp01((elapsed - .11f) / .56f);
-            float recover = Mathf.SmoothStep(0, 1, (elapsed - .8f) / .85f);
+            float reach = Mathf.Clamp(target - lateral, -.95f, .95f);
+            float lean = Mathf.Clamp(reach / .7f, -1, 1);
+            float flight = Mathf.Clamp01((elapsed - .18f) / .7f);
+            float recover = Mathf.SmoothStep(0, 1, (elapsed - .93f) / .64f);
             float launch = Mathf.SmoothStep(0, 1, flight);
             float stretch = Mathf.Sin(flight * Mathf.PI * .5f) * (1 - recover);
-            float bend = Mathf.Sin(Mathf.Clamp01(elapsed / .11f) * Mathf.PI);
+            float bend = Mathf.Sin(Mathf.Clamp01(elapsed / .18f) * Mathf.PI);
             float high = Mathf.InverseLerp(.28f, 2.15f, height);
             float lift = (.07f + high * .46f + Mathf.Abs(lean) * .32f) * 4 * flight * (1 - flight);
             float shift = launch * (1 - recover);
@@ -146,7 +146,7 @@ namespace GameHackathon.Core
             transform.position += new Vector3(-.25f * shift, lift, reach * shift);
             // Rotate about the hips so the feet trail behind the dive.
             Vector3 hips = body.position;
-            transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.Euler(0, 90, lean * (76 - high * 28)), stretch);
+            transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.Euler(0, 90, lean * (60 - high * 18)), stretch);
             transform.position += hips - body.position;
             body.localPosition += Vector3.up * (-bend * .13f + stretch * (high * .31f - .17f));
             for (int i = 0; i < 2; i++)

@@ -14,8 +14,8 @@ namespace GameHackathon.Core
         private bool kicking, blocked, wide;
         private string verdict;
         private MascotGoalkeeper goalkeeper;
-        private float AimSpeed => Mathf.Lerp(2.35f, 3.3f, Mathf.Clamp01(save.step / 4f));
-        private float KeeperSpeed => Mathf.Lerp(1.45f, 2.1f, Mathf.Clamp01(save.step / 4f));
+        private float AimSpeed => Mathf.Lerp(1.15f, 1.65f, Mathf.Clamp01(save.step / 4f));
+        private float KeeperSpeed => Mathf.Lerp(1.5f, 2.1f, Mathf.Clamp01(save.step / 4f));
 
         private void CameraAt(Vector3 from, Vector3 to, float fov)
         {
@@ -59,6 +59,7 @@ namespace GameHackathon.Core
 
         private void Penalties(bool pressed)
         {
+            child.Pose(clock);
             if (!kicking)
             {
                 if (save.step == 5)
@@ -85,11 +86,11 @@ namespace GameHackathon.Core
                     else
                     {
                         aimTime += Time.deltaTime * AimSpeed;
-                        aim = 4.06f * Mathf.Sin(aimTime);
+                        aim = 3.9f * Mathf.Sin(aimTime);
                     }
                     guardTime += Time.deltaTime;
                     guardPhase += Time.deltaTime * KeeperSpeed;
-                    keeper = 1.8f * Mathf.Sin(guardPhase) + .28f * Mathf.Sin(guardTime * 4.1f);
+                    keeper = 1.25f * Mathf.Sin(guardPhase) + .15f * Mathf.Sin(guardTime * 4.1f);
                     goalkeeper.Guard(keeper, aim, guardTime);
                     return;
                 }
@@ -166,13 +167,13 @@ namespace GameHackathon.Core
                 ParkUI.Fill(new Rect(center.x - 1, topBar, 2, bottom - topBar), Color.white);
             }
             float r = h*.023f;
-            ParkUI.Fill(new Rect(center.x-r, center.y-r, r*2, r*2), ParkUI.Gold, r);
+            ParkUI.Fill(new Rect(center.x-r, center.y-r, r*2, r*2), (Mathf.Abs(aim) > 3.49f || aimHeight > 2.45f - BallRadius) ? new Color(.9f,.2f,.15f) : new Color(.3f,.9f,.45f), r);
             ParkUI.Fill(new Rect(center.x-r*.45f, center.y-r*.45f, r*.9f, r*.9f), ParkUI.PanelColor, r);
         }
 
         private const float CircusDuration = 20f;
-        private float Pass => Mathf.Lerp(1.95f, .91f, Mathf.Clamp01(elapsed / CircusDuration));
-        private float ZoneRadius => Mathf.Lerp(.175f, .08f, Mathf.Clamp01(elapsed / CircusDuration));
+        private float Pass => Mathf.Lerp(1.8f, 1.05f, Mathf.Clamp01(elapsed / CircusDuration));
+        private float ZoneRadius => Mathf.Lerp(.18f, .12f, Mathf.Clamp01(elapsed / CircusDuration));
         private readonly Transform[] clubs = new Transform[3];
         private readonly Transform[] hands = new Transform[2], elbows = new Transform[2];
         private readonly Quaternion[] missedRotation = new Quaternion[3];
@@ -247,6 +248,7 @@ namespace GameHackathon.Core
 
         private void Juggle(bool pressed)
         {
+            child.Pose(clock);
             if (dropTime > 0)
             {
                 dropTime -= Time.deltaTime;
@@ -281,7 +283,7 @@ namespace GameHackathon.Core
                 if (Mathf.Abs(zone - previous) < .22f) { zone = previous < .5f ? .8f : .2f; }
                 int leg = Mathf.FloorToInt(cursorPhase);
                 targetPhase = leg + (leg % 2 == 0 ? zone : 1-zone);
-                if (targetPhase <= cursorPhase + .16f)
+                while (targetPhase <= cursorPhase + .45f / Pass + ZoneRadius)
                 {
                     leg++;
                     targetPhase = leg + (leg % 2 == 0 ? zone : 1-zone);
@@ -289,8 +291,8 @@ namespace GameHackathon.Core
             }
             cursorPhase += Time.deltaTime / Pass;
             elapsed += Time.deltaTime;
-            if (cursorPhase > targetPhase + ZoneRadius) { Miss(); return; }
             if (elapsed >= CircusDuration) { Win(); return; }
+            if (cursorPhase > targetPhase + ZoneRadius) { Miss(); return; }
             if (elapsed-catchTime > .18f) { caught = false; }
             prompt = "Поймать";
             AnimateClubs();

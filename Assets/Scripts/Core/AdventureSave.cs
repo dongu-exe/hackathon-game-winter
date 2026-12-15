@@ -19,13 +19,19 @@ namespace GameHackathon.Core
 
         public static AdventureSave Current { get; private set; }
         public int chapter, step, goals, trail;
-        public bool meat, candy, reward, introductionSeen;
+        public bool meat, candy, reward, introductionSeen, openingSeen;
         public Vector3 position;
         public float yaw;
         public bool checkpoint;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         public static void Leave() => Current = null;
+
+        public static AdventureSave UseForCutscene(int chapter)
+        {
+            Current ??= new AdventureSave { chapter = Mathf.Clamp(chapter, 0, 3), openingSeen = true };
+            return Current;
+        }
 
         public static AdventureSave Read()
         {
@@ -55,13 +61,13 @@ namespace GameHackathon.Core
             Current = this;
             LocationPortal.Arrived();
             Write();
-            if (chapter < 4 && !introductionSeen) { LocationPortal.Load("children-apartments", "Room" + (chapter + 1)); }
+            if (chapter < 4 && !introductionSeen) { LocationPortal.Load("StoryCutscene"); }
             else { LocationPortal.Load(Scenes[chapter]); }
         }
 
         public void Next()
         {
-            if (reward && chapter + 1 < Scenes.Length) { new AdventureSave { chapter = chapter + 1 }.Play(); }
+            if (reward && chapter + 1 < Scenes.Length) { new AdventureSave { chapter = chapter + 1, openingSeen = true }.Play(); }
         }
     }
 }

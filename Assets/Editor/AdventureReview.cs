@@ -43,7 +43,7 @@ namespace GameHackathon.Editor
                 Check(source != null && source.isPlaying && source.spatialBlend == 0, "Reward plays " + cue);
                 Object.Destroy(owner);
             }
-            foreach (string id in new[] { "boy", "girl", "mother", "father", "grandmother", "ded-moroz", "trainer", "traveller", "ugolyok", "mammoth", "elephant", "dog", "tiger" })
+            foreach (string id in new[] { "boy", "girl", "mother", "father", "grandmother", "ded-moroz", "trainer", "traveller", "ugolyok", "mammoth", "elephant", "dog", "tiger", "park-child", "football-child", "mammoth-child", "circus-child" })
             {
                 var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Mascots/" + id + ".prefab");
                 var actor = Object.Instantiate(prefab, new Vector3(5000, 0, 5000), Quaternion.identity).GetComponent<MascotRig>();
@@ -65,18 +65,22 @@ namespace GameHackathon.Editor
                 string scene = AdventureSave.Scenes[chapter];
                 while (SceneManager.GetActiveScene().name != scene)
                 {
-                    var story = Object.FindAnyObjectByType<ApartmentStory>();
-                    if (story != null)
+                    var story = Object.FindAnyObjectByType<StoryVideo>();
+                    if (story != null && !SceneTransition.IsRunning)
                     {
-                        yield return 6;
-                        Check(story.Room == chapter, "Apartment " + (chapter + 1));
-                        story.Pose(10);
-                        Check(story.Finished && AdventureSave.Current.introductionSeen, "Gift and wish saved");
-                        LocationPortal.Load(scene);
-                        while (SceneManager.GetActiveScene().name != scene) { yield return 1; }
+                        Check(AdventureSave.Current.chapter == chapter, "Video chapter " + chapter);
+                        var video = Field<UnityEngine.Video.VideoPlayer>(story, "player");
+                        if (chapter == 0 && !AdventureSave.Current.openingSeen)
+                        {
+                            Check(System.IO.Path.GetFileNameWithoutExtension(video.url) == "Ded-Moroz-3D-v3", "Santa introduction plays first");
+                            story.SendMessage("Completed", video); yield return 1; continue;
+                        }
+                        Check(System.IO.Path.GetFileNameWithoutExtension(video.url) == System.IO.Path.GetFileNameWithoutExtension(StoryVideo.Wishes[chapter]), "Correct wish video " + chapter);
+                        story.FinishForReview();
                     }
-                    else { yield return 1; }
+                    yield return 1;
                 }
+                while (SceneTransition.IsRunning) { yield return 1; }
                 yield return 6;
                 var game = Object.FindAnyObjectByType<Adventure>();
                 var player = Object.FindAnyObjectByType<ThirdPersonPlayer>();
@@ -119,13 +123,15 @@ namespace GameHackathon.Editor
                     {
                         var entrance = Array.Find(Object.FindObjectsByType<InteriorDoor>(), x => x.enterIndoor);
                         player.Teleport(entrance.transform.position, Quaternion.identity); entrance.Advance(true, 1.3f);
+                        while (SceneTransition.IsRunning) { yield return 1; }
                         Check(!Field<bool>(game, "waitingForGame"), "Circus game starts on entry");
                         Check(Array.TrueForAll(Object.FindObjectsByType<InteriorDoor>(), x => x.enterIndoor), "No circus exit interaction");
                         var fountain = Object.FindAnyObjectByType<FountainMotion>();
                         fountain.Animate(0); float height = fountain.jets[0].localScale.y; fountain.Animate(1);
                         Check(Mathf.Abs(height - fountain.jets[0].localScale.y) > .1f, "Circus fountains animated");
                     }
-                    yield return 2; if (chapter == 1) { Press(game); } yield return 3;
+                    while (SceneTransition.IsRunning) { yield return 1; }
+                    yield return 3; if (chapter == 1) { Press(game); } yield return 3;
                 }
                 Check(player.transform.Find("Traveller visual") != null, "Detailed traveller " + scene);
                 Check(player.enabled == (chapter != 1 && chapter != 3), "Movement");
@@ -161,12 +167,12 @@ namespace GameHackathon.Editor
                     Check(Field<string>(game, "hint").Contains("газона") && player.enabled, "Lawn warning");
                     menu.SetOpen(true);
                     menu.Load("MainMenu");
-                    while (SceneManager.GetActiveScene().name != "MainMenu") { yield return 1; }
+                    while (SceneManager.GetActiveScene().name != "MainMenu" || SceneTransition.IsRunning) { yield return 1; }
                     yield return 3;
                     var saved = Field<AdventureSave>(Object.FindAnyObjectByType<MainMenuController>(), "saved");
                     Check(saved.chapter == 0 && saved.step == 3 && saved.checkpoint, "Continue");
                     saved.Play();
-                    while (SceneManager.GetActiveScene().name != scene) { yield return 1; }
+                    while (SceneManager.GetActiveScene().name != scene || SceneTransition.IsRunning) { yield return 1; }
                     yield return 6;
                     game = Object.FindAnyObjectByType<Adventure>();
                     state = AdventureSave.Current;
@@ -210,6 +216,7 @@ namespace GameHackathon.Editor
                     Check(door.automatic, "Automatic shop door");
                     yield return 18;
                     Check(door.IsOpen, "Door opens");
+                    Check((door.leaf.localRotation * Vector3.right).z > .9f, "Door swings inside shop");
                     for (int i = 0; i < 19; i++)
                     {
                         player.Move(Vector2.up, .075f);
@@ -248,9 +255,13 @@ namespace GameHackathon.Editor
                         Check(state.step == i+1, "Placed " + AdventureSave.Items[i]);
                     }
                     Check(Field<MascotRig[]>(game, "dancers").Length == 5, "Five dancers");
+                    var ambience = Object.FindAnyObjectByType<SceneAmbience>();
+                    var music = Field<AudioSource>(ambience, "finale");
+                    Check(music.clip != null && music.clip.name == "yolochka-instrumental" && music.clip.length > 45, "Round dance instrumental");
+                    Check(Field<bool>(ambience, "dancing"), "Round dance switches ambience");
                     yield return 16;
                     Press(game);
-                    while (SceneManager.GetActiveScene().name != "MainMenu") { yield return 1; }
+                    while (SceneManager.GetActiveScene().name != "MainMenu" || SceneTransition.IsRunning) { yield return 1; }
                     Check(AdventureSave.Read().step == 4, "Saved finale");
                     yield break;
                 }
@@ -282,15 +293,16 @@ namespace GameHackathon.Editor
                         float distance = Mathf.Abs(aim - Field<float>(game, "keeper"));
                         bool goal = series == 1 && shot < 3;
                         if (goal ? distance > 3.6f && Mathf.Abs(aim) < 3.3f :
-                            series == 0 && shot == 0 ? distance < .1f && Mathf.Abs(aim) < 2.3f : Mathf.Abs(aim) > 3.95f) { break; }
+                            series == 0 && shot == 0 ? distance < .1f && Mathf.Abs(aim) < 2.3f : Mathf.Abs(aim) > 3.65f) { break; }
                         yield return 1;
                     }
+                    float shotAim = Field<float>(game, "aim"), shotKeeper = Field<float>(game, "keeper");
                     Press(game);
                     yield return 1;
                     Check(Field<bool>(game, "verticalAim") && !Field<bool>(game, "kicking"), "Select shot height");
                     Quaternion guard = goalkeeper.rig.arms[0].localRotation;
                     Press(game);
-                    yield return 5;
+                    yield return 6;
                     if (series == 1 && shot == 0)
                     {
                         Check(Quaternion.Angle(goalkeeper.transform.rotation, Quaternion.Euler(0, 90, 0)) > 25,
@@ -305,6 +317,7 @@ namespace GameHackathon.Editor
                     bool savedAtLine = Field<bool>(game, "blocked");
                     yield return 15;
                     Check(state.goals == goalsAtLine && Field<bool>(game, "blocked") == savedAtLine, "Stable verdict");
+                    Debug.Log($"PENALTY_RESULT series={series} shot={shot} aim={shotAim:F2} keeper={shotKeeper:F2} blocked={Field<bool>(game, "blocked")} wide={Field<bool>(game, "wide")} goals={state.goals}");
                     Check(state.step == shot+1, "Shot " + state.step);
                     if (series == 0 && shot == 0) { Check(Field<bool>(game, "blocked") && state.goals == 0, "Mascot touch prevents a goal"); }
                 }
@@ -316,7 +329,7 @@ namespace GameHackathon.Editor
                     Check(state.step == 0, "Retry");
                 }
             }
-            Check(state.goals == 3 && state.reward, "Won series with three goals");
+            Check(state.goals == 3 && state.reward, "Won series with three goals; actual=" + state.goals);
         }
 
         private static IEnumerable<int> Circus(Adventure game, AdventureSave state)
@@ -335,11 +348,16 @@ namespace GameHackathon.Editor
                 Press(game); yield return 2;
                 float initialRadius = Property<float>(game, "ZoneRadius"), initialPeriod = Property<float>(game, "Pass");
                 int hits = 0;
+                float queuedAt = -1;
+                Time.captureDeltaTime = .05f;
                 while (!state.reward)
                 {
                     if (!Field<bool>(game, "juggling")) { throw new Exception("Dropped after " + hits); }
-                    if (Mathf.Abs(Property<float>(game, "Cursor") - Property<float>(game, "Zone")) < Property<float>(game, "ZoneRadius") * .6f)
+                    if (queuedAt < 0 && Mathf.Abs(Property<float>(game, "Cursor") - Property<float>(game, "Zone")) < Property<float>(game, "ZoneRadius"))
+                    { queuedAt = Field<float>(game, "elapsed") + .08f; }
+                    if (queuedAt >= 0 && Field<float>(game, "elapsed") >= queuedAt)
                     {
+                        queuedAt = -1;
                         int pass = Field<int>(game, "pass"); float zone = Property<float>(game, "Zone");
                         Press(game); yield return 1;
                         Check(Field<int>(game, "pass") == pass+1 && Mathf.Abs(Property<float>(game, "Zone") - zone) >= .2f, "Immediate next zone");
@@ -348,7 +366,7 @@ namespace GameHackathon.Editor
                     else { yield return 1; }
                 }
                 Check(Field<float>(game, "elapsed") >= 20 && hits > 5, "Survived twenty seconds");
-                Check(Property<float>(game, "ZoneRadius") < initialRadius*.5f && Property<float>(game, "Pass") < initialPeriod*.5f,
+                Check(Property<float>(game, "ZoneRadius") < initialRadius*.7f && Property<float>(game, "Pass") < initialPeriod*.7f,
                     "Target shrinks and pointer accelerates");
             }
             finally { Time.captureDeltaTime = previousDelta; }

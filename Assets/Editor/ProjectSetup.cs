@@ -55,7 +55,7 @@ namespace GameHackathon.Editor
             EditorSettings.serializationMode = SerializationMode.ForceText;
             VersionControlSettings.mode = "Visible Meta Files";
             PlayerSettings.companyName = "GameHackathon";
-            PlayerSettings.productName = "Game Hackathon";
+            PlayerSettings.productName = "Донецк в деталях";
             PlayerSettings.defaultInterfaceOrientation = UIOrientation.LandscapeLeft;
             PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android, "com.gamehackathon.mobile");
             PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.iOS, "com.gamehackathon.mobile");

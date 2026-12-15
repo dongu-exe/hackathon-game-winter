@@ -62,7 +62,7 @@ for path in (SOURCE / "mascots").rglob("*"):
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(path, target)
 
-for folder in ("Apartments", "Shops"):
+for folder in ("Shops",):
     destination = TARGET / folder
     destination.mkdir(parents=True, exist_ok=True)
     for path in (SOURCE / folder).glob("*"):

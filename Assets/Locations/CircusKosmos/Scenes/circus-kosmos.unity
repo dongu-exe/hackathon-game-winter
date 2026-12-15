@@ -6780,7 +6780,7 @@ AudioSource:
   m_Resource: {fileID: 8300000, guid: 73eb4fdf65f84fe8aaca75600186099f, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 0
-  m_Pitch: 1
+  m_Pitch: 1.12
   Loop: 1
   Mute: 0
   Spatialize: 0
@@ -19167,7 +19167,7 @@ MonoBehaviour:
   radius: 3.2
   holdSeconds: 1.2
   prompt: "\u041A\u0432\u0430\u0440\u0442\u0438\u0440\u0430 \u0447\u0435\u0442\u0432\u0451\u0440\u0442\u043E\u0433\u043E \u0440\u0435\u0431\u0451\u043D\u043A\u0430 \u2014 \u0437\u0430\u0436\u043C\u0438\u0442\u0435 E"
-  destinationScene: children-apartments
+  destinationScene: StoryCutscene
   destinationAnchor: Room4
 --- !u!4 &1594645854
 Transform:

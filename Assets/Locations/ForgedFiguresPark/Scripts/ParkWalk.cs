@@ -35,7 +35,7 @@ namespace GameHackathon.Location03
             if (reading) { Opened?.Invoke(nearest.title); }
         }
 
-        private GUIStyle titleStyle, bodyStyle, buttonStyle;
+        private GUIStyle titleStyle, bodyStyle;
 
         private void OnEnable()
         {
@@ -97,14 +97,13 @@ namespace GameHackathon.Location03
             if (InGameMenu.IsOpen || nearest == null) return;
             titleStyle ??= ParkUI.Title;
             bodyStyle ??= ParkUI.Body;
-            buttonStyle ??= ParkUI.Button;
             int size = ParkUI.FontSize;
-            buttonStyle.fontSize = titleStyle.fontSize = size;
+            titleStyle.fontSize = size;
             bodyStyle.fontSize = Mathf.RoundToInt(size * .88f);
             Rect button = ButtonRect();
             string prompt = reading ? "Закрыть" : "Осмотреть";
             if (!Application.isMobilePlatform) prompt += "  [" + GameSettings.KeyLabel(GameAction.Interact) + "]";
-            if (GUI.Button(button, prompt, buttonStyle)) { Toggle(); }
+            if (ParkUI.ButtonAt(button, prompt)) { Toggle(); }
             if (!reading) return;
 
             float width = Mathf.Min(Screen.width * .62f, Screen.height * .94f);

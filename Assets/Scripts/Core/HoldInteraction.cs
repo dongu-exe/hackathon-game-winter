@@ -38,7 +38,7 @@ namespace GameHackathon.Core
 
         protected virtual void Update()
         {
-            if (InGameMenu.IsOpen) { held = 0f; pointerHeld = false; return; }
+            if (SceneTransition.IsRunning || InGameMenu.IsOpen) { held = 0f; pointerHeld = false; return; }
             bool pressed = GameSettings.Held(GameAction.Interact) || pointerHeld;
             if (!pressed) { waitForRelease = false; }
             Advance(pressed && !waitForRelease && Nearest() == this, Time.deltaTime);
@@ -63,7 +63,7 @@ namespace GameHackathon.Core
             float size = ParkUI.FontSize;
             ParkUI.Panel(new Rect(action.x - size, action.y - size * 2.4f, action.width + size * 2, action.height + size * 3));
             GUI.Label(new Rect(action.x, action.y - size * 2.2f, action.width, size * 2), prompt.Replace("E", GameSettings.KeyLabel(GameAction.Interact)), ParkUI.Body);
-            GUI.Button(action, "", ParkUI.Button);
+            ParkUI.ButtonAt(action, "");
             GUI.color = new Color(.22f, .52f, .58f, .8f);
             GUI.DrawTexture(new Rect(action.x + 3, action.y + 3, (action.width - 6) * Progress, action.height - 6), Texture2D.whiteTexture);
             GUI.color = Color.white;
