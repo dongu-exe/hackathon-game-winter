@@ -134,11 +134,12 @@ def proboscidean(ident, mammoth):
                    (.18, .24, .24), light)
     for side in (-1, 1):
         a.blob('Eye socket', (side * .60, y + .56, -1.94), (.15, .12, .10), 'fur_dark' if mammoth else 'grey_light')
-        a.blob('Dark eye with catchlight', (side * .665, y + .58, -1.99), (.076, .081, .071) if mammoth else (.033, .035, .022), 'black', 10, 4)
+        a.blob('Dark eye with catchlight', (side * .665, y + .58, -1.99), (.076, .081, .071) if mammoth else (.067, .071, .056), 'black', 10, 4)
         if mammoth:
             a.blob('Eye glint', (side * .705, y + .613, -2.045), (.021, .023, .017), 'white', 7, 3)
         else:
-            a.blob('Eye glint', (side * .69, y + .60, -2.02), (.008, .009, .006), 'white', 7, 3)
+            a.blob('Eye glint', (side * .687, y + .602, -2.041), (.015, .016, .009), 'white', 7, 3)
+            a.tube('Curved lid', (side * .54, y+.673, -2.026), (side * .72, y+.66, -1.982), .029, 'grey_light', .017)
         if mammoth:
             a.blob('Soft cheek', (side * .52, 2.43, -1.91), (.202, .177, .172), fur)
             pts = [(side * .42, y + .02, -2.06), (side * .64, y - .35, -2.55),
@@ -203,11 +204,17 @@ def quadruped(ident, tiger):
     a.blob('Skull', (0, 1.35*scale, -1.15*scale), (.36*scale,.36*scale,.37*scale), 'tiger' if tiger else 'black')
     for side in (-1,1):
         a.blob('White muzzle pad', (side*.13*scale,1.20*scale,-1.47*scale),(.18*scale,.15*scale,.19*scale),'white')
-        a.blob('Eye', (side*.255*scale,1.43*scale,-1.39*scale),(.035*scale,.032*scale,.020*scale),'eye',10,4)
-        a.blob('Pupil', (side*.255*scale,1.43*scale,-1.425*scale),(.013*scale,.026*scale,.010*scale),'black',8,3)
+        a.blob('Eye', (side*.255*scale,1.43*scale,-1.39*scale),(.055*scale,.057*scale,.04*scale),'eye',10,4)
+        a.blob('Pupil', (side*.255*scale,1.43*scale,-1.425*scale),(.028*scale,.041*scale,.016*scale),'black',8,3)
         a.blob('Ear', (side*.25*scale,1.64*scale,-1.05*scale),(.13*scale,.18*scale,.10*scale),'black')
         a.blob('Ear inset', (side*.25*scale,1.65*scale,-1.13*scale),(.075*scale,.11*scale,.025*scale),'white')
+        if not tiger:
+            a.blob('Collie blaze',(0,1.486*scale,-1.467*scale),(.067*scale,.14*scale,.04*scale),'white')
+            a.blob('Drop ear tip',(side*.325*scale,1.55*scale,-1.105*scale),(.119*scale,.165*scale,.088*scale),'black')
         if tiger:
+            for j in range(3):
+                a.tube('Tapered brow stripe',(side*(.04+j*.083),1.64-j*.014,-1.37),
+                       (side*(.017+j*.076),1.5-j*.013,-1.504+.024*j),.027,'black',.004,8)
             for i in range(3): a.tube('Cheek stripe',(side*.31*scale,(1.24+i*.1)*scale,-1.13*scale),(side*.24*scale,(1.22+i*.1)*scale,-1.40*scale),.025*scale,'black',.012*scale,5)
     for side in (-1,1):
         a.tube('Upper expressive eyelid',(side*.22*scale,1.465*scale,-1.408*scale),(side*.29*scale,1.455*scale,-1.39*scale),.016*scale,'black',None,8)
@@ -249,13 +256,24 @@ def person(ident, kind):
         a.tube('Long fur-lined coat',(0,.30,0),(0,1.40,0),.43,'coat',.34,18)
         a.tube('White coat hem',(0,.27,0),(0,.39,0),.45,'white',.45,18)
     if mole:
-        for x in (-.24,0,.24): a.model.cube('Shakhtar black vertical jersey stripe',(x,1.2,-.228),(.10,.74,.035),'black')
-        a.model.cube('Club chest badge',( -.20,1.48,-.265),(.11,.14,.025),'gold')
+        for x in (-.226,0,.226):
+            strip=[]
+            for j in range(13):
+                y=.94+j*.047
+                for xx in (x-.046,x+.046):
+                    z=-.234*math.sqrt(max(.02,1-(xx/.39)**2-((y-1.18)/.5)**2))
+                    strip.append((xx,y,z-.005))
+            a.model.mesh('Jersey woven stripe',strip,[[i,i+2,i+3,i+1] for i in range(0,24,2)],'black')
+        a.model.cube('Club chest badge',( -.17,1.396,-.199),(.11,.14,.025),'gold')
     else:
         a.model.cube('Coat opening gold braid',(0,1.10,-.235),(.035,.80,.025),'gold')
         for y in (.85,1.03,1.21,1.39): a.blob('Gold button',(.08,y,-.248),(.026,.026,.018),'gold',8,3)
     a.model.cube('Waist belt',(0,.91,-.01),(.69,.09,.46),'black')
     a.model.cube('Belt buckle',(0,.91,-.255),(.13,.10,.03),'gold')
+    if mole:
+        for side in (-1,1):
+            a.tube('Football shorts',(side*.18,.85,0),(side*.18,.60,0),.17,'black',.15)
+        a.tube('Jersey round collar',(0,1.52,0),(0,1.58,0),.22,'black',.20)
     a.joint('Head',(0,1.58,0),'Body')
     if mole:
         a.blob('Large mascot mole head',(0,1.85,0),(.48,.43,.42),'grey')
@@ -293,20 +311,29 @@ def person(ident, kind):
         for side in (-1,1):
             a.blob('Upper cheek',(side*.31,1.73,-.31),(.16,.18,.17),'grey_light')
             a.blob('Mole ear',(side*.43,1.99,.04),(.11,.15,.075),'grey')
-            a.tube('Football shorts',(side*.18,.85,0),(side*.18,.60,0),.17,'black',.15)
-        a.tube('Jersey round collar',(0,1.52,0),(0,1.58,0),.22,'black',.20)
+            a.blob('Catchlight',(side*.183,1.995,-.444),(.014,.019,.008),'white')
+            a.blob('Nostril',(side*.068,1.81,-.797),(.025,.018,.009),'black')
+            for i in range(3):
+                a.tube('Whisker',(side*.21,1.715-i*.037,-.613),(side*.47,1.73-i*.061,-.502),.006,'black',.002)
         for x in (-.30,.30):a.tube('Costume brow',(x,2.08,-.28),(x*.4,2.10,-.36),.045,'grey',.035)
     for side in (-1,1):
         suffix='L' if side<0 else 'R'
         a.joint('Arm'+suffix,(side*.35,1.44,0),'Body')
-        a.tube('Sleeve',(side*.35,1.45,0),(side*.52,.98,-.015),.145,coat,.11)
-        a.tube('Sleeve cuff',(side*.50,1.03,-.015),(side*.54,.93,-.02),.13,'white' if santa else 'gold',.13)
-        a.blob('Glove or hand',(side*.55,.85,-.03),(.13,.16,.12),'white' if mole or santa else 'skin')
         if mole:
+            a.tube('Sleeve',(side*.35,1.45,0),(side*.46,1.17,-.01),.148,'orange',.125)
+            a.tube('Gold trim',(side*.422,1.257,-.009),(side*.44,1.209,-.01),.141,'gold',.137)
+            a.tube('White trim',(side*.44,1.209,-.01),(side*.451,1.18,-.01),.137,'white',.133)
             a.joint('Forearm'+suffix,(side*.46,1.17,-.01),'Arm'+suffix)
-            a.blob('Rounded football sleeve elbow',(side*.46,1.17,-.01),(.135,.16,.135),'orange')
+            a.blob('Sleeve elbow',(side*.46,1.17,-.01),(.135,.138,.135),'orange')
             a.tube('Mole forearm',(side*.46,1.17,-.01),(side*.55,.89,-.03),.12,'grey',.095,18)
-            for i in range(3):a.tube('Mole ivory claw',(side*(.48+i*.06),.82,-.12),(side*(.48+i*.06),.73,-.16),.024,'ivory',.004,6)
+            a.blob('Padded goalkeeper glove',(side*.55,.84,-.044),(.139,.17,.121),'ivory')
+            a.blob('Thumb',(side*.44,.86,-.10),(.064,.101,.063),'ivory')
+            for i in range(3):
+                a.blob('Gloved finger',(side*(.475+i*.075),.734,-.098),(.051,.098,.064),'ivory')
+        else:
+            a.tube('Sleeve',(side*.35,1.45,0),(side*.52,.98,-.015),.145,coat,.11)
+            a.tube('Sleeve cuff',(side*.50,1.03,-.015),(side*.54,.93,-.02),.13,'white' if santa else 'gold',.13)
+            a.blob('Glove or hand',(side*.55,.85,-.03),(.13,.16,.12),'white' if santa else 'skin')
         a.joint('Leg'+suffix,(side*.18,.82,0),'Body')
         a.tube('Trouser leg',(side*.18,.85,0),(side*.19,.22,.01),.14,'black' if not mole else 'white',.105)
         a.blob('Boot',(side*.19,.13,-.09),(.15,.13,.28),'black' if not mole else 'white')

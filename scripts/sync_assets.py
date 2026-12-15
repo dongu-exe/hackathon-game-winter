@@ -52,9 +52,10 @@ for folder in ("SharedWinter", "YugorskyPark", "CircusKosmos", "CentralPark"):
     for path in (SOURCE / folder).glob("*"):
         if path.suffix in (".obj", ".mtl", ".json"):
             shutil.copy2(path, destination / path.name)
-for extension in ("obj", "mtl"):
-    shutil.copy2(SOURCE / "forged-figures-park" / ("Lawns." + extension),
-                 TARGET / "ForgedFiguresPark" / ("Lawns." + extension))
+for name in ("Lawns", "Bench"):
+    for extension in ("obj", "mtl"):
+        filename = f"{name}.{extension}"
+        shutil.copy2(SOURCE / "forged-figures-park" / filename, TARGET / "ForgedFiguresPark" / filename)
 
 for path in (SOURCE / "mascots").rglob("*"):
     if path.suffix in (".obj", ".mtl", ".json"):

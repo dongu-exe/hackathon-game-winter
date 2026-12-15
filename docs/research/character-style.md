@@ -1,6 +1,8 @@
 # Персонажи зимней истории
 
-Ориентиры предоставлены Александром: `SourceAssets/references/characters`.
+Ориентиры из проекта хранятся в `SourceAssets/references/characters` и `SourceAssets/references/cutscenes`.
+Варианты для парка, арены, погони и цирка соответствуют кадрам Park-Girl, Football,
+Mammoth-Girl и Circus. Облик помощника сопоставляется с этими же четырьмя кадрами.
 В игровую сцену изображения не вставляются; модели построены отдельно и сохранены
 в `SourceAssets/models/mascots` как редактируемые Blockbench, OBJ/MTL и части рига.
 

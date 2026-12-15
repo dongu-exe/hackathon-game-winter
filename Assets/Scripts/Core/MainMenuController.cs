@@ -19,6 +19,7 @@ namespace GameHackathon.Core
             GameSettings.Load();
             AdventureSave.Leave();
             saved = AdventureSave.Read();
+            if (saved != null && saved.Complete) { saved = null; }
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
         }

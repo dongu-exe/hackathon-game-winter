@@ -137,12 +137,13 @@ namespace GameHackathon.Editor
                 instance.transform.SetPositionAndRotation(new Vector3(t.x, t.y, t.z), Quaternion.Euler(0, t.yaw, 0));
                 instance.transform.localScale = Vector3.one * t.scale;
             }
-            foreach (var p in layout.benches) { Shared("park_bench", root.transform, new Vector3(p.x, p.y + .08f, p.z), 1f, p.yaw); }
-            int lampIndex = 0;
+            foreach (var p in layout.benches)
+            {
+                Shared("park_bench", root.transform, new Vector3(p.x, p.y, p.z), 1f, p.yaw);
+            }
             foreach (var p in layout.lamps)
             {
-                var lamp = Shared("park_lamp", root.transform, new Vector3(p.x, p.y + .08f, p.z));
-                lampIndex++;
+                Shared("park_lamp", root.transform, new Vector3(p.x, p.y, p.z));
             }
             if (layout.mammoths != null)
             {
@@ -342,16 +343,7 @@ namespace GameHackathon.Editor
         {
             string path = $"Assets/Locations/{id}/Data/{id}Music.asset";
             var settings = AssetDatabase.LoadAssetAtPath<LocationMusicSettings>(path);
-            if (settings == null)
-            {
-                settings = ScriptableObject.CreateInstance<LocationMusicSettings>();
-                settings.volume = .025f; AssetDatabase.CreateAsset(settings, path);
-            }
-            if (id != "CircusKosmos")
-            {
-                settings.instrumental = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/sounds/DonbassArena/once-more-metal.wav");
-                settings.volume = .08f; settings.loop = true;
-            }
+            if (!settings || !settings.instrumental) { throw new InvalidOperationException("Missing " + path); }
             settings.name = id + "Music"; EditorUtility.SetDirty(settings);
             new GameObject("Location music").AddComponent<LocationMusic>().settings = settings;
         }

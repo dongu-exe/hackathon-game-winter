@@ -17,6 +17,7 @@ namespace GameHackathon.Core
 
         public float Progress => Mathf.Clamp01(held / Mathf.Max(.1f, holdSeconds));
         public virtual bool IsAvailable => true;
+        protected virtual string ActionTitle => prompt.Replace("E", GameSettings.KeyLabel(GameAction.Interact));
         public bool IsNearby => player != null && player.enabled && IsAvailable
             && Vector3.Distance(player.transform.position, transform.position) <= radius;
 
@@ -62,7 +63,7 @@ namespace GameHackathon.Core
             Rect action = ParkUI.ActionRect();
             float size = ParkUI.FontSize;
             ParkUI.Panel(new Rect(action.x - size, action.y - size * 2.4f, action.width + size * 2, action.height + size * 3));
-            GUI.Label(new Rect(action.x, action.y - size * 2.2f, action.width, size * 2), prompt.Replace("E", GameSettings.KeyLabel(GameAction.Interact)), ParkUI.Body);
+            GUI.Label(new Rect(action.x, action.y - size * 2.2f, action.width, size * 2), ActionTitle, ParkUI.Body);
             ParkUI.ButtonAt(action, "");
             GUI.color = new Color(.22f, .52f, .58f, .8f);
             GUI.DrawTexture(new Rect(action.x + 3, action.y + 3, (action.width - 6) * Progress, action.height - 6), Texture2D.whiteTexture);

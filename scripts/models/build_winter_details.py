@@ -147,27 +147,8 @@ def arena(m):
 
 
 def yugorsky(m):
-    m.group('Carved gateway | paired ivory curves and northern diamonds')
-    for z in (-68,-48,-36):
-        for side in SIDES:
-            x = side*3.85
-            m.cube('Carved timber', (x, 2.15, z), (.48, 4.3, .52), 'cp_wood')
-            for i in range(6):
-                m.cube('Inlaid rhombus', (x, .55 + i*.59, z-.27), (.29,.29,.04),
-                       ICE if i%2 else 'cp_play', rotation=(0,0,45))
-            for i in range(12):
-                a, b = i*math.pi/24, (i+1)*math.pi/24
-                def arc(t):
-                    return x*math.cos(t), 3.25 + 2.3*math.sin(t), z
-                cylinder(m,'Tusk arch',arc(a),arc(b),.23-i*.014,'cp_white',8,.216-i*.014)
-                bulb(m,arc(a),ICE,.1)
-        m.cube('Pendant', (0,4.78,z), (.86,.86,.20), 'cp_seat_blue', rotation=(0,0,45))
-        m.cube('Diamond light', (0,4.78,z-.12), (.55,.55,.09), ICE, rotation=(0,0,45))
-    m.group('Mammoth promenade | winter garlands')
-    for side in SIDES:
-        x = 3.85*side
-        for a,b in ((-68,-48),(-48,-36)):
-            festoon(m,(x,4.1,a),(x,4.1,b),.76,[GOLD,ICE,ICE],24)
+    import build_yugorsky
+    build_yugorsky.build(m)
     m.group('Snow-capped market awning and illuminated display')
     m.cube('Snow cornice',(52,3.54,-51.2),(10.7,.18,7.8),'cp_snow')
     for i in range(21):
@@ -180,26 +161,6 @@ def yugorsky(m):
     for x in (49,55):
         for i in range(8):
             m.cube('Sill trim',(x-1.6+i*.46,.46,-54.81),(.25,.25,.05),ICE,rotation=(0,0,45))
-    m.group('Paving | stepped ornaments on the main axis')
-    for side in SIDES:
-        for i in range(24):
-            x,z = side*2.99,-73+i*2.4
-            m.cube('Pale granite panel',(x,.233,z),(1.15,.011,2.35),'cp_concrete')
-            m.cube('Diamond mosaic',(x,.241,z),(.68,.012,.68),'cp_seat_blue',rotation_y=45)
-            m.cube('Ochre centre',(x,.249,z),(.34,.012,.34),'cp_play',rotation_y=45)
-    m.group('Herd plaza | bronze relief and split rail backdrop')
-    for i in range(7):
-        x,z = -34+4*i,-15.65
-        for y in (.5,.95):
-            m.cube('Timber rail',(x,y,z),(4,.16,.15),'cp_wood')
-        for dx in (-2,2):
-            m.cube('Mortised post',(x+dx, .58,z),(.22,1.16,.22),'cp_wood_worn')
-            m.cube('Snow cap',(x+dx,1.2,z),(.26,.09,.26),'cp_snow')
-    for i in range(9):
-        x=-34+i*3.2
-        m.cube('Light granite band',(x,.159,-26.4),(3.16,.01,.77),'cp_concrete')
-        for dx in (-1,0,1):
-            m.cube('Border mosaic',(x+dx,.168,-26.4),(.38,.01,.38),'cp_bronze',rotation_y=45)
 
 
 def circus(m):
@@ -298,12 +259,6 @@ def square(m):
                 star(m,x,h,z,.29,GOLD)
             else:
                 bulb(m,(x,h,z),ICE if i%4 else GOLD,.084)
-    m.group('Square | concentric mosaic around the tree')
-    for i in range(64):
-        a,b = i*math.tau/64,(i+1)*math.tau/64
-        pts = [(r*math.cos(t),.133,-8+r*math.sin(t)) for t,r in
-               ((a,10.8),(b,10.8),(b,11.9),(a,11.9))]
-        m.mesh('Stone border',pts,[[0,1,2,3]],'cp_granite' if i%2 else 'cp_gold')
     m.group('Winter square | light curtain behind the dance')
     for side in SIDES:
         for i in range(5):
@@ -319,11 +274,15 @@ def square(m):
                 star(m,u,y,8,.35,GOLD)
 
 
-def build():
+def build(only=None):
     folder = ROOT / 'SourceAssets/models/Details'
     catalog = []
     for name, generator in (('donbass-arena-base',arena),('yugorsky-park',yugorsky),
                             ('circus-kosmos',circus),('central-park',square)):
+        if only and name != only:
+            previous = json.loads((folder/'catalog.json').read_text(encoding='utf8'))
+            catalog.append(next(p for p in previous if p['id']==name))
+            continue
         m = Model(name + ' | winter details', PALETTE)
         generator(m)
         model = folder / (name+'.bbmodel')
@@ -339,6 +298,8 @@ def build():
                      triangles=sum(line.startswith('f ') for line in lines),
                      source='Original geometry. References and estimates in docs/research/winter-details.md',
                      license='CC0-1.0', files=[name+'.bbmodel',obj.name,mtl.name])
+        if name == 'yugorsky-park':
+            entry['files'].append('yugorsky-layout.json')
         catalog.append(entry)
         print(name, entry['triangles'])
     (folder/'catalog.json').write_text(json.dumps(catalog,indent=2),encoding='utf8')

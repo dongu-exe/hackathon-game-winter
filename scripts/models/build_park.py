@@ -236,9 +236,11 @@ for side in (-1,1):
 for rx,rz in ((182,156),(193,167)):
     points=[(rx*math.cos(t),rz*math.sin(t)) for t in [i*math.pi/70 for i in range(71)]]
     ribbon(m,'Curved planting border',points,2.3,'hedge',.1)
+shrubs=[]
 for i in range(42):
     a=i*math.tau/42; x,z=177*math.cos(a),154*math.sin(a)
     if z<-80: continue
+    shrubs.append((x,z))
     ellipsoid(m,'Low shrub',(x,.7,z),(1.4,.65,1.2),'hedge',seed=i,sides=6,rings=2)
 
 m.group('17 · Сад камней')
@@ -359,6 +361,43 @@ for attempt in range(50000):
     name=rng.choices(['oak','maple','birch','pine','spruce'],weights=[25,30,20,10,15])[0]
     plant(name,x,z,rng.uniform(.45,.8),rng.uniform(0,360))
 assert len(placements)==281
+
+# Resolve conflicts with the cascade, planting and other furniture after the tree layout is known.
+def place_furniture():
+    bins = [(item['x']+1.6,item['z']) for i,item in enumerate(furniture)
+            if item['type']=='bench' and i%3==0]
+
+    def clear(item,x,z):
+        bench = item['type']=='bench'
+        if -219 < x < -153 and -64 < z < -24: return False
+        # Both arcs of the northern hedge and the beds of the southern walk.
+        if z > -2 and any(abs(math.hypot(x/rx,z/rz)-1)*rz < 1.95 for rx,rz in ((182,156),(193,167))):
+            return False
+        if any(((abs(x)-22)/4.3)**2+((z+190+i*18)/7.1)**2 < 1 for i in range(7)):
+            return False
+        if any(math.hypot(x-a,z-b) < (2.5 if bench else 1.95) for a,b in shrubs): return False
+        if any(math.hypot(x-p['x'],z-p['z']) < (1.7 if bench else 1.1) for p in placements): return False
+        if any(math.hypot(x-a,z-b) < (1.4 if bench else .95) for a,b in bins): return False
+        return all(p is item or math.hypot(x-p['x'],z-p['z']) >= (2.6 if p['type']==item['type'] else 2.15)
+                   for p in furniture)
+
+    for item in reversed(furniture):
+        x,z=item['x'],item['z']
+        if clear(item,x,z): continue
+        for distance in range(1,21):
+            for i in range(12):
+                a=math.tau*i/12
+                pos=furniture_position(x+distance*math.sin(a),z+distance*math.cos(a),item['radius'])
+                if pos and clear(item,*pos[:2]):
+                    item['x'],item['z'],item['pathClearance']=pos
+                    if item['type']=='lamp': item['y']=terrain_height(*pos[:2])+4.65
+                    break
+            else: continue
+            break
+        else: raise ValueError(f"No clear position near {x}, {z}")
+
+
+place_furniture()
 (ROOT/'park_layout.json').write_text(json.dumps({'units':'metres','trees':placements,'furniture':furniture,'terrain':'gameplay rolling hills, not surveyed','waterBodies':[{'id':'Lake','outline':lake,'surfaceY':.045},{'id':'Cascade','outline':[[-216,-54],[-156,-54],[-156,-34],[-216,-34]],'surfaceY':2.0},{'id':'Ball fountain','outline':[[2.6*math.cos(i*math.tau/32),-161+2.6*math.sin(i*math.tau/32)] for i in range(32)],'surfaceY':.58}],'balls':[{'x':x,'y':y+terrain_height(x,z),'z':z,'radius':r} for x,y,z,r in ball_placements]},indent=2))
 
 # Import the existing stadium rather than regenerating its shape.

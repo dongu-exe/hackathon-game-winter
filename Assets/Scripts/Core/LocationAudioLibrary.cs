@@ -4,7 +4,8 @@ namespace GameHackathon.Core
 {
     public sealed class LocationAudioLibrary : ScriptableObject
     {
-        public AudioClip outdoor, crowd;
-        [Range(0, 1)] public float outdoorVolume = .08f, crowdVolume = .18f;
+        public LocationMusicSettings[] walks;
+        public AudioClip crowd;
+        [Range(0, 1)] public float crowdVolume = .18f;
     }
 }

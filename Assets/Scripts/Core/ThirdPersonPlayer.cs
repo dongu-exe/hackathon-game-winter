@@ -14,11 +14,13 @@ namespace GameHackathon.Core
         private int moveFinger = -1, lookFinger = -1;
         private Vector2 origin, stick;
         private ThirdPersonCamera orbit;
+        private TravellerMotion animationDriver;
 
         private void Awake()
         {
             controller = GetComponent<CharacterController>();
-            if (GetComponent<TravellerMotion>() == null) { gameObject.AddComponent<TravellerMotion>(); }
+            animationDriver = GetComponent<TravellerMotion>();
+            if (!animationDriver) { animationDriver = gameObject.AddComponent<TravellerMotion>(); }
         }
 
         public void Teleport(Vector3 destination, Quaternion rotation)
@@ -117,9 +119,10 @@ namespace GameHackathon.Core
             if (motion.sqrMagnitude > .01f)
             {
                 transform.rotation = Quaternion.Slerp(transform.rotation,
-                    Quaternion.LookRotation(motion), 12f * deltaTime);
+                    Quaternion.LookRotation(motion), 1f - Mathf.Exp(-14f * deltaTime));
             }
 
+            if (animationDriver && animationDriver.Articulated) { return; }
             walkBlend = Mathf.MoveTowards(walkBlend, input.magnitude, 5f * deltaTime);
             stride += deltaTime * currentSpeed * 2.8f * input.magnitude;
             float angle = Mathf.Sin(stride) * (sprint ? 38f : 25f) * walkBlend;

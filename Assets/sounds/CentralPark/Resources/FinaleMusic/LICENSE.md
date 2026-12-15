@@ -5,6 +5,6 @@
 https://commons.wikimedia.org/wiki/File:В_лесу_родилась_ёлочка.svg
 
 Новая синтезированная аранжировка и запись созданы для проекта скриптом
-`scripts/generate_finale_music.py`: колокольчики, клавишные и бас, 112 BPM.
+`scripts/generate_finale_music.py`: колокольчики, клавишные и бас, 80 BPM.
 Сторонние фонограммы и сэмплы не используются. Новые аранжировка и запись — CC0 1.0:
 https://creativecommons.org/publicdomain/zero/1.0/

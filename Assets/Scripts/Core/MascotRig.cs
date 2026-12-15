@@ -15,6 +15,7 @@ namespace GameHackathon.Core
         private Quaternion[] legRest, shinRest, trunkRest, earRest, armRest, elbowRest;
         private Transform body;
         private Transform[] elbows;
+        private WalkCycle cycle;
         private Vector3 bodyRest, previousPosition;
 
         private static Quaternion[] Rest(Transform[] joints)
@@ -33,6 +34,10 @@ namespace GameHackathon.Core
             foreach (var arm in arms)
             { foreach (Transform child in arm) { if (child.name.StartsWith("Forearm")) { forearms.Add(child); } } }
             elbows = forearms.ToArray(); elbowRest = Rest(elbows);
+            if (legs.Length == 2 && shins.Length == 2 && elbows.Length == 2 && arms.Length == 2)
+            {
+                cycle = new WalkCycle(transform, body, head, legs, shins, arms, elbows);
+            }
             legRest = Rest(legs); shinRest = Rest(shins); trunkRest = Rest(trunk); earRest = Rest(ears); armRest = Rest(arms);
         }
         private void Update()
@@ -40,9 +45,28 @@ namespace GameHackathon.Core
             clock += Time.deltaTime;
             float travel = Vector3.Distance(transform.position, previousPosition);
             gait = Mathf.MoveTowards(gait, walking || (travel > Time.deltaTime * .15f && travel < 2) ? 1 : 0, Time.deltaTime * 5);
-            previousPosition = transform.position; Pose(clock);
+            previousPosition = transform.position;
+            if (cycle != null && cycle.Step(Time.deltaTime)) { return; }
+            Pose(clock);
         }
         public void SetWalking(bool enabled) { walking = enabled; }
+        public void RoundDance(float phase)
+        {
+            float sway = Mathf.Sin(phase), lift = Mathf.Sin(phase * .5f);
+            body.localPosition = bodyRest + new Vector3(.045f * sway, -.04f * Mathf.Cos(2 * phase), 0);
+            body.localRotation = bodyRotation * Quaternion.Euler(3, -9 * sway, 6 * sway);
+            head.localRotation = headRest * Quaternion.Euler(3 * lift, 14 * sway, -8 * sway);
+            for (int i = 0; i < 2; i++)
+            {
+                float side = i == 0 ? -1 : 1;
+                float knee = Mathf.Max(0, side * sway);
+                legs[i].localRotation = legRest[i] * Quaternion.Euler(22 * knee, 0, 29 * Mathf.Cos(phase) + side * 6);
+                shins[i].localRotation = shinRest[i] * Quaternion.Euler(-36 * knee, 0, 0);
+                arms[i].localRotation = armRest[i] * Quaternion.Euler(16 + 9 * sway, 0, side * (61 + lift * 24));
+                elbows[i].localRotation = elbowRest[i] * Quaternion.Euler(18 + side * sway * 13, 0, side * 9);
+            }
+        }
+
         public void Pose(float elapsed)
         {
             if (legRest == null) { Awake(); }

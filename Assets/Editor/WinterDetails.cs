@@ -8,6 +8,51 @@ namespace GameHackathon.Editor
 {
     public static partial class ProjectSetup
     {
+        [Serializable] private sealed class PlaygroundBox
+        {
+            public float x, y, z, width, height, depth;
+        }
+
+        [Serializable] private sealed class YugorskyDetails
+        {
+            public TreePlacement[] trees;
+            public PlaygroundBox[] boxes;
+            public Vector3[] lamps;
+        }
+
+        private static void AddYugorskyDetails(GameObject root)
+        {
+            var data = JsonUtility.FromJson<YugorskyDetails>(File.ReadAllText(Models + "/Details/yugorsky-layout.json"));
+            foreach (int side in new[] { -1, 1 })
+            {
+                foreach (float z in new[] { -64f, -55f, -46f, -37f })
+                {
+                    Shared("park_bench", root.transform, new Vector3(side * 4.7f, 0, z), 1f, side * 90f);
+                }
+            }
+            foreach (var position in data.lamps)
+            {
+                var lamp = Shared("park_lamp", root.transform, position);
+                IlluminateLampGlass(lamp.GetComponent<MeshRenderer>());
+                AddPointLight(position + Vector3.up * 3.78f, new Color(1f, .8f, .54f), 12f, 9f, lamp.transform);
+            }
+            foreach (var b in data.boxes)
+            {
+                var collider = root.AddComponent<BoxCollider>();
+                collider.center = new Vector3(b.x, b.y, b.z);
+                collider.size = new Vector3(b.width, b.height, b.depth);
+            }
+            foreach (var t in data.trees)
+            {
+                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/Prefabs/Trees/{t.assetId}.prefab");
+                var tree = (GameObject)PrefabUtility.InstantiatePrefab(prefab, root.transform);
+                tree.transform.localPosition = new Vector3(t.x, t.y, t.z);
+                tree.transform.localRotation = Quaternion.Euler(0, t.yaw, 0);
+                tree.transform.localScale = Vector3.one * t.scale;
+                TreeObstacles.Add(tree, .27f);
+            }
+        }
+
         [MenuItem("Game Hackathon/Build winter location details")]
         public static void BuildWinterDetails()
         {
@@ -53,6 +98,13 @@ namespace GameHackathon.Editor
                         Glow(-9, 4, -23, warm, 28, 12);
                         Glow(52, 4, -57, warm, 18, 10);
                         foreach (int z in new[] { -68, -48, -36 }) { Glow(0, 4.3f, z, warm, 15, 9); }
+                        Glow(-23, 7, -16, warm, 24, 12);
+                        Glow(-2, 4.9f, -72, warm, 19, 9);
+                        Glow(-29, 4, -11, cool, 13, 10);
+                        Glow(10, 4, -19, cool, 19, 13);
+                        Glow(15, 3, 0, warm, 20, 10);
+                        Glow(-46, 5, -12, warm, 39, 15);
+                        Glow(-35, 3, -23, warm, 16, 8);
                         break;
                     case 3:
                         Glow(0, 3.5f, -30, warm, 23, 12);
@@ -89,10 +141,6 @@ namespace GameHackathon.Editor
                         wall.center = new Vector3(side * 27, 2.7f, -91.7f);
                         wall.size = new Vector3(16, 5.4f, .6f);
                     }
-                    if (chapter == 2)
-                    {
-                        foreach (int z in new[] { -68, -48, -36 }) { Post(side * 3.85f, z, 4.3f, .5f); }
-                    }
                     if (chapter == 3)
                     {
                         for (int i = 0; i < 4; i++) { Post(side * 6.9f, -55 + i * 7, 4.9f, .18f); }
@@ -103,12 +151,7 @@ namespace GameHackathon.Editor
                         for (int i = 0; i < 5; i++) { Post(side * (3 + 4*i), 8, 6, .17f); }
                     }
                 }
-                if (chapter == 2)
-                {
-                    var rail = root.AddComponent<BoxCollider>();
-                    rail.center = new Vector3(-22, .62f, -15.65f);
-                    rail.size = new Vector3(28.2f, 1.24f, .22f);
-                }
+                if (chapter == 2) { AddYugorskyDetails(root); }
                 PrefabUtility.SaveAsPrefabAsset(root, folder + "/" + name + ".prefab");
                 UnityEngine.Object.DestroyImmediate(root);
             }

@@ -9,7 +9,20 @@ namespace GameHackathon.Core
         public bool startIndoors;
         public bool IsIndoor { get; private set; }
 
-        private void Start() { SetIndoors(startIndoors); }
+        private void Start()
+        {
+            if (flakes)
+            {
+                var main = flakes.main;
+                main.maxParticles = 3800;
+                var emission = flakes.emission;
+                emission.rateOverTime = 255f;
+                var wind = flakes.velocityOverLifetime;
+                wind.y = new ParticleSystem.MinMaxCurve(-2.2f, -1.35f);
+                wind.x = new ParticleSystem.MinMaxCurve(-.65f, .4f);
+            }
+            SetIndoors(startIndoors);
+        }
 
         private void LateUpdate()
         {

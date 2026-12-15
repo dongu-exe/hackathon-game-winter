@@ -40,8 +40,8 @@ namespace GameHackathon.Editor
                 if (scene == CircusScene)
                 {
                     var show = UnityEngine.Object.FindAnyObjectByType<CircusShow>();
-                    show.music.pitch = 1.12f;
-                    show.music.clip = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/sounds/CircusKosmos/circus-waltz-kevin-macleod.mp3");
+                    show.music.pitch = 1f;
+                    show.music.clip = Resources.Load<AudioClip>("WalkMusic/circus-lanterns");
                 }
                 EditorSceneManager.SaveScene(SceneManager.GetActiveScene());
             }

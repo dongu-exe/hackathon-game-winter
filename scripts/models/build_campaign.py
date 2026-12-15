@@ -262,6 +262,44 @@ def layout_common(half, seed):
     return {'trees': trees, 'benches': [], 'lamps': [], 'waterBodies': [], 'mammoths': [], 'labels': []}
 
 
+def roadside_furniture(folder, data):
+    # Final scene coordinates. The bench fronts face local -Z.
+    sides = (-1, 1)
+    if folder == 'YugorskyPark':
+        x = 4.7
+        seats = (-41.7, -33.2, 7.8, 16.8, 25.8, 34.6, 46.7, 55.8, 64)
+        rows = [(x, (-65.85, -56.85, -47.85, -38.85, 5.3, 13, 19.2, 31, 42, 51, 62)),
+                (10, (-63, 64.9)), (21, (-63, 64.9)), (34, (-63,)), (47, (-63,))]
+    elif folder == 'CircusKosmos':
+        x = 42.95
+        seats = (-53, -41, -13, 17, 32)
+        rows = [(x, (-56, -46, -23, 10, 26, 35)), (49, (-30, 35))]
+    else:
+        x = 56
+        seats = (-50, -25, -10, 21, 63)
+        rows = [(x, (-62, -54, -43, -35, -19, -6, 16, 27, 36, 49, 60))]
+
+    def base(x, z):
+        if folder == 'CentralPark':
+            return 0 if z in (-6, 36, 49, 60) else .12
+        # Interpolate the actual snow triangles after the map is scaled.
+        half, scale = (110, .8) if folder == 'YugorskyPark' else (95, .82)
+        i, u = divmod(x / scale + half, 4)
+        j, v = divmod(z / scale + half, 4)
+        def h(dx, dz):
+            return terrain_height(4 * (i + dx) - half, 4 * (j + dz) - half, half)
+        height = (h(0, 0) * (4 - max(u, v)) + h(1, 1) * min(u, v)
+                  + h(1, 0) * max(0, u - v) + h(0, 1) * max(0, v - u)) / 4
+        return round(height, 3)
+
+    data['benches'] = [dict(x=s*x, z=z, yaw=s*90 if folder != 'CircusKosmos' else -s*90, y=base(s*x,z))
+                       for z in seats for s in sides]
+    if folder == 'YugorskyPark':
+        data['benches'] += [dict(x=px, z=z, yaw=180 if z<10 else 0, y=.15)
+                            for z in (5.6, 15.2) for px in (-38.4, -31.2)]
+    data['lamps'] = [dict(x=s*px, z=z, y=base(s*px,z)) for px,row in rows for z in row for s in sides]
+
+
 def yugorsky():
     model = Model('Yugorsky Park — winter approximate reconstruction, metres', COLORS)
     global LANDSCAPE_FLATS
@@ -279,10 +317,10 @@ def yugorsky():
     model.group('Wide pedestrian axes and central plazas')
     path(model, 0, 0, 10, 210)
     path(model, 0, -75, 194, 5)
-    for z in (-15, 48): path(model, 0, z, 38, 5)
+    path(model, 0, 48, 38, 5)
     path(model, 0, 85, 70, 5)
     for x in (-92, 92): path(model, x, 0, 5, 180)
-    paved_plaza(model, 0, -15, 43, 39)
+    paved_plaza(model, 3.5, -15, 53, 39)
     paved_plaza(model, -47, 53, 55, 50)
     data = layout_common(110, 233)
     paved_plaza(model, -24, -28, 44, 21)
@@ -308,52 +346,30 @@ def yugorsky():
     data['waterBodies'].append(fountain(model, 41, 42, 8))
     model.group('Children playground, swings and climbing pyramid')
     model.cube('Playground impact mat', (-57, .07, -18), (34, .10, 27), 'cp_rubber')
-    for x, z in ((-65, -22), (-51, -14)):
-        for dx in (-1.6, 1.6):
-            cylinder(model, 'Climbing timber strut', (x + dx, .1, z), (x, 5.2, z), .12, 'cp_wood', 6)
-        cylinder(model, 'Play tower', (x, .1, z), (x, 3.1, z), 1.5, 'cp_wood_worn', 6)
-        model.cube('Slide', (x, 1.7, z - 2.1), (1.0, .15, 4.7), 'cp_play', rotation=(40, 0, 0))
-    for x in (-72, -67):
-        cylinder(model, 'Swing upright', (x, .1, -3), (x, 3.3, -3), .09, 'cp_metal', 6)
-    cylinder(model, 'Swing crossbar', (-72, 3.3, -3), (-67, 3.3, -3), .1, 'cp_metal', 6)
-    for x in (-70.7, -68.3):
-        for dx in (-.25, .25): cylinder(model, 'Swing cable', (x + dx, 3.2, -3), (x + dx, .7, -3), .018, 'cp_metal', 4)
-        model.cube('Swing seat', (x, .68, -3), (.7, .10, .45), 'cp_wood')
     model.group('Sports court, skate park, table tennis')
     model.cube('Padel court', (59, .08, 1), (20, .12, 36), 'cp_rubber')
     for dx in (-10, 10):
         for z in range(-17, 20, 6): cylinder(model, 'Court fence post', (59 + dx, .1, z), (59 + dx, 3, z), .045, 'cp_metal', 4)
     model.cube('Court centre net', (59, .54, 1), (20, 1.0, .045), 'cp_frame')
     for z in (-16, 18): model.cube('Court end line', (59, .15, z), (18, .02, .10), 'cp_white')
-    model.cube('Skate park concrete pad', (61, .10, 76), (43, .18, 19), 'cp_concrete')
+    model.cube('Skate park concrete pad', (61, .10, -42), (46, .18, 19), 'cp_concrete')
     for x in (48, 63, 75):
-        model.cube('Skate bank ramp', (x, .6, 76), (4.5, .25, 7), 'cp_metal', rotation=(16, 0, 0))
+        model.cube('Skate bank ramp', (x, .6, -42), (4.5, .25, 7), 'cp_metal', rotation=(16, 0, 0))
     for x in (-27, -17, 17, 27):
         model.cube('Table tennis top', (x, .84, 79), (2.74, .10, 1.525), 'cp_rubber')
         model.cube('Table tennis net', (x, .97, 79), (.03, .15, 1.525), 'cp_white')
         for dx in (-.8, .8): model.cube('Table support', (x + dx, .4, 79), (.15, .8, 1), 'cp_metal')
-    model.group('Preserved memorial, quiet northern garden')
-    model.cube('Memorial base', (-18, .22, 95), (6, .44, 4), 'cp_concrete')
-    model.cube('Plain memorial stone', (-18, 1.75, 96), (2.6, 3.2, .6), 'cp_dark')
-    text(model, 'ПАМЯТИ МИРНЫХ ЖИТЕЛЕЙ', (-18, 2.4, 95.65), .20, 'cp_white')
-    for z in (-72, -48, 13, 75):
-        for x in (-12, 12):
-            data['benches'].append({'x': x, 'z': z, 'yaw': 90 if x < 0 else -90})
-    for x in range(-78, 89, 16):
-        for z in (-81, 91): data['lamps'].append({'x': x, 'z': z})
-    for z in range(-55, 73, 20):
-        for x in (-12, 12): data['lamps'].append({'x': x, 'z': z})
     data['labels'] = [{'text': 'ЮГОРСКИЙ ПАРК', 'x': 0, 'y': 3.4, 'z': -94},
                       {'text': 'ДРУЖБА ЮГРЫ И МАКЕЕВКИ', 'x': 0, 'y': 1.2, 'z': -36}]
     model.group('Workout zone with horizontal bars, parallel bars and exercise stations')
-    model.cube('Workout resilient floor', (40, .1, -42), (23, .18, 15), 'cp_rubber')
-    for x in (32, 36, 40, 44):
-        for z in (-46, -43):
+    model.cube('Workout resilient floor', (60, .1, 76), (23, .18, 15), 'cp_rubber')
+    for x in (52, 56, 60, 64):
+        for z in (72, 75):
             cylinder(model, 'Workout upright', (x, .2, z), (x, 2.8, z), .065, 'cp_metal', 6)
-        cylinder(model, 'Pull-up bar', (x, 2.75, -46), (x, 2.75, -43), .04, 'cp_play', 6)
-    for x in (46, 48):
-        for z in (-41, -37): cylinder(model, 'Parallel bar upright', (x, .2, z), (x, 1.3, z), .055, 'cp_metal', 6)
-        cylinder(model, 'Parallel handrail', (x, 1.3, -41), (x, 1.3, -37), .055, 'cp_play', 6)
+        cylinder(model, 'Pull-up bar', (x, 2.75, 72), (x, 2.75, 75), .04, 'cp_play', 6)
+    for x in (66, 68):
+        for z in (77, 81): cylinder(model, 'Parallel bar upright', (x, .2, z), (x, 1.3, z), .055, 'cp_metal', 6)
+        cylinder(model, 'Parallel handrail', (x, 1.3, 77), (x, 1.3, 81), .055, 'cp_play', 6)
     model.group('Timber pergola and social seating garden')
     paved_plaza(model, -42, 13, 27, 18)
     for x in (-52, -32):
@@ -362,7 +378,6 @@ def yugorsky():
         model.cube('Pergola shade slat', (x, 3.1, 13), (.16, .22, 15), 'cp_wood_worn')
     for z in (7, 19):
         model.cube('Pergola lintel', (-42, 3, z), (23, .35, .28), 'cp_wood')
-        for x in (-48, -39): data['benches'].append({'x': x, 'z': z, 'yaw': 0 if z < 13 else 180})
     for x in (55, 62, 69, 76):
         for z in (-84, -89):
             for dx in (-1.25, 1.25):
@@ -376,17 +391,9 @@ def yugorsky():
             cylinder(model, 'Court mesh vertical', (x, .3, z), (x, 3, z), .012, 'cp_frame', 4)
         for y in (.7, 1.4, 2.1, 2.8): cylinder(model, 'Court mesh horizontal', (x, y, -17), (x, y, 19), .012, 'cp_frame', 4)
     for x in (54, 64): model.cube('Court service line', (x, .155, 1), (.09, .014, 34), 'cp_white')
-    model.group('Rope climbing nets and low balance course')
-    for y in (1, 1.5, 2, 2.5):
-        cylinder(model, 'Playground horizontal rope', (-68, y, -27), (-62, y, -27), .024, 'cp_gold', 5)
-    for x in range(-68, -61):
-        cylinder(model, 'Playground vertical rope', (x, .5, -27), (x, 3, -27), .024, 'cp_gold', 5)
-    for i in range(10):
-        cylinder(model, 'Balance stepping log', (-45 + i * 1.3, .15, -28), (-45 + i * 1.3, .45 + i % 3 * .15, -28), .32, 'cp_wood', 8)
     model.group('Street furniture, recycling bins, bicycle racks and visitor maps')
-    for z in (-63, -43, 9, 29, 66):
+    for z in (-63, -43, 9, 39, 66):
         for x in (-11, 11):
-            data['benches'].append({'x': x, 'z': z, 'yaw': 90 if x < 0 else -90})
             h = terrain_height(x, z + 2.3, 110)
             cylinder(model, 'Park litter bin', (x, h + .05, z + 2.3), (x, h + .95, z + 2.3), .25, 'cp_metal', 8)
             cylinder(model, 'Bin rim', (x, h + .95, z + 2.3), (x, h + 1.01, z + 2.3), .28, 'cp_wood_worn', 8)
@@ -418,8 +425,9 @@ def yugorsky():
                 h = 0 if -50 <= gx <= 2 and -42 <= gz <= -14 else terrain_height(gx, gz, 110)
                 ellipsoid(model, 'Dormant ornamental grass clump', (gx, h + .35, gz),
                           (.65, .35, .65), 'cp_wood_worn', int(abs(xx)), 6, 3, 0)
-    data['lamps'] = [p for p in data['lamps'] if all(math.hypot(p['x']-m['x'], p['z']-m['z']) > 13 for m in data['mammoths'])]
     data['trees'] = [p for p in data['trees'] if not (-48 < p['x'] < 1 and -43 < p['z'] < -15)]
+    from build_yugorsky import link_gardens
+    link_gardens(model, data['trees'])
     export(model, 'YugorskyPark', 'yugorsky_park')
     save_layout('YugorskyPark', data)
 
@@ -565,10 +573,6 @@ def circus():
     for x in (-56, 56): path(park, x, 0, 5, 150)
     data = layout_common(95, 694)
     for x in (-18, 18): data['waterBodies'].append(fountain(park, x, -53, 5, animated=True))
-    for x in (-45, 45):
-        for z in (-65, -42, -13, 21, 49): data['benches'].append({'x': x, 'z': z, 'yaw': 90 if x < 0 else -90})
-    for x in (-35, 35, -64, 64):
-        for z in (-72, -40, 10, 48): data['lamps'].append({'x': x, 'z': z})
     for x in (-36, 36):
         for z in (-30, -12, 12, 30):
             data['trees'].append({'assetId': 'spruce', 'x': x, 'y': terrain_height(x, z, 95), 'z': z, 'scale': .43, 'yaw': 0})
@@ -579,14 +583,13 @@ def circus():
 def save_layout(folder, data):
     for body in data.get('waterBodies', []):
         body['boundary'] = [{'x': x, 'y': z} for x, z in body['outline']]
-    for kind in ('benches', 'lamps'):
-        for item in data.get(kind, []): item['y'] = terrain_height(item['x'], item['z'], 140)
     factor = .8 if folder in ('YugorskyPark','CentralPark') else .82
-    for category in ('trees','benches','lamps','mammoths','holidayTrees','labels'):
+    for category in ('trees','mammoths','holidayTrees','labels'):
         for item in data.get(category,[]): item['x'] *= factor; item['z'] *= factor
     for body in data.get('waterBodies',[]):
         body['outline'] = [[x * factor,z * factor] for x,z in body['outline']]
         body['boundary'] = [{'x':x,'y':z} for x,z in body['outline']]
+    roadside_furniture(folder, data)
     source = ROOT / 'SourceAssets/models' / folder / 'layout.json'
     source.write_text(json.dumps(data, ensure_ascii=False, indent=2))
     shutil.copy2(source, ROOT / 'Assets/Art/Models' / folder / 'layout.json')
@@ -716,7 +719,7 @@ def square():
     cylinder(model, '42 metre three-sided stainless steel pylon', (10, .15, 60), (10, 42.15, 60), 1.6, 'cp_frame', 3)
     model.group('Gift boxes and festive illumination arches')
     for i in range(8):
-        x, z = (-11 if i % 2 else 11), -18 + (i // 2) * 2.3
+        x, z = (-18 if i % 2 else 18), -18 + (i // 2) * 2.3
         size = 1.2 + i % 3 * .4
         model.cube('Large wrapped Christmas present', (x, size / 2, z), (size, size, size), 'cp_red' if i % 2 else 'cp_gold')
         model.cube('Gift ribbon', (x, size / 2 + .02, z), (.16, size + .1, size + .1), 'cp_light_gold')
@@ -741,10 +744,6 @@ def square():
     for x in (-55, 55):
         for z in (-65, -12, 40): data['holidayTrees'].append({'x': x, 'z': z, 'scale': .28})
     data['trees'] = [t for t in data['trees'] if abs(t['x']) > 120 or abs(t['z']) > 70]
-    for z in (-64, -30, 12, 45, 80):
-        for x in (-76, 76):
-            data['benches'].append({'x': x, 'z': z, 'yaw': 90 if x < 0 else -90})
-            data['lamps'].append({'x': x - (5 if x > 0 else -5), 'z': z + 4})
     data['labels'] = [{'text': 'ПЛОЩАДЬ ЛЕНИНА', 'x': 0, 'y': 3.1, 'z': -86}]
     model.group('2026 light sculptures — polar bear with ball, penguins and swans')
     for x, z, scale in ((-23, -40, 1.0), (26, -48, .72)):
@@ -819,9 +818,6 @@ def square():
         for z in (-3, 8, 45, 59):
             data['trees'].append({'assetId': 'spruce' if z % 2 else 'birch', 'x': x + (3 if z % 2 else -3),
                                   'y': .3, 'z': z, 'scale': .43, 'yaw': z})
-    for z in (-53, -29, -2, 23, 45, 76):
-        for x in (-71, 71):
-            data['lamps'].append({'x': x, 'z': z})
     export(model, 'CentralPark', 'lenin_square_winter')
     save_layout('CentralPark', data)
 

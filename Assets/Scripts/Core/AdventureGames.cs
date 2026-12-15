@@ -9,13 +9,14 @@ namespace GameHackathon.Core
         private Vector3 catchPosition;
         private float savedAt;
         private const float BallRadius = .11f, FlightEnd = .56f;
-        private float aim, aimHeight, keeper, kickTime, aimTime, guardTime, guardPhase, verticalTime;
-        private bool verticalAim;
+        private const float ShotHeight = 1.16f;
+        private float aim, keeper, kickTime, aimTime, guardTime, guardPhase;
+        private Vector3 reboundVelocity;
         private bool kicking, blocked, wide;
         private string verdict;
         private MascotGoalkeeper goalkeeper;
-        private float AimSpeed => Mathf.Lerp(1.15f, 1.65f, Mathf.Clamp01(save.step / 4f));
-        private float KeeperSpeed => Mathf.Lerp(1.5f, 2.1f, Mathf.Clamp01(save.step / 4f));
+        private float AimSpeed => Mathf.Lerp(1.48f, 2.04f, Mathf.Clamp01(save.step / 4f));
+        private float KeeperSpeed => Mathf.Lerp(1.72f, 2.28f, Mathf.Clamp01(save.step / 4f));
 
         private void CameraAt(Vector3 from, Vector3 to, float fov)
         {
@@ -36,6 +37,7 @@ namespace GameHackathon.Core
                 goalkeeper = actor.gameObject.AddComponent<MascotGoalkeeper>();
             }
             goalkeeper.TakeControl();
+            FillPortrait(goalkeeper.transform);
             ball = Prize(1, Spot).transform;
             ball.localScale = Vector3.one * BallRadius;
             child.enabled = false;
@@ -50,9 +52,6 @@ namespace GameHackathon.Core
             verdict = null;
             ball.position = Spot;
             child.legs[1].localRotation = Quaternion.identity;
-            verticalAim = false;
-            aimHeight = 1.25f;
-            verticalTime = 0;
             goalkeeper.Guard(keeper, aim, guardTime);
             hint = null;
         }
@@ -75,59 +74,59 @@ namespace GameHackathon.Core
                     }
                     return;
                 }
-                prompt = verticalAim ? "Ударить" : "Выбрать сторону";
+                prompt = "Ударить";
                 if (!pressed)
                 {
-                    if (verticalAim)
-                    {
-                        verticalTime += Time.deltaTime;
-                        aimHeight = 1.43f + 1.25f * Mathf.Sin(verticalTime * AimSpeed * 1.45f);
-                    }
-                    else
-                    {
-                        aimTime += Time.deltaTime * AimSpeed;
-                        aim = 3.9f * Mathf.Sin(aimTime);
-                    }
+                    aimTime += Time.deltaTime * AimSpeed;
+                    aim = 4.12f * Mathf.Sin(aimTime);
                     guardTime += Time.deltaTime;
                     guardPhase += Time.deltaTime * KeeperSpeed;
-                    keeper = 1.25f * Mathf.Sin(guardPhase) + .15f * Mathf.Sin(guardTime * 4.1f);
+                    keeper = 1.35f * Mathf.Sin(guardPhase) + .28f * Mathf.Sin(guardTime * 3.8f);
                     goalkeeper.Guard(keeper, aim, guardTime);
                     return;
                 }
-                if (!verticalAim) { verticalAim = true; return; }
                 kicking = true;
                 kickTime = 0;
                 hint = null;
                 // Inside edges of the posts and crossbar, allowing for the full ball.
-                wide = Mathf.Abs(aim) > 3.60f - BallRadius || aimHeight > 2.45f - BallRadius;
+                wide = Mathf.Abs(aim) > 3.60f - BallRadius;
                 blocked = false;
             }
             float nextTime = kickTime + Time.deltaTime;
             while (kickTime < FlightEnd && kickTime < nextTime)
             {
                 kickTime = Mathf.Min(Mathf.Min(kickTime + 1f / 120, FlightEnd), nextTime);
+                if (blocked) { break; }
                 goalkeeper.RememberPose();
-                goalkeeper.Dive(keeper, aim, kickTime, aimHeight);
-                if (blocked || kickTime <= .12f) { continue; }
+                goalkeeper.Dive(keeper, aim, kickTime, ShotHeight);
+                if (kickTime <= .12f) { continue; }
                 float t = Mathf.Clamp01((kickTime - .12f) / (FlightEnd - .12f));
-                Vector3 goal = new Vector3(52.62f, Mathf.Max(Spot.y, aimHeight), aim);
+                Vector3 goal = new Vector3(52.62f, ShotHeight, aim);
                 Vector3 next = Vector3.Lerp(Spot, goal, t) + Vector3.up * (1.45f * t * (1 - t));
                 if (goalkeeper.TrySave(ball.position, next, BallRadius, out catchPosition))
                 {
                     blocked = true;
                     savedAt = kickTime;
+                    // Present the contact pose for one full frame even during a long frame.
+                    nextTime = savedAt;
+                    Vector3 outgoing = Vector3.Reflect((next - ball.position).normalized, goalkeeper.ContactNormal);
+                    reboundVelocity = new Vector3(Mathf.Min(-4.5f, outgoing.x * 7), 2f + outgoing.y * 1.5f, outgoing.z * 5);
                 }
                 else { ball.position = next; }
             }
             kickTime = nextTime;
             float leg = Mathf.Sin(Mathf.Clamp01(kickTime / .36f) * Mathf.PI);
             child.legs[1].localRotation = Quaternion.Euler(leg * 65, 0, 0);
-            if (kickTime > FlightEnd) { goalkeeper.Dive(keeper, aim, kickTime, aimHeight); }
+            if (blocked || kickTime > FlightEnd)
+            {
+                float poseTime = blocked ? Mathf.Max(savedAt, kickTime - .075f) : kickTime;
+                goalkeeper.Dive(keeper, aim, poseTime, ShotHeight);
+            }
             ball.Rotate(Vector3.forward, -900 * Time.deltaTime, Space.World);
             if (blocked)
             {
-                float bounce = kickTime - savedAt;
-                Vector3 rebound = catchPosition + new Vector3(-4 * bounce, -3 * bounce * bounce, Mathf.Sign(aim) * bounce);
+                float bounce = Mathf.Max(0, kickTime - savedAt - .045f);
+                Vector3 rebound = catchPosition + reboundVelocity * bounce + Physics.gravity * (.5f * bounce * bounce);
                 rebound.y = Mathf.Max(Spot.y, rebound.y);
                 ball.position = rebound;
             }
@@ -142,7 +141,7 @@ namespace GameHackathon.Core
             if (!blocked)
             {
                 float t = Mathf.Clamp01((kickTime - FlightEnd) / .64f);
-                float y = Mathf.Lerp(Mathf.Max(Spot.y, aimHeight), Spot.y, t * t);
+                float y = Mathf.Lerp(ShotHeight, Spot.y, t * t);
                 ball.position = new Vector3(52.62f + (wide ? 5 : 1.66f) * (2 - t) * t, y, aim);
             }
             if (kickTime >= 1.65f) { Ready(); }
@@ -157,17 +156,11 @@ namespace GameHackathon.Core
             if (kicking || save.step == 5) { return; }
             var rules = new Rect(Screen.safeArea.xMax - .48f*h, top, .46f*h, .15f*h);
             ParkUI.Panel(rules);
-            GUI.Label(rules, verticalAim ? "Выберите высоту\nи ударьте!" : "Сначала направление,\nзатем высота. 3 гола из 5.", ParkUI.Body);
-            var spot = view.WorldToScreenPoint(new Vector3(52.5f, Mathf.Max(Spot.y, aimHeight), aim));
+            GUI.Label(rules, "Цельтесь мимо вратаря.\nЗабейте 3 гола из 5.", ParkUI.Body);
+            var spot = view.WorldToScreenPoint(new Vector3(52.5f, ShotHeight, aim));
             var center = new Vector2(spot.x, Screen.height - spot.y);
-            if (verticalAim)
-            {
-                float topBar = h - view.WorldToScreenPoint(new Vector3(52.5f, 2.45f, aim)).y;
-                float bottom = h - view.WorldToScreenPoint(new Vector3(52.5f, .07f, aim)).y;
-                ParkUI.Fill(new Rect(center.x - 1, topBar, 2, bottom - topBar), Color.white);
-            }
             float r = h*.023f;
-            ParkUI.Fill(new Rect(center.x-r, center.y-r, r*2, r*2), (Mathf.Abs(aim) > 3.49f || aimHeight > 2.45f - BallRadius) ? new Color(.9f,.2f,.15f) : new Color(.3f,.9f,.45f), r);
+            ParkUI.Fill(new Rect(center.x-r, center.y-r, r*2, r*2), (Mathf.Abs(aim) > 3.49f) ? new Color(.9f,.2f,.15f) : new Color(.3f,.9f,.45f), r);
             ParkUI.Fill(new Rect(center.x-r*.45f, center.y-r*.45f, r*.9f, r*.9f), ParkUI.PanelColor, r);
         }
 

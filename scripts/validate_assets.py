@@ -50,7 +50,7 @@ def validate(path):
         if line.startswith("v "):
             vertices += 1
         elif line.startswith("f "):
-            faces.append(list(map(int, line.split()[1:])))
+            faces.append([int(token.split("/", 1)[0]) for token in line.split()[1:]])
 
     assert all(1 <= i <= vertices for face in faces for i in face), obj
     assert len(faces) == triangles and all(len(face) == 3 for face in faces), obj
@@ -97,7 +97,29 @@ print("Three water contours exported for invisible collision barriers")
 
 assert layout["furniture"]
 assert all(item["pathClearance"] >= item["radius"] + .6 for item in layout["furniture"])
+for item in layout["furniture"]:
+    assert not (-219 < item["x"] < -153 and -64 < item["z"] < -24), ("Cascade steps", item)
 print("Street furniture clears every path by at least 0.6 m beyond its footprint")
+
+bench = MODELS / "forged-figures-park/Bench.bbmodel"
+_, triangles = validate(bench)
+assert bench.read_bytes() == (MODELS / "SharedWinter/park_bench.bbmodel").read_bytes()
+assert bench.with_suffix(".obj").read_bytes() == (ROOT / "Assets/Art/Models/ForgedFiguresPark/Bench.obj").read_bytes()
+print("Shared bench", triangles, "triangles; source and Unity export match")
+
+
+def check_walkways(folder, model):
+    layout = json.loads((MODELS / folder / "layout.json").read_text())
+    for path in model["elements"]:
+        if path["name"] != "Cleared walkway":
+            continue
+        for item in layout["lamps"] + layout["benches"]:
+            x, z = item["x"], item["z"]
+            dx, dz = (.32, .32)
+            if "yaw" in item:
+                dx, dz = (.4, 1) if item["yaw"] % 180 else (1, .4)
+            assert (x + dx < path["from"][0] or x - dx > path["to"][0] or
+                    z + dz < path["from"][2] or z - dz > path["to"][2]), (folder, item, path["name"])
 
 
 for asset in json.loads((MODELS / "mascots/catalog.json").read_text())["assets"]:
@@ -113,7 +135,8 @@ for asset in json.loads((MODELS / "mascots/catalog.json").read_text())["assets"]
     print(asset["id"], triangles, "triangles; articulated hierarchy valid")
 for folder in ("YugorskyPark", "CircusKosmos", "CentralPark"):
     for path in (MODELS / folder).glob("*.bbmodel"):
-        _, triangles = validate(path)
+        model, triangles = validate(path)
+        check_walkways(folder, model)
         print(path.stem, triangles, "triangles; hierarchy and OBJ match")
 
 for folder in ("Apartments", "Shops"):

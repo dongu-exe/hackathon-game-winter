@@ -48,14 +48,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7705179524034681944, guid: 9100b044cc0109f40a70e4471af9df5d, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 471d03b0790a2cd06a22eab073232bc3, type: 2}
-    - target: {fileID: 7705179524034681944, guid: 9100b044cc0109f40a70e4471af9df5d, type: 3}
-      propertyPath: 'm_Materials.Array.data[1]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 2c8974ed919fd73c0854ceee310f66dd, type: 2}
     - target: {fileID: 8028262200011236264, guid: 9100b044cc0109f40a70e4471af9df5d, type: 3}
       propertyPath: m_Name
       value: park_lamp

@@ -5,6 +5,7 @@ namespace GameHackathon.Core
     public sealed class ArenaEntrance : HoldInteraction
     {
         public Vector3 fieldCenter = new Vector3(0f, .15f, 0f);
+        protected override string ActionTitle => "Войти на стадион";
         public override bool IsAvailable => FindAnyObjectByType<OutdoorSnow>()?.IsIndoor != true;
 
         protected override void Complete()
