@@ -14,9 +14,10 @@
     },
     {
       "id": "Location03",
-      "developer": null,
-      "branch": null,
-      "status": "empty"
+      "developer": "Михаил",
+      "branch": "michail",
+      "status": "in_progress",
+      "scene": "Assets/Locations/Location03/Scenes/Location03.unity"
     },
     {
       "id": "DonbassArena",

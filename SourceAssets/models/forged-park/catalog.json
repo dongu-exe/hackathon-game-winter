@@ -1,0 +1,4974 @@
+[
+  {
+    "id": "PKF001",
+    "name": "Розы Донецка",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.2,
+      1.8,
+      1.1
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 624,
+    "source": "Original model · Donetsk PKF #1",
+    "license": "Project original",
+    "files": [
+      "PKF001.bbmodel",
+      "PKF001.obj",
+      "PKF001.mtl"
+    ],
+    "number": 1,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/2727-sadovo-parkovaja-skulptura-rozy-donecka.html"
+  },
+  {
+    "id": "PKF002",
+    "name": "Жар-Птица",
+    "type": "park exhibit",
+    "dimensions_m": [
+      2.6,
+      1.4,
+      1.1
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 2302,
+    "source": "Original model · Donetsk PKF #2",
+    "license": "Project original",
+    "files": [
+      "PKF002.bbmodel",
+      "PKF002.obj",
+      "PKF002.mtl"
+    ],
+    "number": 2,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/2734-sadovo-parkovaja-skulptura-zhar-ptica.html"
+  },
+  {
+    "id": "PKF003",
+    "name": "Забвение",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.1,
+      2.36,
+      0.53
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 776,
+    "source": "Original model · Donetsk PKF #3",
+    "license": "Project original",
+    "files": [
+      "PKF003.bbmodel",
+      "PKF003.obj",
+      "PKF003.mtl"
+    ],
+    "number": 3,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/2740-sadovo-parkovaja-skulptura-zabvenie.html"
+  },
+  {
+    "id": "PKF004",
+    "name": "Бабочка",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.3,
+      1.5,
+      0.96
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 1404,
+    "source": "Original model · Donetsk PKF #4",
+    "license": "Project original",
+    "files": [
+      "PKF004.bbmodel",
+      "PKF004.obj",
+      "PKF004.mtl"
+    ],
+    "number": 4,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/2745-sadovo-parkovaja-skulptura-babochka.html"
+  },
+  {
+    "id": "PKF005",
+    "name": "Аист",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.52,
+      1.7,
+      0.11
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 826,
+    "source": "Original model · Donetsk PKF #5",
+    "license": "Project original",
+    "files": [
+      "PKF005.bbmodel",
+      "PKF005.obj",
+      "PKF005.mtl"
+    ],
+    "number": 5,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/2749-sadovo-parkovaja-skulptura-aist.html"
+  },
+  {
+    "id": "PKF006",
+    "name": "Флюгер «Гефест»",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.95,
+      3.35,
+      0.8
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 932,
+    "source": "Original model · Donetsk PKF #6",
+    "license": "Project original",
+    "files": [
+      "PKF006.bbmodel",
+      "PKF006.obj",
+      "PKF006.mtl"
+    ],
+    "number": 6,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/2753-fljuger-gefest.html"
+  },
+  {
+    "id": "PKF007",
+    "name": "Скорость",
+    "type": "park exhibit",
+    "dimensions_m": [
+      2.0,
+      1.8,
+      0.67
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 1202,
+    "source": "Original model · Donetsk PKF #7",
+    "license": "Project original",
+    "files": [
+      "PKF007.bbmodel",
+      "PKF007.obj",
+      "PKF007.mtl"
+    ],
+    "number": 7,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/2757-sadovo-parkovaja-skulptura-skorost.html"
+  },
+  {
+    "id": "PKF008",
+    "name": "Розовое Будущее",
+    "type": "park exhibit",
+    "dimensions_m": [
+      0.9,
+      1.6,
+      0.85
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 1456,
+    "source": "Original model · Donetsk PKF #8",
+    "license": "Project original",
+    "files": [
+      "PKF008.bbmodel",
+      "PKF008.obj",
+      "PKF008.mtl"
+    ],
+    "number": 8,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/2766-sadovo-parkovaja-skulptura-rozovoe-budushhee.html"
+  },
+  {
+    "id": "PKF009",
+    "name": "Ля-ля-фа",
+    "type": "park exhibit",
+    "dimensions_m": [
+      0.56,
+      1.3,
+      0.46
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 670,
+    "source": "Original model · Donetsk PKF #9",
+    "license": "Project original",
+    "files": [
+      "PKF009.bbmodel",
+      "PKF009.obj",
+      "PKF009.mtl"
+    ],
+    "number": 9,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/2771-sadovo-parkovaja-skulptura-lja-lja-fa.html"
+  },
+  {
+    "id": "PKF010",
+    "name": "Кот",
+    "type": "park exhibit",
+    "dimensions_m": [
+      0.6,
+      1.66,
+      0.04
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 496,
+    "source": "Original model · Donetsk PKF #10",
+    "license": "Project original",
+    "files": [
+      "PKF010.bbmodel",
+      "PKF010.obj",
+      "PKF010.mtl"
+    ],
+    "number": 10,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/2773-sadovo-parkovaja-skulptura-kot.html"
+  },
+  {
+    "id": "PKF011",
+    "name": "Цветник «Буренушка»",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.25,
+      2.0,
+      0.45
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 1492,
+    "source": "Original model · Donetsk PKF #11",
+    "license": "Project original",
+    "files": [
+      "PKF011.bbmodel",
+      "PKF011.obj",
+      "PKF011.mtl"
+    ],
+    "number": 11,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/2780-cvetnik-burenushka.html"
+  },
+  {
+    "id": "PKF012",
+    "name": "Мостик садовый",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.97,
+      1.08,
+      1.87
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 4020,
+    "source": "Original model · Donetsk PKF #12",
+    "license": "Project original",
+    "files": [
+      "PKF012.bbmodel",
+      "PKF012.obj",
+      "PKF012.mtl"
+    ],
+    "number": 12,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/2784-mostik-sadovyj-mostik.html"
+  },
+  {
+    "id": "PKF013",
+    "name": "Золотая рыбка",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.12,
+      1.3,
+      0.76
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 414,
+    "source": "Original model · Donetsk PKF #13",
+    "license": "Project original",
+    "files": [
+      "PKF013.bbmodel",
+      "PKF013.obj",
+      "PKF013.mtl"
+    ],
+    "number": 13,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/2795-sadovo-parkovaja-skulptura-zolotaja-rybka.html"
+  },
+  {
+    "id": "PKF014",
+    "name": "Петух",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.0,
+      1.1,
+      0.4
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 824,
+    "source": "Original model · Donetsk PKF #14",
+    "license": "Project original",
+    "files": [
+      "PKF014.bbmodel",
+      "PKF014.obj",
+      "PKF014.mtl"
+    ],
+    "number": 14,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/2801-sadovo-parkovaja-skulptura-petuh.html"
+  },
+  {
+    "id": "PKF015",
+    "name": "Модель с Флюгером",
+    "type": "park exhibit",
+    "dimensions_m": [
+      0.95,
+      2.4,
+      0.95
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 904,
+    "source": "Original model · Donetsk PKF #15",
+    "license": "Project original",
+    "files": [
+      "PKF015.bbmodel",
+      "PKF015.obj",
+      "PKF015.mtl"
+    ],
+    "number": 15,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/2810-sadovo-parkovaja-skulptura-model-s-fljugerom.html"
+  },
+  {
+    "id": "PKF016",
+    "name": "Беседка «Зонтик»",
+    "type": "park exhibit",
+    "dimensions_m": [
+      2.5,
+      3.0,
+      2.5
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 732,
+    "source": "Original model · Donetsk PKF #16",
+    "license": "Project original",
+    "files": [
+      "PKF016.bbmodel",
+      "PKF016.obj",
+      "PKF016.mtl"
+    ],
+    "number": 16,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/2825-besedka-zontik.html"
+  },
+  {
+    "id": "PKF017",
+    "name": "Лошадь",
+    "type": "park exhibit",
+    "dimensions_m": [
+      2.45,
+      1.83,
+      0.32
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 1006,
+    "source": "Original model · Donetsk PKF #17",
+    "license": "Project original",
+    "files": [
+      "PKF017.bbmodel",
+      "PKF017.obj",
+      "PKF017.mtl"
+    ],
+    "number": 17,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/2831-sadovo-parkovaja-skulptura-loshad.html"
+  },
+  {
+    "id": "PKF018",
+    "name": "Меч",
+    "type": "park exhibit",
+    "dimensions_m": [
+      0.74,
+      1.5,
+      0.14
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 270,
+    "source": "Original model · Donetsk PKF #18",
+    "license": "Project original",
+    "files": [
+      "PKF018.bbmodel",
+      "PKF018.obj",
+      "PKF018.mtl"
+    ],
+    "number": 18,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/2839-sadovo-parkovaja-skulptura-mech.html"
+  },
+  {
+    "id": "PKF019",
+    "name": "Дева",
+    "type": "park exhibit",
+    "dimensions_m": [
+      0.7,
+      2.7,
+      0.4
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 940,
+    "source": "Original model · Donetsk PKF #19",
+    "license": "Project original",
+    "files": [
+      "PKF019.bbmodel",
+      "PKF019.obj",
+      "PKF019.mtl"
+    ],
+    "number": 19,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/2843-sadovo-parkovaja-skulptura-deva.html"
+  },
+  {
+    "id": "PKF020",
+    "name": "Качели для влюблённых",
+    "type": "park exhibit",
+    "dimensions_m": [
+      2.43,
+      2.38,
+      1.67
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 960,
+    "source": "Original model · Donetsk PKF #20",
+    "license": "Project original",
+    "files": [
+      "PKF020.bbmodel",
+      "PKF020.obj",
+      "PKF020.mtl"
+    ],
+    "number": 20,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/2849-kacheli-kacheli-dlja-vljublennyh.html"
+  },
+  {
+    "id": "PKF021",
+    "name": "Весь мир в корзине",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.36,
+      1.85,
+      1.2
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 1852,
+    "source": "Original model · Donetsk PKF #21",
+    "license": "Project original",
+    "files": [
+      "PKF021.bbmodel",
+      "PKF021.obj",
+      "PKF021.mtl"
+    ],
+    "number": 21,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/2858-sadovo-parkovaja-skulptura-ves-mir-v-korzine.html"
+  },
+  {
+    "id": "PKF022",
+    "name": "100 лет ДонНТУ",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.02,
+      2.27,
+      0.16
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 740,
+    "source": "Original model · Donetsk PKF #22",
+    "license": "Project original",
+    "files": [
+      "PKF022.bbmodel",
+      "PKF022.obj",
+      "PKF022.mtl"
+    ],
+    "number": 22,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/2861-sadovo-parkovaja-skulptura-100-let-donntu.html"
+  },
+  {
+    "id": "PKF023",
+    "name": "Модель с фонарями",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.15,
+      2.0,
+      0.47
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 1176,
+    "source": "Original model · Donetsk PKF #23",
+    "license": "Project original",
+    "files": [
+      "PKF023.bbmodel",
+      "PKF023.obj",
+      "PKF023.mtl"
+    ],
+    "number": 23,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/2868-sadovo-parkovaja-skulptura-model-s-fonarjami.html"
+  },
+  {
+    "id": "PKF024",
+    "name": "Весы",
+    "type": "park exhibit",
+    "dimensions_m": [
+      3.6,
+      3.15,
+      0.95
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 234,
+    "source": "Original model · Donetsk PKF #24",
+    "license": "Project original",
+    "files": [
+      "PKF024.bbmodel",
+      "PKF024.obj",
+      "PKF024.mtl"
+    ],
+    "number": 24,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/2875-sadovo-parkovaja-skulptura-vesy.html"
+  },
+  {
+    "id": "PKF025",
+    "name": "Парковый светильник «Жрица»",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.0,
+      1.08,
+      0.035
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 180,
+    "source": "Original model · Donetsk PKF #25",
+    "license": "Project original",
+    "files": [
+      "PKF025.bbmodel",
+      "PKF025.obj",
+      "PKF025.mtl"
+    ],
+    "number": 25,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/2882-parkovyj-svetilnik-zhrica.html"
+  },
+  {
+    "id": "PKF026",
+    "name": "Фонарь «Парковый» (5 светильников)",
+    "type": "park exhibit",
+    "dimensions_m": [
+      0.8,
+      2.8,
+      0.8
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 1464,
+    "source": "Original model · Donetsk PKF #26",
+    "license": "Project original",
+    "files": [
+      "PKF026.bbmodel",
+      "PKF026.obj",
+      "PKF026.mtl"
+    ],
+    "number": 26,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/2893-fonar-parkovyj-5-svetilnikov.html"
+  },
+  {
+    "id": "PKF027",
+    "name": "Скамья «Гефест»",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.0,
+      0.86,
+      0.7
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 876,
+    "source": "Original model · Donetsk PKF #27",
+    "license": "Project original",
+    "files": [
+      "PKF027.bbmodel",
+      "PKF027.obj",
+      "PKF027.mtl"
+    ],
+    "number": 27,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/2897-skamja-gefest.html"
+  },
+  {
+    "id": "PKF028",
+    "name": "Скамья декоративная «Трон»",
+    "type": "park exhibit",
+    "dimensions_m": [
+      0.9,
+      2.07,
+      0.9
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 1624,
+    "source": "Original model · Donetsk PKF #28",
+    "license": "Project original",
+    "files": [
+      "PKF028.bbmodel",
+      "PKF028.obj",
+      "PKF028.mtl"
+    ],
+    "number": 28,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/2927-skamja-dekorativnaja-tron.html"
+  },
+  {
+    "id": "PKF029",
+    "name": "Фонарь «Кованый»",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.5,
+      2.98,
+      0.7
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 888,
+    "source": "Original model · Donetsk PKF #29",
+    "license": "Project original",
+    "files": [
+      "PKF029.bbmodel",
+      "PKF029.obj",
+      "PKF029.mtl"
+    ],
+    "number": 29,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/2931-fonar-kovanyj.html"
+  },
+  {
+    "id": "PKF030",
+    "name": "Скамейка кованая",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.55,
+      0.7,
+      0.87
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 912,
+    "source": "Original model · Donetsk PKF #30",
+    "license": "Project original",
+    "files": [
+      "PKF030.bbmodel",
+      "PKF030.obj",
+      "PKF030.mtl"
+    ],
+    "number": 30,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/2939-skamja-skamejka-kovanaja.html"
+  },
+  {
+    "id": "PKF031",
+    "name": "Беседка «Древо жизни»",
+    "type": "park exhibit",
+    "dimensions_m": [
+      2.724,
+      3.03,
+      2.6
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 1892,
+    "source": "Original model · Donetsk PKF #31",
+    "license": "Project original",
+    "files": [
+      "PKF031.bbmodel",
+      "PKF031.obj",
+      "PKF031.mtl"
+    ],
+    "number": 31,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/2944-besedka-drevo-zhizni.html"
+  },
+  {
+    "id": "PKF032",
+    "name": "Беседка с драконами",
+    "type": "park exhibit",
+    "dimensions_m": [
+      3.211,
+      3.45,
+      3.22
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 1924,
+    "source": "Original model · Donetsk PKF #32",
+    "license": "Project original",
+    "files": [
+      "PKF032.bbmodel",
+      "PKF032.obj",
+      "PKF032.mtl"
+    ],
+    "number": 32,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/2949-besedka-besedka-s-drakonami.html"
+  },
+  {
+    "id": "PKF033",
+    "name": "От «Крока»",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.3,
+      1.9,
+      0.2
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 240,
+    "source": "Original model · Donetsk PKF #33",
+    "license": "Project original",
+    "files": [
+      "PKF033.bbmodel",
+      "PKF033.obj",
+      "PKF033.mtl"
+    ],
+    "number": 33,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/2954-sadovo-parkovaja-skulptura-ot-kroka.html"
+  },
+  {
+    "id": "PKF034",
+    "name": "Влюбленные",
+    "type": "park exhibit",
+    "dimensions_m": [
+      0.53,
+      2.0,
+      0.12
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 192,
+    "source": "Original model · Donetsk PKF #34",
+    "license": "Project original",
+    "files": [
+      "PKF034.bbmodel",
+      "PKF034.obj",
+      "PKF034.mtl"
+    ],
+    "number": 34,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/2962-sadovo-parkovaja-skulptura-vljublennye.html"
+  },
+  {
+    "id": "PKF035",
+    "name": "Молодильная яблонька",
+    "type": "park exhibit",
+    "dimensions_m": [
+      2.2,
+      1.35,
+      1.5
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 1874,
+    "source": "Original model · Donetsk PKF #35",
+    "license": "Project original",
+    "files": [
+      "PKF035.bbmodel",
+      "PKF035.obj",
+      "PKF035.mtl"
+    ],
+    "number": 35,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/2967-sadovo-parkovaja-skulptura-molodilnaja-jablonka.html"
+  },
+  {
+    "id": "PKF036",
+    "name": "Флюгеры «В светлом небе донецком»",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.7,
+      4.96,
+      1.7
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 980,
+    "source": "Original model · Donetsk PKF #36",
+    "license": "Project original",
+    "files": [
+      "PKF036.bbmodel",
+      "PKF036.obj",
+      "PKF036.mtl"
+    ],
+    "number": 36,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/2972-fljugery-v-svetlom-nebe-doneckom.html"
+  },
+  {
+    "id": "LoversBower",
+    "name": "Беседка влюблённых",
+    "type": "park exhibit",
+    "dimensions_m": [
+      2.991,
+      4.87,
+      3.0
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 22936,
+    "source": "Original model · Donetsk PKF #37",
+    "license": "Project original",
+    "files": [
+      "LoversBower.bbmodel",
+      "LoversBower.obj",
+      "LoversBower.mtl"
+    ],
+    "number": 37,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/2976-besedka-besedka-vljublennyh.html"
+  },
+  {
+    "id": "PKF038",
+    "name": "Философия",
+    "type": "park exhibit",
+    "dimensions_m": [
+      0.9,
+      0.9,
+      0.9
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 4450,
+    "source": "Original model · Donetsk PKF #38",
+    "license": "Project original",
+    "files": [
+      "PKF038.bbmodel",
+      "PKF038.obj",
+      "PKF038.mtl"
+    ],
+    "number": 38,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/2982-sadovo-parkovaja-skulptura-filosofija.html"
+  },
+  {
+    "id": "PKF039",
+    "name": "Хрюшка",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.2,
+      0.85,
+      0.42
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 486,
+    "source": "Original model · Donetsk PKF #39",
+    "license": "Project original",
+    "files": [
+      "PKF039.bbmodel",
+      "PKF039.obj",
+      "PKF039.mtl"
+    ],
+    "number": 39,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/2987-sadovo-parkovaja-skulptura-hrjushka.html"
+  },
+  {
+    "id": "PKF040",
+    "name": "Олененок",
+    "type": "park exhibit",
+    "dimensions_m": [
+      0.9,
+      0.9,
+      0.42
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 372,
+    "source": "Original model · Donetsk PKF #40",
+    "license": "Project original",
+    "files": [
+      "PKF040.bbmodel",
+      "PKF040.obj",
+      "PKF040.mtl"
+    ],
+    "number": 40,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/2994-sadovo-parkovaja-skulptura-olenenok.html"
+  },
+  {
+    "id": "PKF041",
+    "name": "Декоративный мостик",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.85,
+      1.03,
+      1.56
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 4020,
+    "source": "Original model · Donetsk PKF #41",
+    "license": "Project original",
+    "files": [
+      "PKF041.bbmodel",
+      "PKF041.obj",
+      "PKF041.mtl"
+    ],
+    "number": 41,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3005-dekorativnyj-mostik-mostik.html"
+  },
+  {
+    "id": "PKF042",
+    "name": "Муза",
+    "type": "park exhibit",
+    "dimensions_m": [
+      0.6,
+      0.85,
+      0.35
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 212,
+    "source": "Original model · Donetsk PKF #42",
+    "license": "Project original",
+    "files": [
+      "PKF042.bbmodel",
+      "PKF042.obj",
+      "PKF042.mtl"
+    ],
+    "number": 42,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3009-sadovo-parkovaja-skulptura-muza.html"
+  },
+  {
+    "id": "PKF043",
+    "name": "Гнездо",
+    "type": "park exhibit",
+    "dimensions_m": [
+      0.8,
+      3.62,
+      0.8
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 1940,
+    "source": "Original model · Donetsk PKF #43",
+    "license": "Project original",
+    "files": [
+      "PKF043.bbmodel",
+      "PKF043.obj",
+      "PKF043.mtl"
+    ],
+    "number": 43,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3013-sadovo-parkovaja-skulptura-gnezdo.html"
+  },
+  {
+    "id": "Luck",
+    "name": "На счастье",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.7,
+      1.8,
+      0.32
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 1152,
+    "source": "Original model · Donetsk PKF #44",
+    "license": "Project original",
+    "files": [
+      "Luck.bbmodel",
+      "Luck.obj",
+      "Luck.mtl"
+    ],
+    "number": 44,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3017-sadovo-parkovaja-skulptura-na-schaste.html"
+  },
+  {
+    "id": "Zodiac00",
+    "name": "Овен",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.1,
+      1.0,
+      0.235
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 2222,
+    "source": "Original model · Donetsk PKF #45",
+    "license": "Project original",
+    "files": [
+      "Zodiac00.bbmodel",
+      "Zodiac00.obj",
+      "Zodiac00.mtl"
+    ],
+    "number": 45,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3022-sadovo-parkovaja-skulptura-oven.html"
+  },
+  {
+    "id": "Zodiac01",
+    "name": "Телец",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.26,
+      1.8,
+      0.235
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 2528,
+    "source": "Original model · Donetsk PKF #46",
+    "license": "Project original",
+    "files": [
+      "Zodiac01.bbmodel",
+      "Zodiac01.obj",
+      "Zodiac01.mtl"
+    ],
+    "number": 46,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3028-sadovo-parkovaja-skulptura-telec.html"
+  },
+  {
+    "id": "Zodiac02",
+    "name": "Близнецы",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.3,
+      1.2,
+      0.06
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 1296,
+    "source": "Original model · Donetsk PKF #47",
+    "license": "Project original",
+    "files": [
+      "Zodiac02.bbmodel",
+      "Zodiac02.obj",
+      "Zodiac02.mtl"
+    ],
+    "number": 47,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3032-sadovo-parkovaja-skulptura-bliznecy.html"
+  },
+  {
+    "id": "Zodiac03",
+    "name": "Рак",
+    "type": "park exhibit",
+    "dimensions_m": [
+      2.02,
+      0.3,
+      1.09
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 1296,
+    "source": "Original model · Donetsk PKF #48",
+    "license": "Project original",
+    "files": [
+      "Zodiac03.bbmodel",
+      "Zodiac03.obj",
+      "Zodiac03.mtl"
+    ],
+    "number": 48,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3038-sadovo-parkovaja-skulptura-rak.html"
+  },
+  {
+    "id": "Zodiac04",
+    "name": "Лев",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.0,
+      1.0,
+      0.25
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 3116,
+    "source": "Original model · Donetsk PKF #49",
+    "license": "Project original",
+    "files": [
+      "Zodiac04.bbmodel",
+      "Zodiac04.obj",
+      "Zodiac04.mtl"
+    ],
+    "number": 49,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3042-sadovo-parkovaja-skulptura-lev.html"
+  },
+  {
+    "id": "Zodiac05",
+    "name": "Дева",
+    "type": "park exhibit",
+    "dimensions_m": [
+      0.63,
+      1.2,
+      0.6
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 2034,
+    "source": "Original model · Donetsk PKF #50",
+    "license": "Project original",
+    "files": [
+      "Zodiac05.bbmodel",
+      "Zodiac05.obj",
+      "Zodiac05.mtl"
+    ],
+    "number": 50,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3046-sadovo-parkovaja-skulptura-deva-2.html"
+  },
+  {
+    "id": "Zodiac06",
+    "name": "Весы",
+    "type": "park exhibit",
+    "dimensions_m": [
+      0.75,
+      1.55,
+      0.2
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 1822,
+    "source": "Original model · Donetsk PKF #51",
+    "license": "Project original",
+    "files": [
+      "Zodiac06.bbmodel",
+      "Zodiac06.obj",
+      "Zodiac06.mtl"
+    ],
+    "number": 51,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3071-sadovo-parkovaja-skulptura-vesy-2.html"
+  },
+  {
+    "id": "Zodiac07",
+    "name": "Скорпион",
+    "type": "park exhibit",
+    "dimensions_m": [
+      2.1,
+      1.2,
+      0.92
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 2650,
+    "source": "Original model · Donetsk PKF #52",
+    "license": "Project original",
+    "files": [
+      "Zodiac07.bbmodel",
+      "Zodiac07.obj",
+      "Zodiac07.mtl"
+    ],
+    "number": 52,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3077-sadovo-parkovaja-skulptura-skorpion.html"
+  },
+  {
+    "id": "Zodiac08",
+    "name": "Стрелец",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.1,
+      1.45,
+      0.12
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 310,
+    "source": "Original model · Donetsk PKF #53",
+    "license": "Project original",
+    "files": [
+      "Zodiac08.bbmodel",
+      "Zodiac08.obj",
+      "Zodiac08.mtl"
+    ],
+    "number": 53,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3086-sadovo-parkovaja-skulptura-strelec.html"
+  },
+  {
+    "id": "Zodiac09",
+    "name": "Козерог",
+    "type": "park exhibit",
+    "dimensions_m": [
+      0.7,
+      1.2,
+      0.46
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 696,
+    "source": "Original model · Donetsk PKF #54",
+    "license": "Project original",
+    "files": [
+      "Zodiac09.bbmodel",
+      "Zodiac09.obj",
+      "Zodiac09.mtl"
+    ],
+    "number": 54,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3097-sadovo-parkovaja-skulptura-kozerog.html"
+  },
+  {
+    "id": "Zodiac10",
+    "name": "Водолей",
+    "type": "park exhibit",
+    "dimensions_m": [
+      0.5,
+      1.4,
+      0.3
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 668,
+    "source": "Original model · Donetsk PKF #55",
+    "license": "Project original",
+    "files": [
+      "Zodiac10.bbmodel",
+      "Zodiac10.obj",
+      "Zodiac10.mtl"
+    ],
+    "number": 55,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3102-sadovo-parkovaja-skulptura-vodolej.html"
+  },
+  {
+    "id": "Zodiac11",
+    "name": "Рыбы",
+    "type": "park exhibit",
+    "dimensions_m": [
+      0.5,
+      1.5,
+      0.12
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 1136,
+    "source": "Original model · Donetsk PKF #56",
+    "license": "Project original",
+    "files": [
+      "Zodiac11.bbmodel",
+      "Zodiac11.obj",
+      "Zodiac11.mtl"
+    ],
+    "number": 56,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3109-sadovo-parkovaja-skulptura-ryby.html"
+  },
+  {
+    "id": "PKF057",
+    "name": "Муха Цокотуха",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.3,
+      1.5,
+      0.84
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 2078,
+    "source": "Original model · Donetsk PKF #57",
+    "license": "Project original",
+    "files": [
+      "PKF057.bbmodel",
+      "PKF057.obj",
+      "PKF057.mtl"
+    ],
+    "number": 57,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3114-sadovo-parkovaja-skulptura-muha-cokotuha.html"
+  },
+  {
+    "id": "Pike",
+    "name": "По Щучьему велению",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.08,
+      1.16,
+      0.8
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 3712,
+    "source": "Original model · Donetsk PKF #58",
+    "license": "Project original",
+    "files": [
+      "Pike.bbmodel",
+      "Pike.obj",
+      "Pike.mtl"
+    ],
+    "number": 58,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3118-sadovo-parkovaja-skulptura-po-shhuchemu-veleniju.html"
+  },
+  {
+    "id": "PKF059",
+    "name": "Яблонька",
+    "type": "park exhibit",
+    "dimensions_m": [
+      0.7,
+      1.8,
+      0.7
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 1554,
+    "source": "Original model · Donetsk PKF #59",
+    "license": "Project original",
+    "files": [
+      "PKF059.bbmodel",
+      "PKF059.obj",
+      "PKF059.mtl"
+    ],
+    "number": 59,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3123-sadovo-parkovaja-skulptura-jablonka.html"
+  },
+  {
+    "id": "PKF060",
+    "name": "Железный Дровосек",
+    "type": "park exhibit",
+    "dimensions_m": [
+      0.7,
+      2.12,
+      0.7
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 932,
+    "source": "Original model · Donetsk PKF #60",
+    "license": "Project original",
+    "files": [
+      "PKF060.bbmodel",
+      "PKF060.obj",
+      "PKF060.mtl"
+    ],
+    "number": 60,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3127-sadovo-parkovaja-skulptura-zheleznyj-drovosek.html"
+  },
+  {
+    "id": "GiantHead",
+    "name": "Голова Святогора",
+    "type": "park exhibit",
+    "dimensions_m": [
+      2.1,
+      1.65,
+      2.1
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 4846,
+    "source": "Original model · Donetsk PKF #61",
+    "license": "Project original",
+    "files": [
+      "GiantHead.bbmodel",
+      "GiantHead.obj",
+      "GiantHead.mtl"
+    ],
+    "number": 61,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3164-sadovo-parkovaja-skulptura-golova-svjatogora.html"
+  },
+  {
+    "id": "PKF062",
+    "name": "Кот Панько",
+    "type": "park exhibit",
+    "dimensions_m": [
+      0.57,
+      1.15,
+      0.4
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 984,
+    "source": "Original model · Donetsk PKF #62",
+    "license": "Project original",
+    "files": [
+      "PKF062.bbmodel",
+      "PKF062.obj",
+      "PKF062.mtl"
+    ],
+    "number": 62,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3168-sadovo-parkovaja-skulptura-kot-panko.html"
+  },
+  {
+    "id": "PKF063",
+    "name": "Чебурашка",
+    "type": "park exhibit",
+    "dimensions_m": [
+      0.85,
+      0.85,
+      0.4
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 3654,
+    "source": "Original model · Donetsk PKF #63",
+    "license": "Project original",
+    "files": [
+      "PKF063.bbmodel",
+      "PKF063.obj",
+      "PKF063.mtl"
+    ],
+    "number": 63,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3172-sadovo-parkovaja-skulptura-cheburashka.html"
+  },
+  {
+    "id": "PKF064",
+    "name": "Джин",
+    "type": "park exhibit",
+    "dimensions_m": [
+      0.8,
+      1.6,
+      0.3
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 3096,
+    "source": "Original model · Donetsk PKF #64",
+    "license": "Project original",
+    "files": [
+      "PKF064.bbmodel",
+      "PKF064.obj",
+      "PKF064.mtl"
+    ],
+    "number": 64,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3176-sadovo-parkovaja-skulptura-dzhin.html"
+  },
+  {
+    "id": "PKF066",
+    "name": "Дюймовочка",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.27,
+      1.3,
+      0.97
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 926,
+    "source": "Original model · Donetsk PKF #66",
+    "license": "Project original",
+    "files": [
+      "PKF066.bbmodel",
+      "PKF066.obj",
+      "PKF066.mtl"
+    ],
+    "number": 66,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3190-sadovo-parkovaja-skulptura-djujmovochka.html"
+  },
+  {
+    "id": "ForestElder",
+    "name": "Лесовичок",
+    "type": "park exhibit",
+    "dimensions_m": [
+      0.57,
+      0.86,
+      0.46
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 1778,
+    "source": "Original model · Donetsk PKF #67",
+    "license": "Project original",
+    "files": [
+      "ForestElder.bbmodel",
+      "ForestElder.obj",
+      "ForestElder.mtl"
+    ],
+    "number": 67,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3199-sadovo-parkovaja-skulptura-lesovichok.html"
+  },
+  {
+    "id": "PKF068",
+    "name": "Пиноккио",
+    "type": "park exhibit",
+    "dimensions_m": [
+      0.72,
+      1.6,
+      0.72
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 1808,
+    "source": "Original model · Donetsk PKF #68",
+    "license": "Project original",
+    "files": [
+      "PKF068.bbmodel",
+      "PKF068.obj",
+      "PKF068.mtl"
+    ],
+    "number": 68,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3201-sadovo-parkovaja-skulptura-pinokkio.html"
+  },
+  {
+    "id": "Kolobok",
+    "name": "Колобок",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.1,
+      1.9,
+      0.9
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 1392,
+    "source": "Original model · Donetsk PKF #69",
+    "license": "Project original",
+    "files": [
+      "Kolobok.bbmodel",
+      "Kolobok.obj",
+      "Kolobok.mtl"
+    ],
+    "number": 69,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3205-sadovo-parkovaja-skulptura-kolobok.html"
+  },
+  {
+    "id": "PKF070",
+    "name": "Букет Мастеров",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.0,
+      6.1,
+      1.0
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 5154,
+    "source": "Original model · Donetsk PKF #70",
+    "license": "Project original",
+    "files": [
+      "PKF070.bbmodel",
+      "PKF070.obj",
+      "PKF070.mtl"
+    ],
+    "number": 70,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3242-kompozicija-buket-masterov.html"
+  },
+  {
+    "id": "PKF071",
+    "name": "Древо счастья",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.6,
+      2.9,
+      1.6
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 1354,
+    "source": "Original model · Donetsk PKF #71",
+    "license": "Project original",
+    "files": [
+      "PKF071.bbmodel",
+      "PKF071.obj",
+      "PKF071.mtl"
+    ],
+    "number": 71,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3249-sadovo-parkovaja-skulptura-drevo-schastja.html"
+  },
+  {
+    "id": "Arcade00",
+    "name": "Арка Дружбы",
+    "type": "park exhibit",
+    "dimensions_m": [
+      2.4,
+      5.09,
+      0.65
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 7278,
+    "source": "Original model · Donetsk PKF #72",
+    "license": "Project original",
+    "files": [
+      "Arcade00.bbmodel",
+      "Arcade00.obj",
+      "Arcade00.mtl"
+    ],
+    "number": 72,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3339-arka-arka-druzhby.html"
+  },
+  {
+    "id": "Arcade02",
+    "name": "Арка «Бабочки»",
+    "type": "park exhibit",
+    "dimensions_m": [
+      5.4,
+      4.5,
+      0.75
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 3216,
+    "source": "Original model · Donetsk PKF #73",
+    "license": "Project original",
+    "files": [
+      "Arcade02.bbmodel",
+      "Arcade02.obj",
+      "Arcade02.mtl"
+    ],
+    "number": 73,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3344-arka-babochki.html"
+  },
+  {
+    "id": "Arcade01",
+    "name": "Арка «Солнце»",
+    "type": "park exhibit",
+    "dimensions_m": [
+      5.4,
+      4.5,
+      0.3
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 2496,
+    "source": "Original model · Donetsk PKF #74",
+    "license": "Project original",
+    "files": [
+      "Arcade01.bbmodel",
+      "Arcade01.obj",
+      "Arcade01.mtl"
+    ],
+    "number": 74,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3346-arka-solnce.html"
+  },
+  {
+    "id": "Arcade09",
+    "name": "Арка «Дракон»",
+    "type": "park exhibit",
+    "dimensions_m": [
+      5.4,
+      4.0,
+      2.4
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 2048,
+    "source": "Original model · Donetsk PKF #75",
+    "license": "Project original",
+    "files": [
+      "Arcade09.bbmodel",
+      "Arcade09.obj",
+      "Arcade09.mtl"
+    ],
+    "number": 75,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3350-arka-drakon.html"
+  },
+  {
+    "id": "Arcade04",
+    "name": "Арка «Птах»",
+    "type": "park exhibit",
+    "dimensions_m": [
+      5.4,
+      4.1,
+      0.25
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 6992,
+    "source": "Original model · Donetsk PKF #76",
+    "license": "Project original",
+    "files": [
+      "Arcade04.bbmodel",
+      "Arcade04.obj",
+      "Arcade04.mtl"
+    ],
+    "number": 76,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3365-arka-ptah.html"
+  },
+  {
+    "id": "Arcade08",
+    "name": "Арка «Влюбленные на мосту»",
+    "type": "park exhibit",
+    "dimensions_m": [
+      5.4,
+      5.75,
+      0.55
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 9344,
+    "source": "Original model · Donetsk PKF #77",
+    "license": "Project original",
+    "files": [
+      "Arcade08.bbmodel",
+      "Arcade08.obj",
+      "Arcade08.mtl"
+    ],
+    "number": 77,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3368-arka-vljublennye-na-mostu.html"
+  },
+  {
+    "id": "Arcade06",
+    "name": "Арка «Росич»",
+    "type": "park exhibit",
+    "dimensions_m": [
+      5.4,
+      4.0,
+      0.75
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 2576,
+    "source": "Original model · Donetsk PKF #78",
+    "license": "Project original",
+    "files": [
+      "Arcade06.bbmodel",
+      "Arcade06.obj",
+      "Arcade06.mtl"
+    ],
+    "number": 78,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3370-arka-rosich.html"
+  },
+  {
+    "id": "Arcade03",
+    "name": "Арка «Виноград»",
+    "type": "park exhibit",
+    "dimensions_m": [
+      5.4,
+      4.05,
+      0.3
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 4136,
+    "source": "Original model · Donetsk PKF #79",
+    "license": "Project original",
+    "files": [
+      "Arcade03.bbmodel",
+      "Arcade03.obj",
+      "Arcade03.mtl"
+    ],
+    "number": 79,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3374-arka-vinograd.html"
+  },
+  {
+    "id": "PKF080",
+    "name": "Арка «Сварожич»",
+    "type": "park exhibit",
+    "dimensions_m": [
+      5.4,
+      3.92,
+      0.65
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 2720,
+    "source": "Original model · Donetsk PKF #80",
+    "license": "Project original",
+    "files": [
+      "PKF080.bbmodel",
+      "PKF080.obj",
+      "PKF080.mtl"
+    ],
+    "number": 80,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3376-arka-svarozhich.html"
+  },
+  {
+    "id": "Arcade07",
+    "name": "Арка «Корабль в цветах»",
+    "type": "park exhibit",
+    "dimensions_m": [
+      5.4,
+      5.35,
+      1.6
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 2592,
+    "source": "Original model · Donetsk PKF #81",
+    "license": "Project original",
+    "files": [
+      "Arcade07.bbmodel",
+      "Arcade07.obj",
+      "Arcade07.mtl"
+    ],
+    "number": 81,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3381-arka-korabl-v-cvetah.html"
+  },
+  {
+    "id": "PKF082",
+    "name": "Арка Сергея Тяско",
+    "type": "park exhibit",
+    "dimensions_m": [
+      5.4,
+      3.73,
+      0.25
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 1680,
+    "source": "Original model · Donetsk PKF #82",
+    "license": "Project original",
+    "files": [
+      "PKF082.bbmodel",
+      "PKF082.obj",
+      "PKF082.mtl"
+    ],
+    "number": 82,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3389-arka-sergeja-tjasko.html"
+  },
+  {
+    "id": "PKF083",
+    "name": "Скамейка «Якорь»",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.58,
+      1.0,
+      0.7
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 2122,
+    "source": "Original model · Donetsk PKF #83",
+    "license": "Project original",
+    "files": [
+      "PKF083.bbmodel",
+      "PKF083.obj",
+      "PKF083.mtl"
+    ],
+    "number": 83,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3419-skamejka-jakor.html"
+  },
+  {
+    "id": "PKF084",
+    "name": "Скамейка «Лебеди»",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.0,
+      1.8,
+      1.87
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 2076,
+    "source": "Original model · Donetsk PKF #84",
+    "license": "Project original",
+    "files": [
+      "PKF084.bbmodel",
+      "PKF084.obj",
+      "PKF084.mtl"
+    ],
+    "number": 84,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3423-skamejka-lebedi.html"
+  },
+  {
+    "id": "PKF085",
+    "name": "Скамейка «Классика»",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.58,
+      0.85,
+      1.1
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 876,
+    "source": "Original model · Donetsk PKF #85",
+    "license": "Project original",
+    "files": [
+      "PKF085.bbmodel",
+      "PKF085.obj",
+      "PKF085.mtl"
+    ],
+    "number": 85,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3429-skamejka-klassika.html"
+  },
+  {
+    "id": "PKF086",
+    "name": "Скамейка «Только ковка»",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.6,
+      1.0,
+      0.65
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 1904,
+    "source": "Original model · Donetsk PKF #86",
+    "license": "Project original",
+    "files": [
+      "PKF086.bbmodel",
+      "PKF086.obj",
+      "PKF086.mtl"
+    ],
+    "number": 86,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3434-skamejka-tolko-kovka.html"
+  },
+  {
+    "id": "PKF087",
+    "name": "Скамейка «Купидон»",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.5,
+      1.55,
+      1.1
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 4440,
+    "source": "Original model · Donetsk PKF #87",
+    "license": "Project original",
+    "files": [
+      "PKF087.bbmodel",
+      "PKF087.obj",
+      "PKF087.mtl"
+    ],
+    "number": 87,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3438-skamejka-kupidon.html"
+  },
+  {
+    "id": "PKF088",
+    "name": "Скамейка «Подсолнухи» («Солнце»)",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.4,
+      1.0,
+      0.68
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 968,
+    "source": "Original model · Donetsk PKF #88",
+    "license": "Project original",
+    "files": [
+      "PKF088.bbmodel",
+      "PKF088.obj",
+      "PKF088.mtl"
+    ],
+    "number": 88,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3352-skamejka-solnce.html"
+  },
+  {
+    "id": "PKF089",
+    "name": "Скамейка «Влюбленное сердце»",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.4,
+      0.96,
+      0.82
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 2076,
+    "source": "Original model · Donetsk PKF #89",
+    "license": "Project original",
+    "files": [
+      "PKF089.bbmodel",
+      "PKF089.obj",
+      "PKF089.mtl"
+    ],
+    "number": 89,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3447-skamejka-vljublennoe-serdce.html"
+  },
+  {
+    "id": "PKF090",
+    "name": "Скамейка «Влюбленные фонари»",
+    "type": "park exhibit",
+    "dimensions_m": [
+      2.17,
+      2.6,
+      0.9
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 2116,
+    "source": "Original model · Donetsk PKF #90",
+    "license": "Project original",
+    "files": [
+      "PKF090.bbmodel",
+      "PKF090.obj",
+      "PKF090.mtl"
+    ],
+    "number": 90,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3452-skamejka-vljublennye-fonari.html"
+  },
+  {
+    "id": "PKF091",
+    "name": "Скамейка «Дерево на Пеньках»",
+    "type": "park exhibit",
+    "dimensions_m": [
+      2.1,
+      0.94,
+      0.8
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 1616,
+    "source": "Original model · Donetsk PKF #91",
+    "license": "Project original",
+    "files": [
+      "PKF091.bbmodel",
+      "PKF091.obj",
+      "PKF091.mtl"
+    ],
+    "number": 91,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3457-skamejka-derevo-na-penkah.html"
+  },
+  {
+    "id": "PKF092",
+    "name": "Скамейка «Кресло»",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.03,
+      1.15,
+      1.1
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 920,
+    "source": "Original model · Donetsk PKF #92",
+    "license": "Project original",
+    "files": [
+      "PKF092.bbmodel",
+      "PKF092.obj",
+      "PKF092.mtl"
+    ],
+    "number": 92,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3461-skamejka-kreslo.html"
+  },
+  {
+    "id": "PKF093",
+    "name": "Скамейка «Казак»",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.3,
+      1.45,
+      1.15
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 2356,
+    "source": "Original model · Donetsk PKF #93",
+    "license": "Project original",
+    "files": [
+      "PKF093.bbmodel",
+      "PKF093.obj",
+      "PKF093.mtl"
+    ],
+    "number": 93,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3466-skamejka-kazak.html"
+  },
+  {
+    "id": "PKF094",
+    "name": "Скамейка «Ангел»",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.4,
+      2.0,
+      0.8
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 2366,
+    "source": "Original model · Donetsk PKF #94",
+    "license": "Project original",
+    "files": [
+      "PKF094.bbmodel",
+      "PKF094.obj",
+      "PKF094.mtl"
+    ],
+    "number": 94,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3471-skamejka-angel.html"
+  },
+  {
+    "id": "PKF095",
+    "name": "Скамейка-качели «Влюбленные»",
+    "type": "park exhibit",
+    "dimensions_m": [
+      2.77,
+      2.6,
+      1.8
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 960,
+    "source": "Original model · Donetsk PKF #95",
+    "license": "Project original",
+    "files": [
+      "PKF095.bbmodel",
+      "PKF095.obj",
+      "PKF095.mtl"
+    ],
+    "number": 95,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3476-skamejka-kacheli-vljublennye.html"
+  },
+  {
+    "id": "PKF096",
+    "name": "Скамейка «Модерн»",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.6,
+      1.1,
+      0.8
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 1710,
+    "source": "Original model · Donetsk PKF #96",
+    "license": "Project original",
+    "files": [
+      "PKF096.bbmodel",
+      "PKF096.obj",
+      "PKF096.mtl"
+    ],
+    "number": 96,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3481-skamejka-modern.html"
+  },
+  {
+    "id": "PKF097",
+    "name": "Скамейка «Коты»",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.65,
+      1.1,
+      1.5
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 2112,
+    "source": "Original model · Donetsk PKF #97",
+    "license": "Project original",
+    "files": [
+      "PKF097.bbmodel",
+      "PKF097.obj",
+      "PKF097.mtl"
+    ],
+    "number": 97,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3486-skamejka-koty.html"
+  },
+  {
+    "id": "PKF098",
+    "name": "Скамейка «Бесконечность»",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.45,
+      1.0,
+      0.9
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 3808,
+    "source": "Original model · Donetsk PKF #98",
+    "license": "Project original",
+    "files": [
+      "PKF098.bbmodel",
+      "PKF098.obj",
+      "PKF098.mtl"
+    ],
+    "number": 98,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3356-skamejka-beskonechnost.html"
+  },
+  {
+    "id": "PKF099",
+    "name": "Скамейка «Грифоны»",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.3,
+      0.95,
+      0.82
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 1268,
+    "source": "Original model · Donetsk PKF #99",
+    "license": "Project original",
+    "files": [
+      "PKF099.bbmodel",
+      "PKF099.obj",
+      "PKF099.mtl"
+    ],
+    "number": 99,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3491-skamejka-grifony.html"
+  },
+  {
+    "id": "PKF100",
+    "name": "Скамейка «Листья»",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.65,
+      0.8,
+      0.7
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 2272,
+    "source": "Original model · Donetsk PKF #100",
+    "license": "Project original",
+    "files": [
+      "PKF100.bbmodel",
+      "PKF100.obj",
+      "PKF100.mtl"
+    ],
+    "number": 100,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3495-skamejka-listja.html"
+  },
+  {
+    "id": "PKF101",
+    "name": "Скамейка «Принцесса и Шахтер»",
+    "type": "park exhibit",
+    "dimensions_m": [
+      0.9,
+      1.5,
+      0.7
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 200,
+    "source": "Original model · Donetsk PKF #101",
+    "license": "Project original",
+    "files": [
+      "PKF101.bbmodel",
+      "PKF101.obj",
+      "PKF101.mtl"
+    ],
+    "number": 101,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3563-skamejka-princessa-i-shahter.html"
+  },
+  {
+    "id": "PKF102",
+    "name": "Скамейка «Модерн»",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.66,
+      0.85,
+      0.7
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 2272,
+    "source": "Original model · Donetsk PKF #102",
+    "license": "Project original",
+    "files": [
+      "PKF102.bbmodel",
+      "PKF102.obj",
+      "PKF102.mtl"
+    ],
+    "number": 102,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3568-skamejka-modern-2.html"
+  },
+  {
+    "id": "PKF103",
+    "name": "Лавочка «Бревно»",
+    "type": "park exhibit",
+    "dimensions_m": [
+      2.3,
+      0.45,
+      0.56
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 88,
+    "source": "Original model · Donetsk PKF #103",
+    "license": "Project original",
+    "files": [
+      "PKF103.bbmodel",
+      "PKF103.obj",
+      "PKF103.mtl"
+    ],
+    "number": 103,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3572-lavochka-brevno.html"
+  },
+  {
+    "id": "PKF104",
+    "name": "Лавочка «Пеньки»",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.94,
+      0.4,
+      0.9
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 340,
+    "source": "Original model · Donetsk PKF #104",
+    "license": "Project original",
+    "files": [
+      "PKF104.bbmodel",
+      "PKF104.obj",
+      "PKF104.mtl"
+    ],
+    "number": 104,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3576-lavochka-penki.html"
+  },
+  {
+    "id": "PKF105",
+    "name": "Кольцо «Чистилище»",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.4,
+      2.3,
+      0.3
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 2850,
+    "source": "Original model · Donetsk PKF #105",
+    "license": "Project original",
+    "files": [
+      "PKF105.bbmodel",
+      "PKF105.obj",
+      "PKF105.mtl"
+    ],
+    "number": 105,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3581-kolco-chistilishhe.html"
+  },
+  {
+    "id": "PKF106",
+    "name": "Танец",
+    "type": "park exhibit",
+    "dimensions_m": [
+      0.65,
+      2.2,
+      0.7
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 854,
+    "source": "Original model · Donetsk PKF #106",
+    "license": "Project original",
+    "files": [
+      "PKF106.bbmodel",
+      "PKF106.obj",
+      "PKF106.mtl"
+    ],
+    "number": 106,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3618-sadovo-parkovaja-skulptura-tanec.html"
+  },
+  {
+    "id": "PKF107",
+    "name": "Кольцо «Колоски»",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.2,
+      2.1,
+      0.2
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 1404,
+    "source": "Original model · Donetsk PKF #107",
+    "license": "Project original",
+    "files": [
+      "PKF107.bbmodel",
+      "PKF107.obj",
+      "PKF107.mtl"
+    ],
+    "number": 107,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3623-kolco-koloski.html"
+  },
+  {
+    "id": "PKF108",
+    "name": "Крымское кольцо",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.1,
+      2.2,
+      0.1
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 2864,
+    "source": "Original model · Donetsk PKF #108",
+    "license": "Project original",
+    "files": [
+      "PKF108.bbmodel",
+      "PKF108.obj",
+      "PKF108.mtl"
+    ],
+    "number": 108,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3628-sadovo-parkovaja-skulptura-krymskoe-kolco.html"
+  },
+  {
+    "id": "PKF109",
+    "name": "Кольцо «Жемчужина Моря»",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.05,
+      2.1,
+      0.2
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 728,
+    "source": "Original model · Donetsk PKF #109",
+    "license": "Project original",
+    "files": [
+      "PKF109.bbmodel",
+      "PKF109.obj",
+      "PKF109.mtl"
+    ],
+    "number": 109,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3633-kolco-zhemchuzhina-morja.html"
+  },
+  {
+    "id": "PKF110",
+    "name": "Кольцо «Влюбленные»",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.0,
+      2.1,
+      0.28
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 992,
+    "source": "Original model · Donetsk PKF #110",
+    "license": "Project original",
+    "files": [
+      "PKF110.bbmodel",
+      "PKF110.obj",
+      "PKF110.mtl"
+    ],
+    "number": 110,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3638-kolco-vljublennye.html"
+  },
+  {
+    "id": "PKF111",
+    "name": "Закарпатское кольцо",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.0,
+      2.05,
+      0.2
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 5640,
+    "source": "Original model · Donetsk PKF #111",
+    "license": "Project original",
+    "files": [
+      "PKF111.bbmodel",
+      "PKF111.obj",
+      "PKF111.mtl"
+    ],
+    "number": 111,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3644-sadovo-parkovaja-skulptura-zakarpatskoe-kolco.html"
+  },
+  {
+    "id": "PKF112",
+    "name": "Кольцо «Море»",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.3,
+      2.1,
+      0.35
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 964,
+    "source": "Original model · Donetsk PKF #112",
+    "license": "Project original",
+    "files": [
+      "PKF112.bbmodel",
+      "PKF112.obj",
+      "PKF112.mtl"
+    ],
+    "number": 112,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3649-kolco-more.html"
+  },
+  {
+    "id": "PKF113",
+    "name": "Кольцо «Солнце»",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.3,
+      2.3,
+      0.28
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 742,
+    "source": "Original model · Donetsk PKF #113",
+    "license": "Project original",
+    "files": [
+      "PKF113.bbmodel",
+      "PKF113.obj",
+      "PKF113.mtl"
+    ],
+    "number": 113,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3654-kolco-solnce.html"
+  },
+  {
+    "id": "PKF114",
+    "name": "Кольцо «Волга»",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.2,
+      2.1,
+      0.2
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 1492,
+    "source": "Original model · Donetsk PKF #114",
+    "license": "Project original",
+    "files": [
+      "PKF114.bbmodel",
+      "PKF114.obj",
+      "PKF114.mtl"
+    ],
+    "number": 114,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3659-kolco-volga.html"
+  },
+  {
+    "id": "EuropeanRing",
+    "name": "Европейское кольцо",
+    "type": "park exhibit",
+    "dimensions_m": [
+      4.546,
+      5.0,
+      4.542
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 12286,
+    "source": "Original model · Donetsk PKF #115",
+    "license": "Project original",
+    "files": [
+      "EuropeanRing.bbmodel",
+      "EuropeanRing.obj",
+      "EuropeanRing.mtl"
+    ],
+    "number": 115,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3665-kompozicija-evropejskoe-kolco.html"
+  },
+  {
+    "id": "PKF116",
+    "name": "Карта Кольца европейских городов-кузнецов",
+    "type": "park exhibit",
+    "dimensions_m": [
+      0.9,
+      1.6,
+      0.2
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 492,
+    "source": "Original model · Donetsk PKF #116",
+    "license": "Project original",
+    "files": [
+      "PKF116.bbmodel",
+      "PKF116.obj",
+      "PKF116.mtl"
+    ],
+    "number": 116,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3587-karta-kolca-evropejskih-gorodov-kuznecov.html"
+  },
+  {
+    "id": "PKF117",
+    "name": "Кованые розы",
+    "type": "park exhibit",
+    "dimensions_m": [
+      4.0,
+      5.8,
+      4.0
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 8692,
+    "source": "Original model · Donetsk PKF #117",
+    "license": "Project original",
+    "files": [
+      "PKF117.bbmodel",
+      "PKF117.obj",
+      "PKF117.mtl"
+    ],
+    "number": 117,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3001-kompozicija-kovanye-rozy.html"
+  },
+  {
+    "id": "PKF118",
+    "name": "Арка «Любимому Городу 140 лет»",
+    "type": "park exhibit",
+    "dimensions_m": [
+      5.9,
+      4.7,
+      0.35
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 9904,
+    "source": "Original model · Donetsk PKF #118",
+    "license": "Project original",
+    "files": [
+      "PKF118.bbmodel",
+      "PKF118.obj",
+      "PKF118.mtl"
+    ],
+    "number": 118,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3672-arka-ljubimomu-gorodu-140-let.html"
+  },
+  {
+    "id": "PKF119",
+    "name": "Футбол",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.05,
+      1.7,
+      0.92
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 1290,
+    "source": "Original model · Donetsk PKF #119",
+    "license": "Project original",
+    "files": [
+      "PKF119.bbmodel",
+      "PKF119.obj",
+      "PKF119.mtl"
+    ],
+    "number": 119,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3676-sadovo-parkovaja-skulptura-futbol.html"
+  },
+  {
+    "id": "PKF120",
+    "name": "Копия Кубка УЕФА",
+    "type": "park exhibit",
+    "dimensions_m": [
+      0.7,
+      2.05,
+      0.4
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 490,
+    "source": "Original model · Donetsk PKF #120",
+    "license": "Project original",
+    "files": [
+      "PKF120.bbmodel",
+      "PKF120.obj",
+      "PKF120.mtl"
+    ],
+    "number": 120,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3681-kopija-kubka-uefa.html"
+  },
+  {
+    "id": "PKF121",
+    "name": "Парад невест",
+    "type": "park exhibit",
+    "dimensions_m": [
+      0.7,
+      2.0,
+      0.4
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 1252,
+    "source": "Original model · Donetsk PKF #121",
+    "license": "Project original",
+    "files": [
+      "PKF121.bbmodel",
+      "PKF121.obj",
+      "PKF121.mtl"
+    ],
+    "number": 121,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3696-skulptura-parad-nevest.html"
+  },
+  {
+    "id": "PKF122",
+    "name": "Скрипачка",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.43,
+      1.6,
+      0.9
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 238,
+    "source": "Original model · Donetsk PKF #122",
+    "license": "Project original",
+    "files": [
+      "PKF122.bbmodel",
+      "PKF122.obj",
+      "PKF122.mtl"
+    ],
+    "number": 122,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3705-sadovo-parkovaja-skulptura-skripachka.html"
+  },
+  {
+    "id": "PKF123",
+    "name": "Подсвечник",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.4,
+      1.8,
+      1.4
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 500,
+    "source": "Original model · Donetsk PKF #123",
+    "license": "Project original",
+    "files": [
+      "PKF123.bbmodel",
+      "PKF123.obj",
+      "PKF123.mtl"
+    ],
+    "number": 123,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3719-sadovo-parkovaja-skulptura-podsvechnik.html"
+  },
+  {
+    "id": "PKF124",
+    "name": "От Сенсена",
+    "type": "park exhibit",
+    "dimensions_m": [
+      0.95,
+      1.5,
+      0.6
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 84,
+    "source": "Original model · Donetsk PKF #124",
+    "license": "Project original",
+    "files": [
+      "PKF124.bbmodel",
+      "PKF124.obj",
+      "PKF124.mtl"
+    ],
+    "number": 124,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3732-sadovo-parkovaja-skulptura-ot-sensena.html"
+  },
+  {
+    "id": "PKF125",
+    "name": "От Николая Ляпко",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.05,
+      2.1,
+      1.05
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 400,
+    "source": "Original model · Donetsk PKF #125",
+    "license": "Project original",
+    "files": [
+      "PKF125.bbmodel",
+      "PKF125.obj",
+      "PKF125.mtl"
+    ],
+    "number": 125,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3825-skulptura-ot-nikolaja-ljapko.html"
+  },
+  {
+    "id": "PKF126",
+    "name": "100%",
+    "type": "park exhibit",
+    "dimensions_m": [
+      0.9,
+      1.7,
+      0.55
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 144,
+    "source": "Original model · Donetsk PKF #126",
+    "license": "Project original",
+    "files": [
+      "PKF126.bbmodel",
+      "PKF126.obj",
+      "PKF126.mtl"
+    ],
+    "number": 126,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3835-sadovo-parkovaja-skulptura-100.html"
+  },
+  {
+    "id": "PKF127",
+    "name": "Домик для огня",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.499,
+      2.4,
+      1.5
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 1994,
+    "source": "Original model · Donetsk PKF #127",
+    "license": "Project original",
+    "files": [
+      "PKF127.bbmodel",
+      "PKF127.obj",
+      "PKF127.mtl"
+    ],
+    "number": 127,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3840-skulptura-domik-dlja-ognja.html"
+  },
+  {
+    "id": "PKF128",
+    "name": "Соединяя сердца",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.46,
+      1.9,
+      0.4
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 1048,
+    "source": "Original model · Donetsk PKF #128",
+    "license": "Project original",
+    "files": [
+      "PKF128.bbmodel",
+      "PKF128.obj",
+      "PKF128.mtl"
+    ],
+    "number": 128,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3917-sadovo-parkovaja-skulptura-soedinjaja-serdca-ot-proekta-imena-donbassa.html"
+  },
+  {
+    "id": "PKF129",
+    "name": "Любовь и материнство",
+    "type": "park exhibit",
+    "dimensions_m": [
+      0.65,
+      2.2,
+      0.25
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 972,
+    "source": "Original model · Donetsk PKF #129",
+    "license": "Project original",
+    "files": [
+      "PKF129.bbmodel",
+      "PKF129.obj",
+      "PKF129.mtl"
+    ],
+    "number": 129,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3922-sadovo-parkovaja-skulptura-ljubov-i-materinstvo.html"
+  },
+  {
+    "id": "PKF130",
+    "name": "Казак",
+    "type": "park exhibit",
+    "dimensions_m": [
+      0.36,
+      1.6,
+      0.3
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 930,
+    "source": "Original model · Donetsk PKF #130",
+    "license": "Project original",
+    "files": [
+      "PKF130.bbmodel",
+      "PKF130.obj",
+      "PKF130.mtl"
+    ],
+    "number": 130,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3931-sadovo-parkovaja-skulptura-kazak.html"
+  },
+  {
+    "id": "PKF131",
+    "name": "Памятник Ответственности",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.4,
+      2.5,
+      0.3
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 1068,
+    "source": "Original model · Donetsk PKF #131",
+    "license": "Project original",
+    "files": [
+      "PKF131.bbmodel",
+      "PKF131.obj",
+      "PKF131.mtl"
+    ],
+    "number": 131,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3946-pamjatnik-otvetstvennosti.html"
+  },
+  {
+    "id": "PKF132",
+    "name": "Птица-банкир",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.0,
+      1.4,
+      0.6
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 300,
+    "source": "Original model · Donetsk PKF #132",
+    "license": "Project original",
+    "files": [
+      "PKF132.bbmodel",
+      "PKF132.obj",
+      "PKF132.mtl"
+    ],
+    "number": 132,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3953-ptica-bankir.html"
+  },
+  {
+    "id": "PKF133",
+    "name": "Новогодняя ёлка",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.7,
+      2.3,
+      1.7
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 560,
+    "source": "Original model · Donetsk PKF #133",
+    "license": "Project original",
+    "files": [
+      "PKF133.bbmodel",
+      "PKF133.obj",
+      "PKF133.mtl"
+    ],
+    "number": 133,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3958-kompozicija-novogodnjaja-jolka.html"
+  },
+  {
+    "id": "PKF134",
+    "name": "Арка «Донецку 150 лет»",
+    "type": "park exhibit",
+    "dimensions_m": [
+      6.6,
+      3.5,
+      0.5
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 2734,
+    "source": "Original model · Donetsk PKF #134",
+    "license": "Project original",
+    "files": [
+      "PKF134.bbmodel",
+      "PKF134.obj",
+      "PKF134.mtl"
+    ],
+    "number": 134,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3284-arka-donecku-150-let.html"
+  },
+  {
+    "id": "George",
+    "name": "Георгий Победоносец",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.5,
+      3.5,
+      1.17
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 1802,
+    "source": "Original model · Donetsk PKF #135",
+    "license": "Project original",
+    "files": [
+      "George.bbmodel",
+      "George.obj",
+      "George.mtl"
+    ],
+    "number": 135,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/2910-sadovo-parkovaja-skulptura-georgij-pobedonosec.html"
+  },
+  {
+    "id": "PKF136",
+    "name": "Букет мячей",
+    "type": "park exhibit",
+    "dimensions_m": [
+      0.87,
+      2.23,
+      0.85
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 1872,
+    "source": "Original model · Donetsk PKF #136",
+    "license": "Project original",
+    "files": [
+      "PKF136.bbmodel",
+      "PKF136.obj",
+      "PKF136.mtl"
+    ],
+    "number": 136,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3967-sadovo-parkovaja-skulptura-buket-mjachej.html"
+  },
+  {
+    "id": "PKF137",
+    "name": "Мяч-горняк",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.3,
+      2.1,
+      0.76
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 632,
+    "source": "Original model · Donetsk PKF #137",
+    "license": "Project original",
+    "files": [
+      "PKF137.bbmodel",
+      "PKF137.obj",
+      "PKF137.mtl"
+    ],
+    "number": 137,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3978-sadovo-parkovaja-skulptura-mjach-gornjak.html"
+  },
+  {
+    "id": "PKF138",
+    "name": "2010 Сварожич",
+    "type": "park exhibit",
+    "dimensions_m": [
+      0.5,
+      1.7,
+      0.5
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 632,
+    "source": "Original model · Donetsk PKF #138",
+    "license": "Project original",
+    "files": [
+      "PKF138.bbmodel",
+      "PKF138.obj",
+      "PKF138.mtl"
+    ],
+    "number": 138,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3385-sadovo-parkovaja-skulptura-2010-svarozhich.html"
+  },
+  {
+    "id": "PKF139",
+    "name": "ЕВРО-2012",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.7,
+      2.45,
+      1.7
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 1560,
+    "source": "Original model · Donetsk PKF #139",
+    "license": "Project original",
+    "files": [
+      "PKF139.bbmodel",
+      "PKF139.obj",
+      "PKF139.mtl"
+    ],
+    "number": 139,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/2913-sadovo-parkovaja-skulptura-evro-2012.html"
+  },
+  {
+    "id": "PKF140",
+    "name": "Железный Вратарь",
+    "type": "park exhibit",
+    "dimensions_m": [
+      0.6,
+      1.6,
+      0.6
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 2002,
+    "source": "Original model · Donetsk PKF #140",
+    "license": "Project original",
+    "files": [
+      "PKF140.bbmodel",
+      "PKF140.obj",
+      "PKF140.mtl"
+    ],
+    "number": 140,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3994-zheleznyj-vratar.html"
+  },
+  {
+    "id": "PKF141",
+    "name": "Евро-колесница",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.7,
+      1.5,
+      1.65
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 1592,
+    "source": "Original model · Donetsk PKF #141",
+    "license": "Project original",
+    "files": [
+      "PKF141.bbmodel",
+      "PKF141.obj",
+      "PKF141.mtl"
+    ],
+    "number": 141,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/4006-sadovo-parkovaja-skulptura-evro-kolesnica.html"
+  },
+  {
+    "id": "PKF142",
+    "name": "Бутсы",
+    "type": "park exhibit",
+    "dimensions_m": [
+      0.5,
+      1.3,
+      0.5
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 832,
+    "source": "Original model · Donetsk PKF #142",
+    "license": "Project original",
+    "files": [
+      "PKF142.bbmodel",
+      "PKF142.obj",
+      "PKF142.mtl"
+    ],
+    "number": 142,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/4015-sadovo-parkovaja-skulptura-butsy.html"
+  },
+  {
+    "id": "PKF143",
+    "name": "Дракон в воротах",
+    "type": "park exhibit",
+    "dimensions_m": [
+      2.1,
+      2.1,
+      1.2
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 1146,
+    "source": "Original model · Donetsk PKF #143",
+    "license": "Project original",
+    "files": [
+      "PKF143.bbmodel",
+      "PKF143.obj",
+      "PKF143.mtl"
+    ],
+    "number": 143,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/4021-sadovo-parkovaja-skulptura-drakon-v-vorotah.html"
+  },
+  {
+    "id": "PKF144",
+    "name": "Штанга",
+    "type": "park exhibit",
+    "dimensions_m": [
+      0.34,
+      2.5,
+      0.11
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 456,
+    "source": "Original model · Donetsk PKF #144",
+    "license": "Project original",
+    "files": [
+      "PKF144.bbmodel",
+      "PKF144.obj",
+      "PKF144.mtl"
+    ],
+    "number": 144,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/4036-sps-shtanga.html"
+  },
+  {
+    "id": "PKF145",
+    "name": "Памятник ЕВРО-2012",
+    "type": "park exhibit",
+    "dimensions_m": [
+      0.8,
+      2.0,
+      0.6
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 380,
+    "source": "Original model · Donetsk PKF #145",
+    "license": "Project original",
+    "files": [
+      "PKF145.bbmodel",
+      "PKF145.obj",
+      "PKF145.mtl"
+    ],
+    "number": 145,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/4042-sps-pamjatnik-evro-2012.html"
+  },
+  {
+    "id": "PKF146",
+    "name": "Украина-Польша. ЕВРО 2012",
+    "type": "park exhibit",
+    "dimensions_m": [
+      0.8,
+      2.55,
+      0.6
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 1178,
+    "source": "Original model · Donetsk PKF #146",
+    "license": "Project original",
+    "files": [
+      "PKF146.bbmodel",
+      "PKF146.obj",
+      "PKF146.mtl"
+    ],
+    "number": 146,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/4051-sps-ukraina-polsha-evro-2012.html"
+  },
+  {
+    "id": "PKF147",
+    "name": "Городу «Миллиона роз»",
+    "type": "park exhibit",
+    "dimensions_m": [
+      0.84,
+      2.15,
+      0.18
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 916,
+    "source": "Original model · Donetsk PKF #147",
+    "license": "Project original",
+    "files": [
+      "PKF147.bbmodel",
+      "PKF147.obj",
+      "PKF147.mtl"
+    ],
+    "number": 147,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/4060-sps-gorodu-milliona-roz.html"
+  },
+  {
+    "id": "PKF148",
+    "name": "Розы городу миллиона роз",
+    "type": "park exhibit",
+    "dimensions_m": [
+      0.84,
+      2.15,
+      0.18
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 862,
+    "source": "Original model · Donetsk PKF #148",
+    "license": "Project original",
+    "files": [
+      "PKF148.bbmodel",
+      "PKF148.obj",
+      "PKF148.mtl"
+    ],
+    "number": 148,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/1691-alleja-masterov.html"
+  },
+  {
+    "id": "PKF149",
+    "name": "Карусель",
+    "type": "park exhibit",
+    "dimensions_m": [
+      3.1,
+      4.07,
+      3.1
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 1530,
+    "source": "Original model · Donetsk PKF #149",
+    "license": "Project original",
+    "files": [
+      "PKF149.bbmodel",
+      "PKF149.obj",
+      "PKF149.mtl"
+    ],
+    "number": 149,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3246-karusel-karusel.html"
+  },
+  {
+    "id": "PKF150",
+    "name": "Кузнец-пришелец",
+    "type": "park exhibit",
+    "dimensions_m": [
+      2.4,
+      2.5,
+      2.4
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 1188,
+    "source": "Original model · Donetsk PKF #150",
+    "license": "Project original",
+    "files": [
+      "PKF150.bbmodel",
+      "PKF150.obj",
+      "PKF150.mtl"
+    ],
+    "number": 150,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3878-kompozicija-kuznec-prishelec.html"
+  },
+  {
+    "id": "PKF151",
+    "name": "Бес",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.3,
+      1.0,
+      0.5
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 472,
+    "source": "Original model · Donetsk PKF #151",
+    "license": "Project original",
+    "files": [
+      "PKF151.bbmodel",
+      "PKF151.obj",
+      "PKF151.mtl"
+    ],
+    "number": 151,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/4072-sadovo-parkovaja-skulptura-bes.html"
+  },
+  {
+    "id": "PKF152",
+    "name": "Шубин",
+    "type": "park exhibit",
+    "dimensions_m": [
+      0.8,
+      1.15,
+      0.6
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 1316,
+    "source": "Original model · Donetsk PKF #152",
+    "license": "Project original",
+    "files": [
+      "PKF152.bbmodel",
+      "PKF152.obj",
+      "PKF152.mtl"
+    ],
+    "number": 152,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3336-sadovo-parkovaja-skulptura-shubin.html"
+  },
+  {
+    "id": "PKF153",
+    "name": "Баба-Яга",
+    "type": "park exhibit",
+    "dimensions_m": [
+      2.1,
+      1.7,
+      0.75
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 532,
+    "source": "Original model · Donetsk PKF #153",
+    "license": "Project original",
+    "files": [
+      "PKF153.bbmodel",
+      "PKF153.obj",
+      "PKF153.mtl"
+    ],
+    "number": 153,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/4092-sps-baba-jaga.html"
+  },
+  {
+    "id": "PKF154",
+    "name": "Пирамида",
+    "type": "park exhibit",
+    "dimensions_m": [
+      0.7,
+      2.0,
+      0.7
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 928,
+    "source": "Original model · Donetsk PKF #154",
+    "license": "Project original",
+    "files": [
+      "PKF154.bbmodel",
+      "PKF154.obj",
+      "PKF154.mtl"
+    ],
+    "number": 154,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/4121-sps-piramida.html"
+  },
+  {
+    "id": "PKF155",
+    "name": "Водяной",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.55,
+      0.85,
+      0.75
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 490,
+    "source": "Original model · Donetsk PKF #155",
+    "license": "Project original",
+    "files": [
+      "PKF155.bbmodel",
+      "PKF155.obj",
+      "PKF155.mtl"
+    ],
+    "number": 155,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3888-sadovo-parkovaja-skulptura-vodjanoj.html"
+  },
+  {
+    "id": "PKF156",
+    "name": "Змея подколодная",
+    "type": "park exhibit",
+    "dimensions_m": [
+      0.6,
+      1.0,
+      0.4
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 228,
+    "source": "Original model · Donetsk PKF #156",
+    "license": "Project original",
+    "files": [
+      "PKF156.bbmodel",
+      "PKF156.obj",
+      "PKF156.mtl"
+    ],
+    "number": 156,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/4132-sps-zmeja-podkolodnaja.html"
+  },
+  {
+    "id": "PKF157",
+    "name": "Разбитое зеркало",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.1,
+      2.1,
+      0.35
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 270,
+    "source": "Original model · Donetsk PKF #157",
+    "license": "Project original",
+    "files": [
+      "PKF157.bbmodel",
+      "PKF157.obj",
+      "PKF157.mtl"
+    ],
+    "number": 157,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/4137-sps-razbitoe-zerkalo.html"
+  },
+  {
+    "id": "PKF158",
+    "name": "Рожденная в огне",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.44,
+      3.24,
+      0.43
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 246,
+    "source": "Original model · Donetsk PKF #158",
+    "license": "Project original",
+    "files": [
+      "PKF158.bbmodel",
+      "PKF158.obj",
+      "PKF158.mtl"
+    ],
+    "number": 158,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/4143-sps-rozhdennaja-v-ogne.html"
+  },
+  {
+    "id": "PKF159",
+    "name": "Магический крест",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.29,
+      1.97,
+      0.16
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 324,
+    "source": "Original model · Donetsk PKF #159",
+    "license": "Project original",
+    "files": [
+      "PKF159.bbmodel",
+      "PKF159.obj",
+      "PKF159.mtl"
+    ],
+    "number": 159,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/4149-sps-magicheskij-krest.html"
+  },
+  {
+    "id": "PKF160",
+    "name": "Всевидящее око",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.4,
+      2.3,
+      0.4
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 596,
+    "source": "Original model · Donetsk PKF #160",
+    "license": "Project original",
+    "files": [
+      "PKF160.bbmodel",
+      "PKF160.obj",
+      "PKF160.mtl"
+    ],
+    "number": 160,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/4155-sps-vsevidjashhee-oko.html"
+  },
+  {
+    "id": "PKF161",
+    "name": "Магический шар",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.5,
+      1.7,
+      0.5
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 844,
+    "source": "Original model · Donetsk PKF #161",
+    "license": "Project original",
+    "files": [
+      "PKF161.bbmodel",
+      "PKF161.obj",
+      "PKF161.mtl"
+    ],
+    "number": 161,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/4167-sps-magicheskij-shar.html"
+  },
+  {
+    "id": "PKF162",
+    "name": "Столб суеверий",
+    "type": "park exhibit",
+    "dimensions_m": [
+      0.45,
+      2.5,
+      0.45
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 326,
+    "source": "Original model · Donetsk PKF #162",
+    "license": "Project original",
+    "files": [
+      "PKF162.bbmodel",
+      "PKF162.obj",
+      "PKF162.mtl"
+    ],
+    "number": 162,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3288-sadovo-parkovaja-skulptura-stolb-sueverij.html"
+  },
+  {
+    "id": "Eiffel",
+    "name": "Эйфелева башня",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.22,
+      2.9,
+      1.22
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 1352,
+    "source": "Original model · Donetsk PKF #163",
+    "license": "Project original",
+    "files": [
+      "Eiffel.bbmodel",
+      "Eiffel.obj",
+      "Eiffel.mtl"
+    ],
+    "number": 163,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/4178-sadovo-parkovaja-skulptura-jejfeleva-bashnja.html"
+  },
+  {
+    "id": "Basil",
+    "name": "Собор Василия Блаженного",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.5,
+      1.9,
+      0.275
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 8156,
+    "source": "Original model · Donetsk PKF #164",
+    "license": "Project original",
+    "files": [
+      "Basil.bbmodel",
+      "Basil.obj",
+      "Basil.mtl"
+    ],
+    "number": 164,
+    "reference": "https://pkf.donbass-name.ru/english/park_history/4192-sps-sobor-vasilija-blazhennogo.html"
+  },
+  {
+    "id": "BigBen",
+    "name": "Биг-Бен",
+    "type": "park exhibit",
+    "dimensions_m": [
+      0.36,
+      1.9,
+      0.36
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 182,
+    "source": "Original model · Donetsk PKF #165",
+    "license": "Project original",
+    "files": [
+      "BigBen.bbmodel",
+      "BigBen.obj",
+      "BigBen.mtl"
+    ],
+    "number": 165,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/2917-sadovo-parkovaja-skulptura-big-ben.html"
+  },
+  {
+    "id": "Mill",
+    "name": "Млын",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.73,
+      1.8,
+      0.75
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 836,
+    "source": "Original model · Donetsk PKF #166",
+    "license": "Project original",
+    "files": [
+      "Mill.bbmodel",
+      "Mill.obj",
+      "Mill.mtl"
+    ],
+    "number": 166,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/2919-sadovo-parkovaja-skulptura-mlyn.html"
+  },
+  {
+    "id": "Pagoda",
+    "name": "Пагода",
+    "type": "park exhibit",
+    "dimensions_m": [
+      0.85,
+      1.8,
+      0.85
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 464,
+    "source": "Original model · Donetsk PKF #167",
+    "license": "Project original",
+    "files": [
+      "Pagoda.bbmodel",
+      "Pagoda.obj",
+      "Pagoda.mtl"
+    ],
+    "number": 167,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/4200-sadovo-parkovaja-skulptura-pagoda.html"
+  },
+  {
+    "id": "Pisa",
+    "name": "Пизанская башня",
+    "type": "park exhibit",
+    "dimensions_m": [
+      0.4,
+      1.75,
+      0.4
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 7458,
+    "source": "Original model · Donetsk PKF #168",
+    "license": "Project original",
+    "files": [
+      "Pisa.bbmodel",
+      "Pisa.obj",
+      "Pisa.mtl"
+    ],
+    "number": 168,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3873-sadovo-parkovaja-skulptura-pizanskaja-bashnja.html"
+  },
+  {
+    "id": "PKF169",
+    "name": "Узел на Память",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.19,
+      1.73,
+      0.77
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 2980,
+    "source": "Original model · Donetsk PKF #169",
+    "license": "Project original",
+    "files": [
+      "PKF169.bbmodel",
+      "PKF169.obj",
+      "PKF169.mtl"
+    ],
+    "number": 169,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3186-sadovo-parkovaja-skulptura-uzel-na-pamjat.html"
+  },
+  {
+    "id": "IronRoses",
+    "name": "Европейский букет",
+    "type": "park exhibit",
+    "dimensions_m": [
+      0.62,
+      1.15,
+      0.55
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 158,
+    "source": "Original model · Donetsk PKF #170",
+    "license": "Project original",
+    "files": [
+      "IronRoses.bbmodel",
+      "IronRoses.obj",
+      "IronRoses.mtl"
+    ],
+    "number": 170,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/896-evropejskij-buket.html"
+  },
+  {
+    "id": "Smith",
+    "name": "Кузнец",
+    "type": "park exhibit",
+    "dimensions_m": [
+      2.18,
+      4.48,
+      1.31
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 19304,
+    "source": "Original model · Donetsk PKF #171",
+    "license": "Project original",
+    "files": [
+      "Smith.bbmodel",
+      "Smith.obj",
+      "Smith.mtl"
+    ],
+    "number": 171,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/2070-kuznec-2.html"
+  },
+  {
+    "id": "PKF172",
+    "name": "Фашизм не пройдет!",
+    "type": "park exhibit",
+    "dimensions_m": [
+      0.52,
+      1.02,
+      0.5
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 210,
+    "source": "Original model · Donetsk PKF #172",
+    "license": "Project original",
+    "files": [
+      "PKF172.bbmodel",
+      "PKF172.obj",
+      "PKF172.mtl"
+    ],
+    "number": 172,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3210-sadovo-parkovaja-skulptura-fashizm-ne-projdet.html"
+  },
+  {
+    "id": "Arcade05",
+    "name": "Арка-беседка «Деревья»",
+    "type": "park exhibit",
+    "dimensions_m": [
+      8.4,
+      4.56,
+      4.2
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 2296,
+    "source": "Original model · Donetsk PKF #173",
+    "license": "Project original",
+    "files": [
+      "Arcade05.bbmodel",
+      "Arcade05.obj",
+      "Arcade05.mtl"
+    ],
+    "number": 173,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3212-arka-besedka-derevja.html"
+  },
+  {
+    "id": "PKF174",
+    "name": "Спаси и сохрани",
+    "type": "park exhibit",
+    "dimensions_m": [
+      2.3,
+      4.27,
+      1.45
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 4444,
+    "source": "Original model · Donetsk PKF #174",
+    "license": "Project original",
+    "files": [
+      "PKF174.bbmodel",
+      "PKF174.obj",
+      "PKF174.mtl"
+    ],
+    "number": 174,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3216-kompozicija-spasi-i-sohrani.html"
+  },
+  {
+    "id": "PKF175",
+    "name": "Медицинская слава Донбасса",
+    "type": "park exhibit",
+    "dimensions_m": [
+      0.8,
+      2.1,
+      0.65
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 504,
+    "source": "Original model · Donetsk PKF #175",
+    "license": "Project original",
+    "files": [
+      "PKF175.bbmodel",
+      "PKF175.obj",
+      "PKF175.mtl"
+    ],
+    "number": 175,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3222-sadovo-parkovaja-skulptura-medicinskaja-slava-donbassa.html"
+  },
+  {
+    "id": "PKF176",
+    "name": "Перекуем мечи на орала",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.8,
+      3.2,
+      1.35
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 636,
+    "source": "Original model · Donetsk PKF #176",
+    "license": "Project original",
+    "files": [
+      "PKF176.bbmodel",
+      "PKF176.obj",
+      "PKF176.mtl"
+    ],
+    "number": 176,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3214-kompozicija-perekuem-mechi-na-orala.html"
+  },
+  {
+    "id": "PKF177",
+    "name": "Не зло победит зло…",
+    "type": "park exhibit",
+    "dimensions_m": [
+      2.6,
+      2.6,
+      2.548
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 7424,
+    "source": "Original model · Donetsk PKF #177",
+    "license": "Project original",
+    "files": [
+      "PKF177.bbmodel",
+      "PKF177.obj",
+      "PKF177.mtl"
+    ],
+    "number": 177,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3220-kompozicija-ne-zlo-pobedit-zlo.html"
+  },
+  {
+    "id": "PKF178",
+    "name": "150",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.5,
+      4.3,
+      1.0
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 230,
+    "source": "Original model · Donetsk PKF #178",
+    "license": "Project original",
+    "files": [
+      "PKF178.bbmodel",
+      "PKF178.obj",
+      "PKF178.mtl"
+    ],
+    "number": 178,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/2925-sadovo-parkovaja-skulptura-150.html"
+  },
+  {
+    "id": "PKF179",
+    "name": "Донецкая Пальма",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.5,
+      3.6,
+      1.5
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 1420,
+    "source": "Original model · Donetsk PKF #179",
+    "license": "Project original",
+    "files": [
+      "PKF179.bbmodel",
+      "PKF179.obj",
+      "PKF179.mtl"
+    ],
+    "number": 179,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3331-sadovo-parkovaja-skulptura-doneckaja-palma.html"
+  },
+  {
+    "id": "PKF180",
+    "name": "Павильон «Донецкая наковальня»",
+    "type": "park exhibit",
+    "dimensions_m": [
+      9.0,
+      2.5,
+      3.5
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 11472,
+    "source": "Original model · Donetsk PKF #180",
+    "license": "Project original",
+    "files": [
+      "PKF180.bbmodel",
+      "PKF180.obj",
+      "PKF180.mtl"
+    ],
+    "number": 180,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3333-pavilon-doneckaja-nakovalnja.html"
+  },
+  {
+    "id": "PKF181",
+    "name": "Арка «Донецк. 155 лет»",
+    "type": "park exhibit",
+    "dimensions_m": [
+      6.79,
+      4.5,
+      0.31
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 1938,
+    "source": "Original model · Donetsk PKF #181",
+    "license": "Project original",
+    "files": [
+      "PKF181.bbmodel",
+      "PKF181.obj",
+      "PKF181.mtl"
+    ],
+    "number": 181,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/3279-arka-doneck-155-let.html"
+  },
+  {
+    "id": "PKF182",
+    "name": "Художественная композиция «80 лет Победы»",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.2,
+      2.3,
+      0.155
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 830,
+    "source": "Original model · Donetsk PKF #182",
+    "license": "Project original",
+    "files": [
+      "PKF182.bbmodel",
+      "PKF182.obj",
+      "PKF182.mtl"
+    ],
+    "number": 182,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/4233-kompozicija-80-let-pobedy.html"
+  },
+  {
+    "id": "PKF183",
+    "name": "25 лет Парку кованых фигур",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.05,
+      2.9,
+      0.8
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 414,
+    "source": "Original model · Donetsk PKF #183",
+    "license": "Project original",
+    "files": [
+      "PKF183.bbmodel",
+      "PKF183.obj",
+      "PKF183.mtl"
+    ],
+    "number": 183,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/4634-25-let-parku-kovanyh-figur.html"
+  },
+  {
+    "id": "PKF184",
+    "name": "Рука мастера",
+    "type": "park exhibit",
+    "dimensions_m": [
+      1.64,
+      1.88,
+      0.6
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 126,
+    "source": "Original model · Donetsk PKF #184",
+    "license": "Project original",
+    "files": [
+      "PKF184.bbmodel",
+      "PKF184.obj",
+      "PKF184.mtl"
+    ],
+    "number": 184,
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/4630-skulptura-ruka-mastera.html"
+  },
+  {
+    "id": "Bench",
+    "name": "Парковая скамья",
+    "type": "bench",
+    "dimensions_m": [
+      1.96,
+      0.982,
+      0.755
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 604,
+    "source": "Original · Location03",
+    "license": "Project original",
+    "files": [
+      "Bench.bbmodel",
+      "Bench.obj",
+      "Bench.mtl"
+    ]
+  },
+  {
+    "id": "Light",
+    "name": "Уличный фонарь",
+    "type": "lamp",
+    "dimensions_m": [
+      0.621,
+      4.31,
+      0.646
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 628,
+    "source": "Original · Location03",
+    "license": "Project original",
+    "files": [
+      "Light.bbmodel",
+      "Light.obj",
+      "Light.mtl"
+    ]
+  },
+  {
+    "id": "Spirea",
+    "name": "Спирея",
+    "type": "planting",
+    "dimensions_m": [
+      2.075,
+      1.08,
+      2.23
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 258,
+    "source": "Original · Location03",
+    "license": "Project original",
+    "files": [
+      "Spirea.bbmodel",
+      "Spirea.obj",
+      "Spirea.mtl"
+    ]
+  },
+  {
+    "id": "Flowerbed",
+    "name": "Клумба",
+    "type": "planting",
+    "dimensions_m": [
+      2.24,
+      0.567,
+      2.18
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 1258,
+    "source": "Original · Location03",
+    "license": "Project original",
+    "files": [
+      "Flowerbed.bbmodel",
+      "Flowerbed.obj",
+      "Flowerbed.mtl"
+    ]
+  },
+  {
+    "id": "Planter",
+    "name": "Вазон",
+    "type": "planter",
+    "dimensions_m": [
+      1.04,
+      1.033,
+      1.012
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 804,
+    "source": "Original · Location03",
+    "license": "Project original",
+    "files": [
+      "Planter.bbmodel",
+      "Planter.obj",
+      "Planter.mtl"
+    ]
+  },
+  {
+    "id": "TownHall",
+    "name": "Городская администрация",
+    "type": "architecture",
+    "dimensions_m": [
+      18.71,
+      21.503,
+      137.41
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 29562,
+    "source": "Original · Location03",
+    "license": "Project original",
+    "files": [
+      "TownHall.bbmodel",
+      "TownHall.obj",
+      "TownHall.mtl"
+    ]
+  },
+  {
+    "id": "AssemblyHall",
+    "name": "Западное крыло",
+    "type": "architecture",
+    "dimensions_m": [
+      19.21,
+      13.803,
+      34.41
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 6018,
+    "source": "Original · Location03",
+    "license": "Project original",
+    "files": [
+      "AssemblyHall.bbmodel",
+      "AssemblyHall.obj",
+      "AssemblyHall.mtl"
+    ]
+  },
+  {
+    "id": "Flats",
+    "name": "Жилой дом",
+    "type": "architecture",
+    "dimensions_m": [
+      16.18,
+      18.0,
+      100.58
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 8454,
+    "source": "Original · Location03",
+    "license": "Project original",
+    "files": [
+      "Flats.bbmodel",
+      "Flats.obj",
+      "Flats.mtl"
+    ]
+  },
+  {
+    "id": "FlatsSouth",
+    "name": "Жилой дом · юг",
+    "type": "architecture",
+    "dimensions_m": [
+      14.58,
+      20.0,
+      68.58
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 6966,
+    "source": "Original · Location03",
+    "license": "Project original",
+    "files": [
+      "FlatsSouth.bbmodel",
+      "FlatsSouth.obj",
+      "FlatsSouth.mtl"
+    ]
+  },
+  {
+    "id": "Shops",
+    "name": "Торговый ряд",
+    "type": "architecture",
+    "dimensions_m": [
+      14.58,
+      6.1,
+      94.58
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 1590,
+    "source": "Original · Location03",
+    "license": "Project original",
+    "files": [
+      "Shops.bbmodel",
+      "Shops.obj",
+      "Shops.mtl"
+    ]
+  },
+  {
+    "id": "University",
+    "name": "Университет",
+    "type": "architecture",
+    "dimensions_m": [
+      17.58,
+      23.7,
+      143.58
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 13878,
+    "source": "Original · Location03",
+    "license": "Project original",
+    "files": [
+      "University.bbmodel",
+      "University.obj",
+      "University.mtl"
+    ]
+  },
+  {
+    "id": "Lawns",
+    "name": "Газоны",
+    "type": "site",
+    "dimensions_m": [
+      240.0,
+      0.2,
+      300.0
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 12,
+    "source": "OpenStreetMap contributors · ODbL 1.0",
+    "license": "ODbL 1.0",
+    "files": [
+      "Lawns.bbmodel",
+      "Lawns.obj",
+      "Lawns.mtl"
+    ]
+  },
+  {
+    "id": "Pathways",
+    "name": "Аллеи и площади",
+    "type": "site",
+    "dimensions_m": [
+      200.628,
+      0.044,
+      239.255
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 2080,
+    "source": "OpenStreetMap contributors · ODbL 1.0",
+    "license": "ODbL 1.0",
+    "files": [
+      "Pathways.bbmodel",
+      "Pathways.obj",
+      "Pathways.mtl"
+    ]
+  },
+  {
+    "id": "Edges",
+    "name": "Бордюры и улицы",
+    "type": "site",
+    "dimensions_m": [
+      470.0,
+      0.676,
+      460.0
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 8178,
+    "source": "OpenStreetMap contributors · ODbL 1.0",
+    "license": "ODbL 1.0",
+    "files": [
+      "Edges.bbmodel",
+      "Edges.obj",
+      "Edges.mtl"
+    ]
+  },
+  {
+    "id": "IronSpray",
+    "name": "Европейский букет · цветок 2",
+    "type": "park exhibit",
+    "dimensions_m": [
+      0.62,
+      1.15,
+      0.55
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 432,
+    "source": "Original model · Donetsk PKF #170",
+    "license": "Project original",
+    "files": [
+      "IronSpray.bbmodel",
+      "IronSpray.obj",
+      "IronSpray.mtl"
+    ],
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/896-evropejskij-buket.html",
+    "partOf": 170
+  },
+  {
+    "id": "IronBloom",
+    "name": "Европейский букет · цветок 3",
+    "type": "park exhibit",
+    "dimensions_m": [
+      0.62,
+      1.15,
+      0.55
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 404,
+    "source": "Original model · Donetsk PKF #170",
+    "license": "Project original",
+    "files": [
+      "IronBloom.bbmodel",
+      "IronBloom.obj",
+      "IronBloom.mtl"
+    ],
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/896-evropejskij-buket.html",
+    "partOf": 170
+  },
+  {
+    "id": "IronTulip",
+    "name": "Европейский букет · цветок 4",
+    "type": "park exhibit",
+    "dimensions_m": [
+      0.62,
+      1.15,
+      0.55
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 550,
+    "source": "Original model · Donetsk PKF #170",
+    "license": "Project original",
+    "files": [
+      "IronTulip.bbmodel",
+      "IronTulip.obj",
+      "IronTulip.mtl"
+    ],
+    "reference": "https://pkf.donbass-name.ru/o-proekte/main/896-evropejskij-buket.html",
+    "partOf": 170
+  }
+]

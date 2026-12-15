@@ -1,0 +1,3 @@
+newmtl Alloy
+Kd 1 1 1
+map_Kd ../../../Locations/Location03/Art/Enamel.png
