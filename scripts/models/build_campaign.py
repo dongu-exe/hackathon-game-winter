@@ -459,11 +459,6 @@ def circus():
         model.cube('Entrance metal door frame', (x, 1.45, -27.35), (1.95, 2.8, .26), 'cp_frame')
         model.cube('Closed smoked glass door', (x, 1.45, -27.52), (1.65, 2.55, .08), 'cp_dark')
         model.cube('Door pull handle', (x + .55, 1.4, -27.64), (.05, .6, .05), 'cp_gold')
-    for x in (-13, 13):
-        model.cube('Circus poster frame', (x, 3.3, -23.9), (5, 5.2, .28), 'cp_gold')
-        model.cube('Circus poster blue board', (x, 3.3, -24.1), (4.65, 4.9, .06), 'cp_seat_blue')
-        text(model, 'КОСМОС', (x, 4.7, -24.18), .52, 'cp_gold')
-        text(model, 'ЦИРК', (x, 2.4, -24.18), .85, 'cp_white')
     for row in range(5):
         model.cube('Broad entrance stair', (0, .08 * (5 - row), -28.1 - row * .5),
                    (18, .16 * (5 - row), .55), 'cp_concrete')

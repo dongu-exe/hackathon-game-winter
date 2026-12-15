@@ -9,6 +9,35 @@ namespace GameHackathon.Core
         private float aim, keeper, kickTime;
         private bool kicking, blocked, wide;
         private string verdict;
+        private Transform[] keeperJoints;
+        private Quaternion[] keeperRest;
+        private float AimSpeed => Mathf.Lerp(2.75f, 3.55f, Mathf.Clamp01(save.step / 4f));
+        private float KeeperSpeed => Mathf.Lerp(3.1f, 3.8f, Mathf.Clamp01(save.step / 4f));
+
+        private void KeeperPose(float dive, float direction)
+        {
+            if (keeperJoints == null)
+            {
+                keeperJoints = new[] { player.leftArm, player.rightArm, player.leftLeg, player.rightLeg,
+                    player.leftArm.Find("ForearmL"), player.rightArm.Find("ForearmR"),
+                    player.leftLeg.Find("ShinL"), player.rightLeg.Find("ShinR") };
+                keeperRest = new Quaternion[keeperJoints.Length];
+                for (int i = 0; i < keeperJoints.Length; i++)
+                { if (keeperJoints[i] != null) { keeperRest[i] = keeperJoints[i].localRotation; } }
+            }
+            float step = Mathf.Sin(clock * KeeperSpeed * 2), guard = 1 - dive;
+            Vector3[] angles = {
+                new Vector3(-35 * guard - 80 * dive, 0, -38 - 42 * dive),
+                new Vector3(-35 * guard - 80 * dive, 0, 38 + 42 * dive),
+                new Vector3(14 * guard + step * 14 * guard, 0, -direction * dive * 24),
+                new Vector3(14 * guard - step * 14 * guard, 0, direction * dive * 35),
+                new Vector3(-58 * guard - 18 * dive, 0, 0), new Vector3(-58 * guard - 18 * dive, 0, 0),
+                new Vector3(-22 * guard - Mathf.Max(0, step) * 20 * guard, 0, 0),
+                new Vector3(-22 * guard - Mathf.Max(0, -step) * 20 * guard, 0, 0)
+            };
+            for (int i = 0; i < keeperJoints.Length; i++)
+            { if (keeperJoints[i] != null) { keeperJoints[i].localRotation = keeperRest[i] * Quaternion.Euler(angles[i]); } }
+        }
 
         private void CameraAt(Vector3 from, Vector3 to, float fov)
         {
@@ -35,8 +64,7 @@ namespace GameHackathon.Core
             ball.position = Spot;
             child.legs[1].localRotation = Quaternion.identity;
             player.transform.SetPositionAndRotation(new Vector3(52, .08f, 0), Quaternion.Euler(0,-90,0));
-            player.leftArm.localRotation = Quaternion.Euler(0,0,-40);
-            player.rightArm.localRotation = Quaternion.Euler(0,0,40);
+            KeeperPose(0, 0);
             hint = null;
         }
 
@@ -60,27 +88,34 @@ namespace GameHackathon.Core
                 prompt = "Ударить";
                 if (!pressed)
                 {
-                    aim = 4.06f * Mathf.Sin(clock * 1.85f);
-                    keeper = 1.55f * Mathf.Sin(clock * 2.4f + 1);
-                    player.transform.position = new Vector3(52, .08f, keeper);
+                    aim = 4.06f * Mathf.Sin(clock * AimSpeed);
+                    keeper = 1.9f * Mathf.Sin(clock * KeeperSpeed + 1) + .28f * Mathf.Sin(clock * 5.2f);
+                    player.transform.position = new Vector3(52, .08f + .035f * Mathf.Abs(Mathf.Sin(clock * 7)), keeper);
+                    player.transform.rotation = Quaternion.Euler(0, -90 + Mathf.Clamp(aim - keeper, -2, 2) * 4, Mathf.Sin(clock * KeeperSpeed) * 5);
+                    KeeperPose(0, 0);
                     return;
                 }
                 kicking = true;
                 kickTime = 0;
                 hint = null;
                 wide = Mathf.Abs(aim) > 3.49f;
-                blocked = !wide && Mathf.Abs(aim - keeper) <= 1.48f;
+                blocked = !wide && Mathf.Abs(aim - keeper) <= 1.65f;
             }
             kickTime += Time.deltaTime;
-            float flight = Mathf.Clamp01((kickTime - .18f)/.64f);
-            float leg = Mathf.Sin(Mathf.Clamp01(kickTime/.49f)*Mathf.PI);
+            float flight = Mathf.Clamp01((kickTime - .12f)/.44f);
+            float leg = Mathf.Sin(Mathf.Clamp01(kickTime/.36f)*Mathf.PI);
             child.legs[1].localRotation = Quaternion.Euler(leg*65, 0, 0);
             var destination = new Vector3(blocked ? 51.94f : 52.65f, 1.05f, aim);
             ball.position = Vector3.Lerp(Spot, destination, flight) + Vector3.up*(1.9f*flight*(1-flight));
             ball.Rotate(Vector3.forward, -900*Time.deltaTime, Space.World);
-            float reach = Mathf.Clamp(aim-keeper, -1, 1);
-            player.transform.position = new Vector3(52, .08f + .16f*Mathf.Sin(flight*Mathf.PI), keeper + reach * flight);
-            player.transform.rotation = Quaternion.Euler(0, -90, -reach * flight * 18);
+            float reach = Mathf.Clamp(aim - keeper, -1.35f, 1.35f);
+            float dive = Mathf.SmoothStep(0, 1, Mathf.Clamp01((kickTime - .06f) / .42f));
+            float recovery = Mathf.SmoothStep(0, 1, Mathf.Clamp01((kickTime - .88f) / .67f));
+            float stretch = dive * (1 - recovery), direction = Mathf.Sign(reach);
+            player.transform.position = new Vector3(52 - .18f * stretch,
+                .08f + .38f * Mathf.Sin(dive * Mathf.PI) * (1 - recovery), keeper + reach * dive);
+            player.transform.rotation = Quaternion.Euler(0, -90, -direction * stretch * 62);
+            KeeperPose(stretch, direction);
             if (flight < 1) { return; }
             if (verdict == null)
             {
@@ -89,9 +124,9 @@ namespace GameHackathon.Core
                 if (!blocked && !wide) { save.goals++; }
                 Checkpoint();
             }
-            float t = Mathf.Clamp01((kickTime-.82f)/.7f);
+            float t = Mathf.Clamp01((kickTime-.56f)/.7f);
             ball.position += new Vector3(blocked ? -4 : 1.55f, -.88f * t, .22f * aim) * t;
-            if (kickTime < 1.75f) { return; }
+            if (kickTime < 1.6f) { return; }
             Ready();
         }
 

@@ -108,7 +108,7 @@ namespace GameHackathon.Core
         {
             save.reward = true;
             Checkpoint();
-            ShowPrize();
+            ShowPrize(true);
         }
 
         private void Update()

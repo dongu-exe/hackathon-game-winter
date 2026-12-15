@@ -31,6 +31,18 @@ namespace GameHackathon.Editor
 
         private static IEnumerable<int> Walk()
         {
+            foreach (string cue in new[] { "keyring", "football", "mammoth", "circus-club" })
+            {
+                var owner = new GameObject("Reward audio review");
+                int index = Array.IndexOf(new[] { "keyring", "football", "mammoth", "circus-club" }, cue);
+                var clip = Resources.Load<AudioClip>("RewardSounds/" + cue);
+                Check(clip != null && clip.length > .5f, "Reward cue " + cue);
+                RewardAudio.Play(owner, index);
+                yield return 1;
+                var source = owner.GetComponent<AudioSource>();
+                Check(source != null && source.isPlaying && source.spatialBlend == 0, "Reward plays " + cue);
+                Object.Destroy(owner);
+            }
             Time.captureDeltaTime = .075f;
             Check(AdventureSave.Read() == null, "No adventure before first game");
             Object.FindAnyObjectByType<MainMenuController>().StartGame();
@@ -66,6 +78,8 @@ namespace GameHackathon.Editor
                     if (chapter == 1)
                     {
                         var entrance = Object.FindAnyObjectByType<ArenaEntrance>();
+                        Check(Vector3.Distance(player.transform.position, entrance.transform.position) <= entrance.radius,
+                            "Spawn beside arena entrance");
                         player.Teleport(entrance.transform.position, Quaternion.identity); entrance.Advance(true, 1.3f);
                     }
                     else
@@ -200,6 +214,7 @@ namespace GameHackathon.Editor
 
         private static IEnumerable<int> Penalties(Adventure game, AdventureSave state)
         {
+            var player = Object.FindAnyObjectByType<ThirdPersonPlayer>();
             for (int series = 0; series < 2; series++)
             {
                 for (int shot = 0; shot < 5; shot++)
@@ -214,8 +229,17 @@ namespace GameHackathon.Editor
                             shot == 4 ? Mathf.Abs(aim) > 3.95f : distance < .55f) { break; }
                         yield return 1;
                     }
+                    Quaternion guard = player.leftArm.localRotation;
                     Press(game);
-                    yield return 25;
+                    yield return 5;
+                    if (shot == 0)
+                    {
+                        Check(Quaternion.Angle(player.transform.rotation, Quaternion.Euler(0, -90, 0)) > 25,
+                            "Goalkeeper dives sideways");
+                        Check(Quaternion.Angle(guard, player.leftArm.localRotation) > 15,
+                            "Goalkeeper reaches for ball");
+                    }
+                    yield return 20;
                     Check(state.step == shot+1, "Shot " + state.step);
                 }
                 if (series == 0)

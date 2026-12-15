@@ -5,14 +5,12 @@ namespace GameHackathon.Core
     public sealed class MainMenuController : MonoBehaviour
     {
         public Texture2D background;
-        private Texture2D gameIcon;
         private AdventureSave saved;
         public bool SettingsOpen { get; private set; }
         private bool starting;
 
         private void Awake()
         {
-            gameIcon = Resources.Load<Texture2D>("GameIcon");
             Time.timeScale = 1f;
             AudioListener.pause = false;
             GameSettings.Load();
@@ -56,9 +54,8 @@ namespace GameHackathon.Core
             {
                 GUI.enabled = !starting;
                 ParkUI.Panel(new Rect(left - .035f*h, top - .03f*h, w + .07f*h, h * (saved == null ? .56f : .69f)));
-                if (gameIcon != null) { GUI.DrawTexture(new Rect(left, top, h*.085f, h*.085f), gameIcon, ScaleMode.ScaleToFit); }
                 var title = ParkUI.Title; title.fontSize = Mathf.RoundToInt(h*.036f);
-                GUI.Label(new Rect(left + h*.10f, top, w-h*.10f, h*.085f), "Донбасс в деталях", title);
+                GUI.Label(new Rect(left, top, w, h*.085f), "Донбасс в деталях", title);
                 top += .11f*h;
                 if (saved != null)
                 {

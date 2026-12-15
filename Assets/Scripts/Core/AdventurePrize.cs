@@ -8,8 +8,9 @@ namespace GameHackathon.Core
         private RenderTexture preview;
         private Texture2D glow;
 
-        private void ShowPrize()
+        private void ShowPrize(bool celebrate = false)
         {
+            if (celebrate) { RewardAudio.Play(gameObject, save.chapter); }
             SetControls(false);
             if (guide != null) { guide.Suppress = true; }
             clock = 0;

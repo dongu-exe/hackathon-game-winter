@@ -256,7 +256,7 @@ namespace GameHackathon.Editor
                 settings.compressionFormat = AudioCompressionFormat.Vorbis; settings.quality = .6f;
                 importer.defaultSampleSettings = settings; importer.SaveAndReimport();
             }
-            audio.outdoorVolume = .10f / 3f; audio.crowdVolume = .18f; EditorUtility.SetDirty(audio);
+            audio.outdoorVolume = .08f; audio.crowdVolume = .18f; EditorUtility.SetDirty(audio);
         }
 
         private static void CreateApartments()

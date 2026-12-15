@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: YugorskyParkMusic
   m_EditorClassIdentifier: GameHackathon.Core::GameHackathon.Core.LocationMusicSettings
   instrumental: {fileID: 8300000, guid: 2a459a0b4c1d4af59a167e21dce27cac, type: 3}
-  volume: 0.033333335
+  volume: 0.08
   loop: 1

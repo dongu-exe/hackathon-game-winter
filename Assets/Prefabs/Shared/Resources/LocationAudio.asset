@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: GameHackathon.Core::GameHackathon.Core.LocationAudioLibrary
   outdoor: {fileID: 8300000, guid: 2a459a0b4c1d4af59a167e21dce27cac, type: 3}
   crowd: {fileID: 8300000, guid: d67f58b744033adcbb25591e067c8793, type: 3}
-  outdoorVolume: 0.033333335
+  outdoorVolume: 0.08
   crowdVolume: 0.18

@@ -353,7 +353,7 @@ namespace GameHackathon.Editor
             if (id != "CircusKosmos")
             {
                 settings.instrumental = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/sounds/DonbassArena/once-more-metal.wav");
-                settings.volume = .10f / 3f; settings.loop = true;
+                settings.volume = .08f; settings.loop = true;
             }
             settings.name = id + "Music"; EditorUtility.SetDirty(settings);
             new GameObject("Location music").AddComponent<LocationMusic>().settings = settings;
@@ -417,8 +417,8 @@ namespace GameHackathon.Editor
                 false, "Для выхода со стадиона зажмите E", 3.5f);
             AddPortal(player, new Vector3(12, .15f, -190), "children-apartments", "Room3", "Квартира третьего ребёнка");
             AddPortal(player, new Vector3(-12, .15f, -190), "children-apartments", "Room2", "Квартира второго ребёнка");
-            AddArrival(player, new Vector3(0, .15f, -196), new Vector3(0, .15f, -196));
-            player.Teleport(new Vector3(0, .15f, -196), Quaternion.identity);
+            AddArrival(player, new Vector3(0, .15f, -125), new Vector3(0, .15f, -125));
+            player.Teleport(new Vector3(0, .15f, -125), Quaternion.identity);
             var mascot = GameObject.Find("Arena mascot — Ugolyok");
             if (mascot != null) { UnityEngine.Object.DestroyImmediate(mascot); }
             mascot = Actor("ugolyok", null, new Vector3(49, .15f, 6), 90); mascot.name = "Arena mascot — Ugolyok";
