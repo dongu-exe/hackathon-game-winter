@@ -109,6 +109,18 @@ namespace GameHackathon.Editor
             if (result.summary.result != BuildResult.Succeeded) { throw new Exception("Windows build failed: " + result.summary.result); }
             Debug.Log("WINDOWS_BUILD_OK: " + result.summary.totalSize);
         }
+        public static void BuildLinuxDelivery()
+        {
+            ConfigureGameIcon();
+            ValidateDelivery();
+            Directory.CreateDirectory("Builds/Linux");
+            PlayerSettings.SetScriptingBackend(NamedBuildTarget.Standalone, ScriptingImplementation.Mono2x);
+            var result = BuildPipeline.BuildPlayer(new BuildPlayerOptions {
+                scenes = EditorBuildSettings.scenes.Where(x => x.enabled).Select(x => x.path).ToArray(),
+                target = BuildTarget.StandaloneLinux64, locationPathName = "Builds/Linux/DonetskInDetails.x86_64" });
+            if (result.summary.result != BuildResult.Succeeded) { throw new Exception("Linux build failed: " + result.summary.result); }
+            Debug.Log("LINUX_BUILD_OK: " + result.summary.totalSize);
+        }
         public static void BuildAndroidDelivery()
         {
             ConfigureGameIcon();

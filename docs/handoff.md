@@ -151,7 +151,8 @@ Assets/Art/Textures/Concepts/lenin-square-winter-night.png. Это изобра�
 Четыре новых ребёнка проверены на общих и лицевых рендерах в игровом свете.
 Сходство с кадрами — стилизация, без обещания покадровой идентичности.
 Карусель содержит пять сгенерированных зимних ночных панорам, смена каждые 9 с.
-Windows x64 собирается методом BuildWindowsDelivery, Android ARM64 — BuildAndroidDelivery.
+Windows x64 собирается методом BuildWindowsDelivery, Linux x64 — BuildLinuxDelivery,
+Android ARM64 — BuildAndroidDelivery.
 Сборки находятся в игнорируемом `Builds`; в Git входят исходники и игровые ресурсы.
 Проверка управления и производительности на целевом телефоне остаётся за разработчиком.
 
