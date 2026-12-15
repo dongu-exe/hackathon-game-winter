@@ -50,8 +50,7 @@ namespace GameHackathon.Editor
             string folder = "Assets/Art/Textures/Concepts/";
             menu.slides = new[] { "lenin-square-winter-night", "menu-arena", "menu-forged-park", "menu-river", "menu-boulevard" }
                 .Select(id => AssetDatabase.LoadAssetAtPath<Texture2D>(folder + id + ".png")).ToArray();
-            menu.slides = menu.slides.Where(x => x != null).ToArray();
-            if (menu.slides.Length == 0) { throw new Exception("No menu background available"); }
+            if (menu.slides.Any(x => x == null)) { throw new Exception("All five menu backgrounds are required"); }
             menu.background = menu.slides[0]; EditorSceneManager.SaveScene(SceneManager.GetActiveScene());
             foreach (string folderToRemove in new[] { "Assets/Locations/ChildrenApartments", "Assets/Art/Models/Apartments" })
             { if (AssetDatabase.IsValidFolder(folderToRemove)) { AssetDatabase.DeleteAsset(folderToRemove); } }
@@ -64,21 +63,27 @@ namespace GameHackathon.Editor
             Debug.Log("DELIVERY_SETUP_OK: video story, four matching children, " + menu.slides.Length + " menu slides, title and icon");
         }
         public static void PrepareAndReviewDelivery() { PrepareDelivery(); AdventureReview.Run(); }
+        public static void PrepareAndReviewDeliveryVisuals() { PrepareDelivery(); ReviewDeliveryVisuals(); }
+        public static void PrepareVisualsAndBuildWindows() { PrepareDelivery(); ReviewDeliveryVisuals(); BuildWindowsDelivery(); }
         public static void ReviewDeliveryVisuals()
         {
             EditorSceneManager.OpenScene(BaseScene);
             var camera = Camera.main;
+            ShaderUtil.allowAsyncCompilation = false;
             AddPointLight(new Vector3(45.5f, 3.2f, -5.5f), new Color(1f, .85f, .64f), 12, 8, null);
             foreach (string id in new[] { "park-child", "football-child", "mammoth-child", "circus-child" })
             {
                 var actor = UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(ActorPrefabs + id + ".prefab"));
                 actor.transform.SetPositionAndRotation(new Vector3(48, .08f, -4), Quaternion.Euler(0, 90, 0));
+                actor.transform.localScale = Vector3.one * (.59f + .026f * Array.IndexOf(new[] { "park-child", "football-child", "mammoth-child", "circus-child" }, id));
                 actor.GetComponent<MascotRig>().Pose(0);
                 camera.transform.position = new Vector3(44.8f, 1.15f, -5.2f);
                 camera.transform.LookAt(new Vector3(48, .82f, -4)); camera.fieldOfView = 30;
+                CaptureCurrentView(Path.Combine(Path.GetTempPath(), "donetsk-preview-warmup.png"));
                 CaptureCurrentView("docs/previews/" + id + "-ingame.png");
-                camera.transform.position = new Vector3(46.4f, 1.14f, -4.5f);
-                camera.transform.LookAt(new Vector3(48, 1.07f, -4)); camera.fieldOfView = 22;
+                float faceY = .08f + 1.74f * actor.transform.localScale.x;
+                camera.transform.position = new Vector3(46.4f, faceY + .06f, -4.5f);
+                camera.transform.LookAt(new Vector3(48, faceY, -4)); camera.fieldOfView = 22;
                 CaptureCurrentView("docs/previews/" + id + "-face.png");
                 UnityEngine.Object.DestroyImmediate(actor);
             }
@@ -106,6 +111,7 @@ namespace GameHackathon.Editor
         }
         public static void BuildAndroidDelivery()
         {
+            ConfigureGameIcon();
             ValidateDelivery();
             Directory.CreateDirectory("Builds/Android");
             PlayerSettings.SetScriptingBackend(NamedBuildTarget.Android, ScriptingImplementation.IL2CPP);

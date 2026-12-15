@@ -52,7 +52,7 @@ def story_person(Actor, kind, variant=None):
                 for j in range(3):
                     t=j*math.pi/3;dx,dz=math.cos(t)*.05,math.sin(t)*.05
                     tube('Sweater embroidered snowflake',(x-dx,1.15-dz,-.197),(x+dx,1.15+dz,-.197),.009,'cream',None,6)
-        else:
+        elif not variant:
             for y in (.96,1.13,1.30):blob('Cardigan button',(.035,y,-.201),(.021,.021,.012),'gold',8,4)
             tube('Cardigan edge',(0,.86,-.2),(0,1.39,-.19),.013,'cream',None,8)
     if variant=='park-child':
@@ -86,17 +86,25 @@ def story_person(Actor, kind, variant=None):
         eye_scale=1.04 if child else .72
         blob('Upper eyelid',(x,1.805,-.191),(.072*eye_scale,.080*eye_scale,.028),'skin',18,8)
         blob('Eye white',(x,1.79,-.213),(.063*eye_scale,.075*eye_scale,.019),'white',20,10)
-        blob('Brown iris',(x,1.793,-.231),(.034*eye_scale,.047*eye_scale,.009),'iris',16,8)
-        blob('Dark pupil',(x,1.793,-.240),(.018*eye_scale,.031*eye_scale,.006),'black',14,8)
+        blob('Brown iris',(x,1.793,-.231),((.043 if variant else .034)*eye_scale,(.052 if variant else .047)*eye_scale,.009),'iris',16,8)
+        blob('Dark pupil',(x,1.793,-.240),((.024 if variant else .018)*eye_scale,(.036 if variant else .031)*eye_scale,.006),'black',14,8)
         blob('Eye catchlight',(x-.008,1.808,-.246),(.009*eye_scale,.012*eye_scale,.004),'white',9,5)
         tube('Expressive brow',(x-side*.054,1.883,-.195),(x+side*.045,1.873,-.189),.021,'fur' if santa or grandmother else 'hair',.015,10)
     blob('Nose bridge',(0,1.745,-.202),(.042,.068,.045),'skin',16,8)
     blob('Rounded nose',(0,1.708,-.247),(.057,.045,.052),'skin',18,9)
-    # A visible upward mouth arc and lower lip make the face readable at dialogue distance.
-    for i in range(7):
-        x=-.067+i*.0223;y=1.626+.026*(abs(x)/.067)**1.5
-        blob('Smile line',(x,y,-.207),(.016,.010,.009),'lips',8,4)
-    blob('Lower lip',(0,1.614,-.209),(.042,.011,.011),'blush',12,5)
+    if variant:
+        previous=None
+        for i in range(9):
+            x=-.065+i*.01625;y=1.626+.022*(abs(x)/.065)**1.5
+            point=(x,y,-.235)
+            if previous:tube('Continuous soft smile',previous,point,.0055,'lips',None,8)
+            previous=point
+        blob('Lower lip',(0,1.614,-.233),(.040,.008,.006),'blush',14,5)
+    else:
+        for i in range(7):
+            x=-.067+i*.0223;y=1.626+.026*(abs(x)/.067)**1.5
+            blob('Smile line',(x,y,-.207),(.016,.010,.009),'lips',8,4)
+        blob('Lower lip',(0,1.614,-.209),(.042,.011,.011),'blush',12,5)
     if santa:
         for side in (-1,1):
             blob('White temple hair',(side*.18,1.77,.018),(.09,.20,.16),'fur',18,9)

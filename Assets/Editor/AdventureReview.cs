@@ -72,10 +72,10 @@ namespace GameHackathon.Editor
                         var video = Field<UnityEngine.Video.VideoPlayer>(story, "player");
                         if (chapter == 0 && !AdventureSave.Current.openingSeen)
                         {
-                            Check(video.url.EndsWith("Ded-Moroz-3D-v3.mp4"), "Santa introduction plays first");
+                            Check(System.IO.Path.GetFileNameWithoutExtension(video.url) == "Ded-Moroz-3D-v3", "Santa introduction plays first");
                             story.SendMessage("Completed", video); yield return 1; continue;
                         }
-                        Check(video.url.EndsWith(StoryVideo.Wishes[chapter]), "Correct wish video " + chapter);
+                        Check(System.IO.Path.GetFileNameWithoutExtension(video.url) == System.IO.Path.GetFileNameWithoutExtension(StoryVideo.Wishes[chapter]), "Correct wish video " + chapter);
                         story.FinishForReview();
                     }
                     yield return 1;

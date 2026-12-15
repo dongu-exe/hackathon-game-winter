@@ -22,17 +22,23 @@ namespace GameHackathon.Core
             LocationPortal.Arrived();
             var source = gameObject.AddComponent<AudioSource>(); source.playOnAwake = false; source.volume = .8f;
             player = gameObject.AddComponent<VideoPlayer>(); player.playOnAwake = false;
-            player.audioOutputMode = VideoAudioOutputMode.AudioSource; player.SetTargetAudioSource(0, source);
-            picture = new RenderTexture(1280, 720, 0); player.renderMode = VideoRenderMode.RenderTexture; player.targetTexture = picture;
+            player.timeUpdateMode = VideoTimeUpdateMode.UnscaledGameTime;
+            player.audioOutputMode = VideoAudioOutputMode.AudioSource; player.controlledAudioTrackCount = 1;
+            player.EnableAudioTrack(0, true); player.SetTargetAudioSource(0, source);
+            picture = new RenderTexture(1280, 720, 0); picture.Create(); player.renderMode = VideoRenderMode.RenderTexture; player.targetTexture = picture;
+            player.prepareCompleted += ready => ready.Play();
             player.loopPointReached += Completed; player.errorReceived += (_, message) => error = message;
             intro = save.chapter == 0 && !save.openingSeen;
             Play(intro ? "Ded-Moroz-3D-v3.mp4" : Wishes[save.chapter]);
         }
         private void Play(string file)
         {
-            started = Time.unscaledTime; error = null;
+            started = Time.unscaledTime; error = null; player.Stop();
+#if UNITY_EDITOR_LINUX || UNITY_STANDALONE_LINUX
+            file = Path.ChangeExtension(file, ".webm");
+#endif
             player.url = Path.Combine(Application.streamingAssetsPath, "Cutscenes", file);
-            player.Play();
+            player.Prepare();
         }
         private void Completed(VideoPlayer _)
         {

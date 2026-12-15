@@ -257,6 +257,8 @@ MonoBehaviour:
   slides:
   - {fileID: 2800000, guid: a10eecacd86f726e1bdfb9ef59d6c208, type: 3}
   - {fileID: 2800000, guid: 666ac6c9ae7c7a131ac5abaee2bf091b, type: 3}
+  - {fileID: 2800000, guid: a8643ecb78e9afc138fd8dfdf2c1c047, type: 3}
+  - {fileID: 2800000, guid: 09583892a7225d59993b3ebd1065eb5a, type: 3}
   - {fileID: 2800000, guid: e424cdc325b28111bbb37aac0d62516d, type: 3}
 --- !u!4 &1195383789
 Transform:
