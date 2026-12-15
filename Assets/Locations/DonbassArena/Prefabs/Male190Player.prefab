@@ -147,7 +147,6 @@ MonoBehaviour:
   rightLeg: {fileID: 4533386555702897187}
   speed: 4
   sprintSpeed: 7
-  jumpHeight: 1.2
 --- !u!1 &3064194933670630135
 GameObject:
   m_ObjectHideFlags: 0

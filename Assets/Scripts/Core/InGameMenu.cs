@@ -14,6 +14,7 @@ namespace GameHackathon.Core
 
         private void Update()
         {
+            if (IsOpen && !SettingsOpen && GameSettings.Pressed(GameAction.Continue)) { SetOpen(false); return; }
             if (Input.GetKeyDown(KeyCode.Escape))
             { if (GameSettings.IsCapturing) { GameSettings.CancelCapture(); } else { SetOpen(!IsOpen); } }
         }
@@ -47,8 +48,8 @@ namespace GameHackathon.Core
             if (!IsOpen)
             {
                 float size = Screen.height * .075f;
-                if (ParkUI.ButtonAt(new Rect(Screen.safeArea.xMin + size * .3f,
-                    Screen.height - Screen.safeArea.yMax + size * .3f, size, size), "II")) { SetOpen(true); }
+                if (ParkUI.GearButton(new Rect(Screen.safeArea.xMin + size * .3f,
+                    Screen.height - Screen.safeArea.yMax + size * .3f, size, size))) { SetOpen(true); }
                 return;
             }
             GUI.depth = -100;

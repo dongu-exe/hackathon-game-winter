@@ -34,8 +34,8 @@ Material:
     - _SnowAmount: 0
     - _WorldTextureScale: 0
     m_Colors:
-    - _AmbientColor: {r: 0.48, g: 0.56, b: 0.72, a: 1}
+    - _AmbientColor: {r: 0.27, g: 0.3, b: 0.38, a: 1}
     - _BaseColor: {r: 0.76863, g: 0.86275, b: 0.91373, a: 1}
-    - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
+    - _EmissionColor: {r: 0.2459616, g: 0.27607998, b: 0.2923936, a: 0.32}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

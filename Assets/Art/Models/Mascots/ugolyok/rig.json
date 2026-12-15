@@ -33,6 +33,15 @@
       ]
     },
     {
+      "name": "ForearmL",
+      "parent": "ArmL",
+      "pivot": [
+        -0.46,
+        1.17,
+        -0.01
+      ]
+    },
+    {
       "name": "LegL",
       "parent": "Body",
       "pivot": [
@@ -48,6 +57,15 @@
         0.35,
         1.44,
         0
+      ]
+    },
+    {
+      "name": "ForearmR",
+      "parent": "ArmR",
+      "pivot": [
+        0.46,
+        1.17,
+        -0.01
       ]
     },
     {

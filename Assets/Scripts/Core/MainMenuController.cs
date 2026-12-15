@@ -20,6 +20,12 @@ namespace GameHackathon.Core
             Cursor.visible = true;
         }
 
+        private void Update()
+        {
+            if (!SettingsOpen && !GameSettings.IsCapturing && GameSettings.Pressed(GameAction.Continue))
+            { StartAdventure(saved ?? new AdventureSave()); }
+        }
+
         public void StartGame() => StartAdventure(new AdventureSave());
 
         private void StartAdventure(AdventureSave adventure)
@@ -48,7 +54,8 @@ namespace GameHackathon.Core
             {
                 GUI.enabled = !starting;
                 ParkUI.Panel(new Rect(left - .035f*h, top - .03f*h, w + .07f*h, h * (saved == null ? .56f : .69f)));
-                GUI.Label(new Rect(left, top, w, h*.085f), "Новогодние желания", ParkUI.Title);
+                var title = ParkUI.Title; title.fontSize = Mathf.RoundToInt(h*.036f);
+                GUI.Label(new Rect(left, top, w, h*.085f), "Донбасс в деталях", title);
                 top += .11f*h;
                 if (saved != null)
                 {

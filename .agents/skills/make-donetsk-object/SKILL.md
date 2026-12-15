@@ -26,3 +26,22 @@ Use the user's requested scope for each object. Interiors, surroundings, damage,
 For native Blockbench output, use the `free` project format and save a `.bbmodel` with valid `meta`, `elements`, texture references, `groups` and `outliner`. The helper in [scripts/bbmodel.py](scripts/bbmodel.py) provides metre-coordinate cubes, grouped hierarchy, a compact embedded color palette, Unity OBJ/MTL export and a consistency check. Blockbench's native format can change; consult the [official format notes](https://blockbench.net/wiki/docs/bbmodel/) and check the current schema if opening the file fails.
 
 Validate the file as JSON, verify that every outliner element UUID exists exactly once, check valid faces, positive dimensions and full-size bounds, and inspect a rendered preview. Do not launch Blockbench merely to recheck opening files: the user declined that step. Deliver the `.bbmodel`, Unity exports, a preview, and a short note stating scale, confirmed dimensions, important estimates, and scope.
+
+## Character and mascot references
+
+For this project's people and mascots, read `docs/research/character-style.md`
+and compare the supplied frames in `SourceAssets/references/characters/` before
+changing silhouettes. Match faces, proportions, clothing, colours and decorative
+details closely. Use sculpted faceted anatomy, readable eyes and separate limbs;
+adding polygons alone is not visual fidelity. Keep real scale and named animation
+joints. Animals need anatomical shoulders, hips, feet, muzzles, ears and appendages
+at the same visual quality as the people. Inspect full-body and face renders in
+game lighting; state any unverified reference or likeness instead of claiming an
+exact copy. Preserve the completed Forged Figures Park scene and its local assets.
+
+For large generated location assemblies in mobile Forward rendering, export spatial
+mesh chunks (the OBJ helper accepts `chunk_size`) so nearby lamps can illuminate
+individual ground areas and off-screen geometry can be culled. Keep named editable
+source groups and world coordinates unchanged. Rebuild scene colliders and check
+walkable paths after changing the export topology; do not apply this to protected
+or independently maintained locations.

@@ -63,7 +63,7 @@ namespace GameHackathon.Editor
             var settings = AssetDatabase.LoadAssetAtPath<LocationMusicSettings>(settingsPath);
             if (settings == null)
             { settings = ScriptableObject.CreateInstance<LocationMusicSettings>(); AssetDatabase.CreateAsset(settings, settingsPath); }
-            settings.instrumental = show.music.clip; settings.volume = .10f; settings.loop = true;
+            settings.instrumental = show.music.clip; settings.volume = .08f; settings.loop = true;
             show.settings = settings; EditorUtility.SetDirty(settings);
 
             show.music.loop = true; show.music.playOnAwake = false; show.music.volume = 0f;

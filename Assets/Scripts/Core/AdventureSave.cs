@@ -19,7 +19,7 @@ namespace GameHackathon.Core
 
         public static AdventureSave Current { get; private set; }
         public int chapter, step, goals, trail;
-        public bool meat, candy, reward;
+        public bool meat, candy, reward, introductionSeen;
         public Vector3 position;
         public float yaw;
         public bool checkpoint;
@@ -36,6 +36,7 @@ namespace GameHackathon.Core
                 if (save == null || (uint)save.chapter >= Scenes.Length || save.step < 0 ||
                     save.step > new[] { 5, 5, 2, 0, 4 }[save.chapter] || save.goals < 0 || save.goals > save.step ||
                     save.trail < 0 || save.trail >= 5 || (save.chapter == 4 && save.reward)) { return null; }
+                if (save.checkpoint || save.step > 0 || save.reward) { save.introductionSeen = true; }
                 return save;
             }
             catch (ArgumentException) { return null; }
@@ -52,7 +53,8 @@ namespace GameHackathon.Core
             Current = this;
             LocationPortal.Arrived();
             Write();
-            SceneManager.LoadSceneAsync(Scenes[chapter]);
+            if (chapter < 4 && !introductionSeen) { LocationPortal.Load("children-apartments", "Room" + (chapter + 1)); }
+            else { LocationPortal.Load(Scenes[chapter]); }
         }
 
         public void Next()

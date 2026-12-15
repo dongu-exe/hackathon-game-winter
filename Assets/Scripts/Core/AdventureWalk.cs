@@ -46,7 +46,7 @@ namespace GameHackathon.Core
             shop.weather = weather;
             door = shop.GetComponentInChildren<ShopDoor>();
             door.player = player;
-            door.automatic = true;
+            door.automatic = save.chapter == 0;
             previousStep = Position;
             child.transform.position = Position - player.transform.forward * 1.2f + player.transform.right * .82f;
         }

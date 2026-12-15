@@ -762,17 +762,9 @@ namespace GameHackathon.Editor
             player = UnityEngine.Object.FindAnyObjectByType<ThirdPersonPlayer>();
             for (int i = 0; i < 60; i++) { player.Move(Vector2.zero, 1f / 60f); }
             float baseline = player.transform.position.y;
-            float apex = baseline;
-            for (int i = 0; i < 150; i++)
-            {
-                player.Move(Vector2.zero, 1f / 60f, false, i == 0 || i == 15);
-                apex = Mathf.Max(apex, player.transform.position.y);
-            }
-            if (apex - baseline < 1f || apex - baseline > 1.3f
-                || Mathf.Abs(player.transform.position.y - baseline) > .1f)
-            {
-                throw new InvalidOperationException($"Jump/landing failed: height={apex - baseline}");
-            }
+            for (int i = 0; i < 150; i++) { player.Move(Vector2.zero, 1f / 60f); }
+            if (Mathf.Abs(player.transform.position.y - baseline) > .1f)
+            { throw new InvalidOperationException("Stationary player left the ground"); }
             var balls = UnityEngine.Object.FindObjectsByType<SpinDecoration>();
             if (balls.Length != 3) { throw new InvalidOperationException("Expected three rotating balls"); }
             foreach (SpinDecoration ball in balls)
@@ -786,7 +778,7 @@ namespace GameHackathon.Editor
             }
             EditorSceneManager.OpenScene(BaseScene);
             ValidateWaterBarriers();
-            Debug.Log("PLAYER_MOVEMENT_OK: walk 4m/s, sprint 7m/s, diagonal clamp, jump/landing, no air jump; three balls rotate");
+            Debug.Log("PLAYER_MOVEMENT_OK: walk 4m/s, sprint 7m/s, diagonal clamp, grounded movement without jumping; three balls rotate");
         }
 
         private static void ValidateWaterBarriers()
@@ -816,7 +808,7 @@ namespace GameHackathon.Editor
                 Physics.SyncTransforms();
                 for (int frame = 0; frame < 180; frame++)
                 {
-                    player.Move(-normal, 1f / 60f, true, frame == 30);
+                    player.Move(-normal, 1f / 60f, true);
                 }
                 Vector2 result = new Vector2(player.transform.position.x, player.transform.position.z);
                 if (Vector2.Dot(result - midpoint, normal) < .35f)

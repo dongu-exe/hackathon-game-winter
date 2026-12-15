@@ -16,16 +16,18 @@ namespace GameHackathon.Core
 
         public static void Arrived() { loading = false; PendingAnchor = null; }
 
-        protected override void Complete()
+        protected override void Complete() => Load(destinationScene, destinationAnchor);
+
+        public static void Load(string scene, string anchor = "Arrival")
         {
-            if (!Application.CanStreamedLevelBeLoaded(destinationScene))
+            if (!Application.CanStreamedLevelBeLoaded(scene))
             {
-                Debug.LogError("Location not included in build: " + destinationScene);
+                Debug.LogError("Location not included in build: " + scene);
                 return;
             }
-            PendingAnchor = destinationAnchor;
+            PendingAnchor = anchor;
             loading = true;
-            SceneManager.LoadSceneAsync(destinationScene, LoadSceneMode.Single);
+            SceneManager.LoadSceneAsync(scene, LoadSceneMode.Single);
         }
     }
 }

@@ -24,7 +24,7 @@ namespace GameHackathon.Core
         private MascotRig child;
         private Transform target;
         private string prompt, hint;
-        private bool tapped, loading;
+        private bool tapped, loading, waitingForGame;
         private float clock;
         private Vector3 Position => player.transform.position;
         private bool Walking => save.chapter == 0 || save.chapter == 2 || save.chapter == 4;
@@ -42,7 +42,7 @@ namespace GameHackathon.Core
             foreach (var interaction in FindObjectsByType<HoldInteraction>())
             {
                 if (interaction is LocationPortal) { interaction.gameObject.SetActive(false); }
-                else { interaction.enabled = false; }
+                else { interaction.enabled = interaction is InteriorDoor || interaction is ArenaEntrance; }
             }
 
             if (save.chapter == 0 && !save.checkpoint)
@@ -58,7 +58,8 @@ namespace GameHackathon.Core
                 orbit.Place();
             }
             if (save.chapter < 4) { child = Child(save.chapter, Position - player.transform.forward * 1.5f); }
-            if (!Walking)
+            waitingForGame = !Walking && save.step == 0 && !save.reward;
+            if (!Walking && !waitingForGame)
             {
                 SetControls(false);
                 weather.SetIndoors(true);
@@ -66,9 +67,9 @@ namespace GameHackathon.Core
             switch (save.chapter)
             {
                 case 0: StartTour(); break;
-                case 1: StartArena(); break;
+                case 1: if (!waitingForGame) { StartArena(); } break;
                 case 2: StartChase(); break;
-                case 3: StartCircus(); break;
+                case 3: if (!waitingForGame) { StartCircus(); } break;
                 case 4: StartFinale(); break;
             }
             if (save.reward) { ShowPrize(); }
@@ -107,30 +108,51 @@ namespace GameHackathon.Core
         {
             save.reward = true;
             Checkpoint();
-            ShowPrize();
+            ShowPrize(true);
         }
 
         private void Update()
         {
             if (loading || InGameMenu.IsOpen || save == null || AdventureSave.Current != save) { return; }
             clock += Time.deltaTime;
-            bool pressed = tapped || GameSettings.Pressed(GameAction.Interact);
+            bool pointerPressed = tapped;
+            bool pressed = pointerPressed || GameSettings.Pressed(GameAction.Interact);
+            bool hit = pointerPressed || GameSettings.Pressed(GameAction.Hit);
+            bool advance = pointerPressed || GameSettings.Pressed(GameAction.Continue);
             tapped = false;
             if (save.reward)
             {
                 AnimatePrize();
-                if (clock > .8f && pressed) { loading = true; save.Next(); }
+                if (clock > .8f && advance) { loading = true; save.Next(); }
                 return;
             }
 
             prompt = null;
+            if (waitingForGame)
+            {
+                Follow();
+                bool near = weather.IsIndoor && new Vector2(Position.x, Position.z).magnitude < (save.chapter == 3 ? 9f : 60f);
+                hint = near ? "Осмотритесь. Когда будете готовы, начните задание."
+                    : save.chapter == 3 ? "Войдите в цирк и пройдите через фойе к манежу."
+                    : "Подойдите к входу на стадион и войдите на арену.";
+                if (near)
+                {
+                    prompt = save.chapter == 3 ? "Начать представление" : "Сыграть в футбол";
+                    if (pressed)
+                    {
+                        waitingForGame = false; SetControls(false);
+                        if (save.chapter == 3) { StartCircus(); } else { StartArena(); }
+                    }
+                }
+                return;
+            }
             switch (save.chapter)
             {
                 case 0: Tour(pressed); break;
-                case 1: Penalties(pressed || GameSettings.Pressed(GameAction.Jump)); break;
+                case 1: Penalties(hit); break;
                 case 2: Chase(pressed); break;
-                case 3: Juggle(pressed || GameSettings.Pressed(GameAction.Jump)); break;
-                case 4: Finale(pressed); break;
+                case 3: Juggle(hit); break;
+                case 4: Finale(dancers != null ? advance : pressed); break;
             }
         }
 
@@ -146,8 +168,8 @@ namespace GameHackathon.Core
             GUI.Label(label, AdventureSave.Places[save.chapter], ParkUI.Title);
             if (target != null) { Compass(top); }
             if (save.chapter == 0 || save.chapter == 4) { Checklist(top); }
-            if (save.chapter == 1) { PenaltyUI(top); }
-            if (save.chapter == 3) { CircusUI(top); }
+            if (save.chapter == 1 && !waitingForGame) { PenaltyUI(top); }
+            if (save.chapter == 3 && !waitingForGame) { CircusUI(top); }
             if (hint != null)
             {
                 var rect = new Rect((Screen.width - h * .94f) * .5f, .687f*h, h * .94f, .136f*h);
@@ -159,10 +181,31 @@ namespace GameHackathon.Core
 
         private void ActionButton(string caption)
         {
-            if (!Application.isMobilePlatform) { caption += "  [" + GameSettings.KeyLabel(GameAction.Interact) + "]"; }
+            var action = save.reward || dancers != null ? GameAction.Continue
+                : !waitingForGame && !Walking ? GameAction.Hit : GameAction.Interact;
+            if (!Application.isMobilePlatform) { caption += "  [" + GameSettings.KeyLabel(action) + "]"; }
             Rect rect = ParkUI.ActionRect();
             if (!save.reward && !Walking) { rect.x = Screen.safeArea.xMax - rect.width - .035f * Screen.height; }
             if (ParkUI.ButtonAt(rect, caption, true, !save.reward && !Walking)) { tapped = true; }
+        }
+
+        private static Texture2D compassArrow;
+        private static Texture2D CompassArrow
+        {
+            get
+            {
+                if (compassArrow != null) { return compassArrow; }
+                const int width = 64, height = 96;
+                compassArrow = new Texture2D(width, height, TextureFormat.RGBA32, false) { name = "Solid compass arrow", filterMode = FilterMode.Bilinear };
+                for (int y = 0; y < height; y++)
+                for (int x = 0; x < width; x++)
+                {
+                    float dx = Mathf.Abs(x - (width-1)*.5f);
+                    bool inside = y < 48 ? dx < 10 : dx < (height-y)*.65f;
+                    compassArrow.SetPixel(x, y, inside ? ParkUI.Gold : Color.clear);
+                }
+                compassArrow.Apply(false, true); return compassArrow;
+            }
         }
 
         private void Compass(float top)
@@ -175,13 +218,7 @@ namespace GameHackathon.Core
             ParkUI.Fill(new Rect(center.x-r, top, 2*r, 2*r), ParkUI.PanelColor, r);
             var matrix = GUI.matrix;
             GUIUtility.RotateAroundPivot(angle, center);
-            ParkUI.Fill(new Rect(center.x-.07f*r, center.y-.58f*r, .14f*r, 1.21f*r), ParkUI.Gold);
-            foreach (int side in Sides)
-            {
-                GUIUtility.RotateAroundPivot(45*side, center - Vector2.up*r*.58f);
-                ParkUI.Fill(new Rect(center.x-.075f*r, center.y-.63f*r, .15f*r, .68f*r), ParkUI.Gold);
-                GUIUtility.RotateAroundPivot(-45*side, center - Vector2.up*r*.58f);
-            }
+            GUI.DrawTexture(new Rect(center.x-r*.50f, center.y-r*.72f, r, r*1.44f), CompassArrow);
             GUI.matrix = matrix;
             var distance = new Rect(center.x-r, top+2.03f*r, r*2, .82f*r);
             ParkUI.Panel(distance);
@@ -210,6 +247,7 @@ namespace GameHackathon.Core
 
         private void DressAssistant()
         {
+            if (player.transform.Find("Traveller visual") != null) { return; }
             var tint = new MaterialPropertyBlock();
             tint.SetColor("_EmissionColor", Color.black);
             tint.SetColor("_AmbientColor", new Color(.73f, .76f, .85f));

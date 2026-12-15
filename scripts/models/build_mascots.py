@@ -30,6 +30,7 @@ class Actor:
         self.parts.append(self.active)
 
     def blob(self, name, center, radii, color, sides=14, rings=6):
+        if self.ident in ("mammoth","elephant","tiger","dog"): sides=max(sides,18); rings=max(rings,8)
         if self.ident == 'ugolyok': sides = max(sides, 24); rings = max(rings, 12)
         return ellipsoid(self.model, name, center, radii, color, 3, sides, rings, .005)
 
@@ -85,6 +86,9 @@ def proboscidean(ident, mammoth):
     a.blob('Heavy ribcage', (0, y, .15), (1.0, 1.10, 1.60), fur, 18, 8)
     a.blob('Shoulder mass', (0, y + .42, -.68), (.93, 1.18 if mammoth else .9, 1.12), fur, 16, 7)
     a.blob('Rounded pelvis', (0, y, 1.1), (.88, .95, .88), fur)
+    for side in (-1,1):
+        a.blob('Anatomical shoulder blade',(side*.68,y+.10,-.77),(.35,.91,.72),fur,20,10)
+        a.blob('Anatomical hip muscle',(side*.64,y-.12,1.0),(.38,.75,.66),fur,20,10)
     if mammoth:
         for side in (-1, 1):
             for i in range(15):
@@ -152,6 +156,9 @@ def quadruped(ident, tiger):
             faces[color].extend([[x,y,x+18],[y,y+18,x+18]])
     for color, fs in faces.items():
         if fs: a.model.mesh('Anatomical torso ' + color, verts, fs, color)
+    for side in (-1,1):
+        a.blob('Defined shoulder muscle',(side*.26*scale,1.0*scale,-.64*scale),(.22*scale,.44*scale,.40*scale),'tiger' if tiger else 'black',20,10)
+        a.blob('Powerful hindquarter',(side*.24*scale,.99*scale,.71*scale),(.25*scale,.40*scale,.40*scale),'tiger' if tiger else 'black',20,10)
     a.joint('Head', (0, 1.26*scale, -.94*scale), 'Body')
     a.blob('Skull', (0, 1.35*scale, -1.15*scale), (.36*scale,.36*scale,.37*scale), 'tiger' if tiger else 'black')
     for side in (-1,1):
@@ -162,6 +169,11 @@ def quadruped(ident, tiger):
         a.blob('Ear inset', (side*.25*scale,1.65*scale,-1.13*scale),(.075*scale,.11*scale,.025*scale),'white')
         if tiger:
             for i in range(3): a.tube('Cheek stripe',(side*.31*scale,(1.24+i*.1)*scale,-1.13*scale),(side*.24*scale,(1.22+i*.1)*scale,-1.40*scale),.025*scale,'black',.012*scale,5)
+    for side in (-1,1):
+        a.tube('Upper expressive eyelid',(side*.22*scale,1.465*scale,-1.408*scale),(side*.29*scale,1.455*scale,-1.39*scale),.016*scale,'black',None,8)
+        a.blob('Eye glint',(side*.25*scale,1.44*scale,-1.441*scale),(.008*scale,.008*scale,.006*scale),'white',8,4)
+        for j in range(3):
+            a.tube('Muzzle whisker',(side*.16*scale,(1.20-j*.035)*scale,-1.61*scale),(side*(.43+j*.035)*scale,(1.24-j*.045)*scale,-1.64*scale),.0035*scale,'white',None,5)
     a.blob('Nose', (0,1.27*scale,-1.63*scale),(.07*scale,.045*scale,.055*scale),'pink' if tiger else 'black')
     for side in (-1,1):
         for front,z in ((True,-.73),(False,.82)):
@@ -251,6 +263,9 @@ def person(ident, kind):
         a.tube('Sleeve cuff',(side*.50,1.03,-.015),(side*.54,.93,-.02),.13,'white' if santa else 'gold',.13)
         a.blob('Glove or hand',(side*.55,.85,-.03),(.13,.16,.12),'white' if mole or santa else 'skin')
         if mole:
+            a.joint('Forearm'+suffix,(side*.46,1.17,-.01),'Arm'+suffix)
+            a.blob('Rounded football sleeve elbow',(side*.46,1.17,-.01),(.135,.16,.135),'orange')
+            a.tube('Mole forearm',(side*.46,1.17,-.01),(side*.55,.89,-.03),.12,'grey',.095,18)
             for i in range(3):a.tube('Mole ivory claw',(side*(.48+i*.06),.82,-.12),(side*(.48+i*.06),.73,-.16),.024,'ivory',.004,6)
         a.joint('Leg'+suffix,(side*.18,.82,0),'Body')
         a.tube('Trouser leg',(side*.18,.85,0),(side*.19,.22,.01),.14,'black' if not mole else 'white',.105)
@@ -265,7 +280,8 @@ def person(ident, kind):
 if __name__=='__main__':
     proboscidean('mammoth',True); proboscidean('elephant',False)
     quadruped('tiger',True); quadruped('dog',False)
-    person('ugolyok','mole'); person('ded-moroz','santa'); person('trainer','trainer')
-    for kind in ('girl','boy','mother','father','grandmother'):person(kind,kind)
+    person('ugolyok','mole')
+    from build_people import story_person
+    for kind in ('ded-moroz','girl','boy','mother','father','grandmother','traveller','trainer'):story_person(Actor,kind)
     (ROOT/'SourceAssets/models/mascots/catalog.json').write_text(json.dumps({'units':'metres','assets':CATALOG},ensure_ascii=False,indent=2))
-    print('Seven articulated actor models, joint manifests and Unity mesh parts exported')
+    print('Articulated actor models, joint manifests and Unity mesh parts exported')

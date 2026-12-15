@@ -4,6 +4,34 @@ namespace GameHackathon.Core
 {
     public static class ParkUI
     {
+        private static Texture2D gear;
+
+        public static bool GearButton(Rect rect)
+        {
+            if (gear == null)
+            {
+                const int size = 96;
+                gear = new Texture2D(size, size, TextureFormat.RGBA32, false) { name = "Menu gear", hideFlags = HideFlags.HideAndDontSave };
+                for (int y = 0; y < size; y++)
+                {
+                    for (int x = 0; x < size; x++)
+                    {
+                        float dx = (x + .5f - size * .5f) / (size * .5f), dy = (y + .5f - size * .5f) / (size * .5f);
+                        float radius = Mathf.Sqrt(dx * dx + dy * dy);
+                        float tooth = Mathf.Cos(Mathf.Atan2(dy, dx) * 10);
+                        float edge = tooth > .1f ? .94f : .76f;
+                        float alpha = Mathf.Clamp01((edge - radius) * 48) * Mathf.Clamp01((radius - .34f) * 48);
+                        gear.SetPixel(x, y, new Color(1, 1, 1, alpha));
+                    }
+                }
+                gear.Apply(false, true);
+            }
+            bool pressed = ButtonAt(rect, "");
+            float margin = rect.width * .19f;
+            GUI.DrawTexture(new Rect(rect.x + margin, rect.y + margin, rect.width - margin * 2, rect.height - margin * 2), gear);
+            return pressed;
+        }
+
         public static Color PanelColor => new Color(.05f, .09f, .11f, .92f);
         public static int FontSize => Mathf.RoundToInt(Screen.height * .035f);
         public static GUIStyle Button => new GUIStyle(GUI.skin.button) { fontSize = FontSize };

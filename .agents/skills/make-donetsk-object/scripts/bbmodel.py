@@ -126,7 +126,7 @@ class Model:
         path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
         return data
 
-    def export_obj(self, path):
+    def export_obj(self, path, chunk_size=None):
         """Export the same Y-up geometry as an OBJ plus simple color materials."""
         path = Path(path)
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -138,7 +138,20 @@ class Model:
                  (3, 7, 6, 2), (0, 4, 7, 3), (1, 2, 6, 5))
         lines = [f"mtllib {mtl.name}", "# Y up; 1 coordinate unit = 1 metre", "o model"]
         offset = 0
-        for element in self.elements:
+        elements = self.elements
+        def chunk(element):
+            points = list(element.get("vertices", {}).values()) or [element["from"], element["to"]]
+            return tuple(math.floor(sum(v[k] for v in points) / len(points) / chunk_size) for k in (0, 2))
+        if chunk_size:
+            if chunk_size <= 0: raise ValueError("chunk_size must be positive")
+            elements = sorted(elements, key=chunk)
+        previous_chunk = None
+        for element in elements:
+            if chunk_size:
+                current_chunk = chunk(element)
+                if current_chunk != previous_chunk:
+                    lines.append("o tile_" + "_".join(str(k).replace("-", "m") for k in current_chunk))
+                    previous_chunk = current_chunk
             origin = element.get("origin", [0,0,0])
             rx, ry, rz = (math.radians(v) for v in element.get("rotation",[0,0,0]))
             if element["type"] == "mesh":

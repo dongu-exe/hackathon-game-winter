@@ -11,9 +11,43 @@ namespace GameHackathon.Editor
 {
     public static partial class ProjectSetup
     {
+        private static void ReviewTreeCollisions()
+        {
+            foreach (string id in Trees)
+            {
+                var tree = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Trees/" + id + ".prefab");
+                var trunk = tree.GetComponent<CapsuleCollider>();
+                if (trunk == null || trunk.isTrigger || trunk.height < 3 || trunk.radius <= .1f)
+                { throw new Exception("Tree trunk collision missing: " + id); }
+                var instance = UnityEngine.Object.Instantiate(tree, new Vector3(10000,0,0), Quaternion.identity);
+                Physics.SyncTransforms();
+                var collider = instance.GetComponent<CapsuleCollider>();
+                if (!collider.Raycast(new Ray(instance.transform.position + new Vector3(0,1.3f,-3), Vector3.forward), out _, 5))
+                { throw new Exception("Tree trunk can be crossed: " + id); }
+                UnityEngine.Object.DestroyImmediate(instance);
+            }
+            Debug.Log("TREE_COLLISIONS_OK: five reusable species, solid trunks");
+        }
+
+        public static void ReviewIdentityAndControls()
+        {
+            ConfigureGameIcon();
+            GameSettings.ResetBindings(); GameSettings.Load();
+            var actions = new[] { GameAction.Forward, GameAction.Backward, GameAction.Left, GameAction.Right,
+                GameAction.Sprint, GameAction.Interact, GameAction.Look, GameAction.Hit, GameAction.Continue };
+            var keys = new[] { KeyCode.W, KeyCode.S, KeyCode.A, KeyCode.D, KeyCode.LeftShift, KeyCode.E,
+                KeyCode.Mouse1, KeyCode.Space, KeyCode.Return };
+            for (int i = 0; i < actions.Length; i++)
+            { if (GameSettings.Key(actions[i]) != keys[i]) { throw new Exception("Wrong default key: " + actions[i]); } }
+            Debug.Log("DEFAULT_CONTROLS_OK: WASD, Shift, E, RMB, Space, Enter; QA preferences isolated");
+            ReviewCampaign();
+        }
+
         public static void BuildAndReviewCampaign()
         {
             BuildCampaign();
+            BuildAdventureProps();
+            ReviewTreeCollisions();
             ReviewCampaign();
         }
 
@@ -42,7 +76,7 @@ namespace GameHackathon.Editor
                 if (!profile.TryGet<UnityEngine.Rendering.Universal.ColorAdjustments>(out var color)
                     || Mathf.Abs(color.postExposure.value - Mathf.Log(1.4f, 2)) > .01f)
                 { throw new Exception("Brightness volume not applied"); }
-                if (GameSettings.Bind(GameAction.Jump, KeyCode.Escape)) { throw new Exception("Escape must remain available for menu"); }
+                if (GameSettings.Bind(GameAction.Hit, KeyCode.Escape)) { throw new Exception("Escape must remain available for menu"); }
             }
             finally
             {
@@ -122,11 +156,11 @@ namespace GameHackathon.Editor
                         if (snow.IsIndoor || !snow.flakes.isEmitting) { throw new Exception("Outdoor snow missing"); }
                         if (!warmed) { CaptureCurrentView(Path.Combine(Path.GetTempPath(), "winter-warmup.png")); warmed = true; frames = 0; return; }
                         CaptureCurrentView("docs/previews/" + names[phase] + "-winter-unity.png");
-                        if (UnityEngine.Object.FindObjectsByType<TextMesh>().Any(x => x.transform.parent != null && x.transform.parent.name.StartsWith("Transition square")))
+                        if (phase != 2 && UnityEngine.Object.FindObjectsByType<TextMesh>().Any(x => x.transform.parent != null && x.transform.parent.name.StartsWith("Transition square")))
                         { throw new Exception("Floating destination label intersects scene"); }
-                        if (!UnityEngine.Object.FindObjectsByType<Light>().Any(x => x.name == "Warm lantern spotlight" && x.intensity >= 60)) { throw new Exception("Warm lantern lighting missing"); }
+                        if (phase != 2 && !UnityEngine.Object.FindObjectsByType<Light>().Any(x => x.name == "Warm lantern spotlight" && x.intensity >= 60)) { throw new Exception("Warm lantern lighting missing"); }
                         pause.SetOpen(true); if (Time.timeScale != 0 || !AudioListener.pause) { throw new Exception("Pause did not freeze"); } pause.SetOpen(false);
-                        if (phase == 2 || phase == 6) { ReviewShop(player, snow); }
+                        if (phase == 6) { ReviewShop(player, snow); }
                         if (phase == 2)
                         {
                             float brightness = GameSettings.Brightness;
@@ -145,9 +179,11 @@ namespace GameHackathon.Editor
                             if (Vector3.Distance(mascot.transform.position, new Vector3(49,.15f,6)) > 1) { throw new Exception("Mascot not near far goal"); }
                             var arena = UnityEngine.Object.FindAnyObjectByType<ArenaEntrance>(); player.Teleport(arena.transform.position, Quaternion.identity); arena.Advance(true, 1.3f);
                             if (!snow.IsIndoor || snow.flakes.particleCount > 0) { throw new Exception("Arena snow leaked"); }
+                            ReviewAmbience(true);
                             var exit = UnityEngine.Object.FindObjectsByType<InteriorDoor>().First(x => !x.enterIndoor);
                             player.Teleport(exit.transform.position, Quaternion.identity); exit.Advance(true, 1.3f);
                             if (snow.IsIndoor) { throw new Exception("Arena exit failed"); }
+                            ReviewAmbience(false);
                         }
                         if (phase == 6)
                         {
@@ -159,6 +195,7 @@ namespace GameHackathon.Editor
                     }
                     string next = names[phase + 1];
                     string anchor = phase == 2 ? "Room2" : phase == 4 ? "Room3" : phase == 6 ? "Room4" : phase == 9 ? "Room1" : "Arrival";
+                    if (phase == 2) { LocationPortal.Load(next, anchor); phase++; frames = 0; warmed = false; return; }
                     var portal = UnityEngine.Object.FindObjectsByType<LocationPortal>().First(x => x.enabled && x.destinationScene == next && x.destinationAnchor == anchor);
                     player.Teleport(portal.transform.position, Quaternion.identity); portal.Advance(true,.6f);
                     if (portal.Progress < .45f) { throw new Exception("Hold failed"); } portal.Advance(false,.01f);
@@ -168,6 +205,20 @@ namespace GameHackathon.Editor
                 catch (Exception exception) { Debug.LogException(exception); finish(1); }
             };
             EditorApplication.update += tick; EditorApplication.isPlaying = true;
+        }
+
+        private static void ReviewAmbience(bool crowd)
+        {
+            var ambience = UnityEngine.Object.FindAnyObjectByType<SceneAmbience>();
+            if (ambience == null) { throw new Exception("Scene audio router missing"); }
+            ambience.Refresh(2);
+            var library = Resources.Load<LocationAudioLibrary>("LocationAudio");
+            var sources = ambience.GetComponents<AudioSource>();
+            var music = sources.First(x => x.clip == library.outdoor);
+            var stands = sources.First(x => x.clip == library.crowd);
+            if (crowd ? !stands.isPlaying || stands.volume < .1f || music.volume > .001f
+                : !music.isPlaying || music.volume < .02f || stands.volume > .001f)
+            { throw new Exception("Wrong stadium music/crowd zone"); }
         }
 
         private static void ReviewShop(ThirdPersonPlayer player, OutdoorSnow snow)

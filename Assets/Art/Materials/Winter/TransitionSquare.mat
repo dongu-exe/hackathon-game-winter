@@ -30,8 +30,11 @@ Material:
     m_Ints: []
     m_Floats:
     - _Cull: 0
+    - _GroundSnow: 0
+    - _SnowAmount: 0
+    - _WorldTextureScale: 0
     m_Colors:
-    - _AmbientColor: {r: 0.18, g: 0.22, b: 0.32, a: 1}
+    - _AmbientColor: {r: 0.27, g: 0.3, b: 0.38, a: 1}
     - _BaseColor: {r: 0.14, g: 0.42, b: 0.55, a: 1}
     - _EmissionColor: {r: 0.07, g: 0.32, b: 0.45, a: 1}
   m_BuildTextureStacks: []

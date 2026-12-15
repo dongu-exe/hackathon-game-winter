@@ -100,6 +100,7 @@ Material:
     - _GlossMapScale: 0
     - _Glossiness: 0
     - _GlossyReflections: 0
+    - _GroundSnow: 0
     - _Metallic: 0
     - _OcclusionStrength: 1
     - _Parallax: 0.005
@@ -110,15 +111,17 @@ Material:
     - _ScreenSpaceReflectionsContributeTransparent: 1
     - _Smoothness: 0.15
     - _SmoothnessTextureChannel: 0
+    - _SnowAmount: 0
     - _SpecularHighlights: 1
     - _SrcBlend: 1
     - _SrcBlendAlpha: 1
     - _Surface: 0
     - _WorkflowMode: 1
+    - _WorldTextureScale: 0
     - _XRMotionVectorsPass: 1
     - _ZWrite: 1
     m_Colors:
-    - _AmbientColor: {r: 0.48, g: 0.56, b: 0.72, a: 1}
+    - _AmbientColor: {r: 0.27, g: 0.3, b: 0.38, a: 1}
     - _BaseColor: {r: 0.51765, g: 0.56863, b: 0.56863, a: 1}
     - _Color: {r: 0.51765, g: 0.56863, b: 0.56863, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}

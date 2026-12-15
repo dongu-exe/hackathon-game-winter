@@ -19,7 +19,7 @@ namespace GameHackathon.Editor
             if (actors.Length == 0)
             {
                 actors = new[] { "mammoth", "elephant", "tiger", "dog", "trainer", "ugolyok",
-                    "ded-moroz", "girl", "boy", "mother", "father", "grandmother" };
+                    "ded-moroz", "girl", "boy", "mother", "father", "grandmother", "traveller" };
             }
             foreach (string id in actors)
             {
@@ -64,12 +64,13 @@ namespace GameHackathon.Editor
 
         private static void ConvertActorMaterials(GameObject root)
         {
+            string actor = root.GetComponent<MascotRig>()?.actorId ?? root.name;
             foreach (var renderer in root.GetComponentsInChildren<Renderer>())
             {
                 var mats = renderer.sharedMaterials;
                 for (int i = 0; i < mats.Length; i++)
                 {
-                    var source = mats[i]; string path = "Assets/Art/Materials/Winter/Actor_" + root.name + "_" + source.name + ".mat";
+                    var source = mats[i]; string path = "Assets/Art/Materials/Winter/Actor_" + actor + "_" + source.name + ".mat";
                     var material = AssetDatabase.LoadAssetAtPath<Material>(path);
                     if (material == null)
                     {
@@ -78,6 +79,8 @@ namespace GameHackathon.Editor
                         material.SetColor("_AmbientColor", new Color(.52f, .54f, .6f));
                         AssetDatabase.CreateAsset(material, path);
                     }
+                    material.SetColor("_BaseColor", source.HasProperty("_BaseColor") ? source.GetColor("_BaseColor") : source.color);
+                    EditorUtility.SetDirty(material);
                     mats[i] = material;
                 }
                 renderer.sharedMaterials = mats;
