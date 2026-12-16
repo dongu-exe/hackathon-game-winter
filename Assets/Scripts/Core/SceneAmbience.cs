@@ -45,8 +45,8 @@ namespace GameHackathon.Core
                 activity = Loop(Resources.Load<AudioClip>(index == 1
                     ? "WalkMusic/arena-penalties" : "WalkMusic/mammoth-trail"));
             }
-            outdoors = Loop(theme.instrumental);
-            outdoors.loop = theme.loop;
+            outdoors = Loop(library.outdoor != null ? library.outdoor : theme.instrumental);
+            outdoors.loop = library.outdoor != null || theme.loop;
             stands = Loop(library.crowd);
             finale = Loop(Resources.Load<AudioClip>("FinaleMusic/yolochka-instrumental"));
             Refresh(0);
@@ -56,7 +56,7 @@ namespace GameHackathon.Core
         {
             var source = gameObject.AddComponent<AudioSource>();
             source.playOnAwake = false; source.loop = true; source.spatialBlend = 0;
-            source.clip = clip; source.volume = 0; return source;
+            source.clip = clip; source.volume = 0; source.ignoreListenerPause = true; return source;
         }
 
         public void Refresh(float deltaTime)
@@ -67,7 +67,8 @@ namespace GameHackathon.Core
             bool insideCircus = circus != null && weather != null && weather.IsIndoor;
             bool activityPlaying = activity && activity.clip && adventure && adventure.ActivityMusic
                 && (arena ? insideArena : weather == null || !weather.IsIndoor);
-            float walkVolume = insideCircus || dancing || activityPlaying ? 0 : theme.volume * (insideArena ? .58f : 1f);
+            float outsideVolume = library.outdoor != null ? library.outdoorVolume : theme.volume;
+            float walkVolume = insideCircus || dancing || activityPlaying || insideArena ? 0 : outsideVolume;
             Fade(outdoors, walkVolume, deltaTime);
             if (activity) { Fade(activity, activityPlaying ? theme.volume * (arena ? .81f : .91f) : 0, deltaTime); }
             Fade(stands, insideArena ? library.crowdVolume : 0, deltaTime);
@@ -78,11 +79,9 @@ namespace GameHackathon.Core
 
         private static void Fade(AudioSource source, float volume, float deltaTime)
         {
-            source.volume = deltaTime <= 0 ? volume : Mathf.MoveTowards(source.volume, volume, deltaTime * .15f);
-            if (source.volume > .001f && !source.isPlaying && source.clip != null) { source.Play(); }
-            else if (source.volume <= .001f && source.isPlaying) { source.Pause(); }
+            MusicFade.Drive(source, volume, deltaTime);
         }
 
-        private void Update() { Refresh(Time.deltaTime); }
+        private void Update() { Refresh(Time.unscaledDeltaTime); }
     }
 }

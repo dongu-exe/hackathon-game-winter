@@ -25,6 +25,12 @@ Shader "GameHackathon/Stadium Beam"
                 float _BeamLength, _BeamRadius, _Density;
             CBUFFER_END
             struct Varyings { float4 positionCS : SV_POSITION; float3 positionWS : TEXCOORD0; };
+            float BeamSample(float3 p)
+            {
+                float coneRadius = max(.01, _BeamRadius * p.z / _BeamLength);
+                float edge = 1 - smoothstep(.35, 1, length(p.xy) / coneRadius);
+                return edge * step(0, p.z) * step(p.z, _BeamLength) * rsqrt(1 + p.z * p.z * .0004);
+            }
             Varyings vert(float4 positionOS : POSITION)
             {
                 Varyings output;
@@ -51,17 +57,25 @@ Shader "GameHackathon/Stadium Beam"
                 float root = sqrt(discriminant);
                 float start = max(0, -b - root);
                 float end = min(-b + root, distance(camera, surface));
-                float stepLength = max(0, end - start) / 24;
+                if (end <= start) { return 0; }
                 float3 originOS = TransformWorldToObject(camera);
                 float3 directionOS = mul((float3x3)unity_WorldToObject, direction);
+                #if defined(SHADER_API_MOBILE)
+                if (_BeamLength <= 30)
+                {
+                    float shortStep = (end - start) / 12;
+                    float shortDensity = 0;
+                    [unroll] for (int j = 0; j < 12; j++)
+                    { shortDensity += BeamSample(originOS + directionOS * (start + (j + .5) * shortStep)); }
+                    return half4(_BeamColor.rgb * (1 - exp(-shortDensity * shortStep * _Density)), 0);
+                }
+                #endif
+                float stepLength = (end - start) / 24;
                 float density = 0;
                 [unroll] for (int i = 0; i < 24; i++)
                 {
                     float3 p = originOS + directionOS * (start + (i + .5) * stepLength);
-                    float coneRadius = max(.01, _BeamRadius * p.z / _BeamLength);
-                    float edge = 1 - smoothstep(.35, 1, length(p.xy) / coneRadius);
-                    float inside = step(0, p.z) * step(p.z, _BeamLength);
-                    density += edge * inside * rsqrt(1 + p.z * p.z * .0004);
+                    density += BeamSample(p);
                 }
                 float glow = 1 - exp(-density * stepLength * _Density);
                 return half4(_BeamColor.rgb * glow, 0);

@@ -5,9 +5,19 @@ namespace GameHackathon.Core
     public sealed class ThirdPersonCamera : MonoBehaviour
     {
         public Transform target;
-        public float distance = 5f;
+        public const float WalkingDistance = 3.38f;
+        public float distance = WalkingDistance;
         public float yaw;
         public float pitch = 14f;
+
+        private void Awake()
+        {
+            distance = WalkingDistance;
+            var camera = GetComponent<Camera>();
+            camera.fieldOfView = 61f;
+            camera.nearClipPlane = .07f;
+            if (gameObject.scene.name == "forged-figures-park") { camera.farClipPlane = Mathf.Max(camera.farClipPlane, 800f); }
+        }
 
         private void OnDisable()
         {
@@ -47,7 +57,7 @@ namespace GameHackathon.Core
             Vector3 direction = rotation * Vector3.back;
             float cameraDistance = distance;
 
-            if (Physics.SphereCast(focus, .18f, direction, out RaycastHit hit, distance,
+            if (Physics.SphereCast(focus, .28f, direction, out RaycastHit hit, distance,
                 ~(1 << 2), QueryTriggerInteraction.Ignore))
             {
                 cameraDistance = Mathf.Max(.35f, hit.distance - .1f);

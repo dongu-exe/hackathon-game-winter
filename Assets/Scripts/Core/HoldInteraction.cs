@@ -108,14 +108,7 @@ namespace GameHackathon.Core
             float size = ParkUI.FontSize;
             ParkUI.Panel(new Rect(action.x - size, action.y - size * 2.4f, action.width + size * 2, action.height + size * 3));
             GUI.Label(new Rect(action.x, action.y - size * 2.2f, action.width, size * 2), ActionTitle, ParkUI.Body);
-            if (mobile) { ParkUI.DrawButton(action, "", true, pointerHeld); }
-            else { ParkUI.ButtonAt(action, ""); }
-            GUI.color = new Color(.22f, .52f, .58f, .8f);
-            GUI.DrawTexture(new Rect(action.x + 3, action.y + 3, (action.width - 6) * Progress, action.height - 6), Texture2D.whiteTexture);
-            GUI.color = Color.white;
-            var label = ParkUI.Title;
-            if (mobile) { label.normal.textColor = ParkUI.PanelColor; }
-            GUI.Label(action, mobile ? "Нажмите и держите" : "Зажмите  [" + GameSettings.KeyLabel(GameAction.Interact) + "]", label);
+            ParkUI.HoldButton(action, mobile ? "Нажмите и держите" : "Зажмите  [" + GameSettings.KeyLabel(GameAction.Interact) + "]", Progress, pointerHeld || Progress > 0);
             if (!mobile) { pointerHeld = Input.GetMouseButton(0) && action.Contains(ParkUI.GuiPoint(Input.mousePosition)); }
         }
 

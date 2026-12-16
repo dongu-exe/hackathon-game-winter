@@ -130,8 +130,7 @@ namespace GameHackathon.Core
                 else { ball.position = next; }
             }
             kickTime = nextTime;
-            float leg = Mathf.Sin(Mathf.Clamp01(kickTime / .36f) * Mathf.PI);
-            child.legs[1].localRotation = Quaternion.Euler(leg * 65, 0, 0);
+            child.PoseKick(kickTime);
             if (blocked || kickTime > FlightEnd)
             {
                 float poseTime = blocked ? Mathf.Max(savedAt, kickTime - .075f) : kickTime;
@@ -181,8 +180,8 @@ namespace GameHackathon.Core
         }
 
         private const float CircusDuration = 20f;
-        private float Pass => Mathf.Lerp(1.8f, 1.05f, Mathf.Clamp01(elapsed / CircusDuration));
-        private float ZoneRadius => Mathf.Lerp(.18f, .12f, Mathf.Clamp01(elapsed / CircusDuration));
+        private float Pass => Mathf.Lerp(1.9f, 1.2f, Mathf.Clamp01(elapsed / CircusDuration));
+        private float ZoneRadius => Mathf.Lerp(.16f, .11f, Mathf.Clamp01(elapsed / CircusDuration));
         private readonly Transform[] clubs = new Transform[3];
         private readonly Transform[] hands = new Transform[2], elbows = new Transform[2];
         private readonly Quaternion[] missedRotation = new Quaternion[3];
@@ -287,23 +286,16 @@ namespace GameHackathon.Core
             }
             if (pressed)
             {
-                if (Mathf.Abs(Cursor - Zone) > ZoneRadius) { Miss(); return; }
+                float tolerance = Mathf.Min(.08f, Time.deltaTime) / Pass;
+                if (cursorPhase < targetPhase - ZoneRadius || cursorPhase > targetPhase + ZoneRadius + tolerance) { Miss(); return; }
                 caught = true; catchTime = elapsed; pass++;
-                float previous = zone;
-                zone = .175f + Mathf.Repeat(pass * .618034f, 1) * .65f;
-                if (Mathf.Abs(zone - previous) < .22f) { zone = previous < .5f ? .8f : .2f; }
-                int leg = Mathf.FloorToInt(cursorPhase);
-                targetPhase = leg + (leg % 2 == 0 ? zone : 1-zone);
-                while (targetPhase <= cursorPhase + .45f / Pass + ZoneRadius)
-                {
-                    leg++;
-                    targetPhase = leg + (leg % 2 == 0 ? zone : 1-zone);
-                }
+                Vector2 next = CircusTiming.Next(cursorPhase, zone, Pass, ZoneRadius, pass);
+                zone = next.x; targetPhase = next.y;
             }
             cursorPhase += Time.deltaTime / Pass;
             elapsed += Time.deltaTime;
             if (elapsed >= CircusDuration) { Win(); return; }
-            if (cursorPhase > targetPhase + ZoneRadius) { Miss(); return; }
+            if (cursorPhase > targetPhase + ZoneRadius + Mathf.Min(.08f, Time.deltaTime) / Pass) { Miss(); return; }
             if (elapsed-catchTime > .18f) { caught = false; }
             prompt = "Поймать";
             AnimateClubs();

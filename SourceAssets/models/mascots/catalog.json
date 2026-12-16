@@ -282,14 +282,14 @@
       "dimensionsMetres": [
         1.031,
         1.9,
-        0.8
+        0.916
       ],
       "pivot": [
         0,
         0,
         0
       ],
-      "triangles": 14808,
+      "triangles": 15496,
       "heightMetres": 1.9,
       "source": "Original generated mesh; reference notes in docs/research/mascots.md",
       "license": "CC0-1.0 geometry; Ugolyok character identity belongs to FC Shakhtar",

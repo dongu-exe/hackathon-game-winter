@@ -151,7 +151,7 @@ namespace GameHackathon.Editor
                 var state = AdventureSave.Current;
                 Check(game && player && state.chapter == chapter, "Arrival " + scene);
                 var walkAudio = Field<AudioSource>(Object.FindAnyObjectByType<SceneAmbience>(), "outdoors");
-                Check(walkAudio.clip && walkAudio.clip.name == scene && walkAudio.loop && walkAudio.isPlaying, "Location theme " + scene);
+                Check(walkAudio.clip && walkAudio.clip.name == "once-more-metal" && walkAudio.loop && walkAudio.isPlaying, "Restored outdoor music " + scene);
                 var weather = Object.FindAnyObjectByType<OutdoorSnow>();
                 Check(weather.flakes.emission.rateOverTime.constant >= 240 && weather.flakes.isPlaying, "Active snowfall");
                 if (chapter > 0)
@@ -197,15 +197,25 @@ namespace GameHackathon.Editor
                         while (SceneTransition.IsRunning) { yield return 1; }
                         Check(!Field<bool>(game, "waitingForGame"), "Circus game starts on entry");
                         var waltz = Object.FindAnyObjectByType<CircusShow>().music;
-                        Check(waltz.clip && waltz.clip.name == "circus-lanterns" && Mathf.Approximately(waltz.pitch, 1f),
-                            "Circus waltz at original tempo");
+                        Check(waltz.clip && waltz.clip.name == "super-circus-kevin-macleod" && Mathf.Approximately(waltz.pitch, 1f),
+                            "Brass circus march at original tempo");
                         Check(Array.TrueForAll(Object.FindObjectsByType<InteriorDoor>(), x => x.enterIndoor), "No circus exit interaction");
                         var fountain = Object.FindAnyObjectByType<FountainMotion>();
                         fountain.Animate(0); float height = fountain.jets[0].localScale.y; fountain.Animate(1);
                         Check(Mathf.Abs(height - fountain.jets[0].localScale.y) > .1f, "Circus fountains animated");
                     }
                     while (SceneTransition.IsRunning) { yield return 1; }
-                    yield return 3; if (chapter == 1) { Press(game); } yield return 3;
+                    yield return 3;
+                    if (chapter == 1)
+                    {
+                        game.AdvanceGameStart(true, .6f);
+                        Check(Field<bool>(game, "waitingForGame") && game.GameStartProgress > .4f, "Football needs holding");
+                        game.AdvanceGameStart(false, .1f);
+                        Check(game.GameStartProgress == 0, "Football release resets holding");
+                        game.AdvanceGameStart(true, 1.3f);
+                        Check(!Field<bool>(game, "waitingForGame"), "Football starts after holding");
+                    }
+                    yield return 3;
                 }
                 Check(player.transform.Find("Traveller visual") != null, "Detailed traveller " + scene);
                 Check(player.enabled == (chapter != 1 && chapter != 3), "Movement");
@@ -583,6 +593,10 @@ namespace GameHackathon.Editor
                 yield return 70;
                 Press(game); yield return 2;
                 float initialRadius = Property<float>(game, "ZoneRadius"), initialPeriod = Property<float>(game, "Pass");
+                var show = Object.FindAnyObjectByType<CircusShow>();
+                var music = Field<AudioSource>(show, "performance");
+                Check(music.clip && music.clip.name == "circus-tent" && game.CircusMusicPlaying, "Circus performance soundtrack");
+                float initialPitch = music.pitch;
                 int hits = 0;
                 float queuedAt = -1;
                 Time.captureDeltaTime = .05f;
@@ -596,7 +610,10 @@ namespace GameHackathon.Editor
                         queuedAt = -1;
                         int pass = Field<int>(game, "pass"); float zone = Property<float>(game, "Zone");
                         Press(game); yield return 1;
-                        Check(Field<int>(game, "pass") == pass+1 && Mathf.Abs(Property<float>(game, "Zone") - zone) >= .2f, "Immediate next zone");
+                        float radius = Property<float>(game, "ZoneRadius"), period = Property<float>(game, "Pass");
+                        float phase = Field<float>(game, "cursorPhase"), target = Field<float>(game, "targetPhase");
+                        Check(Field<int>(game, "pass") == pass+1 && Mathf.Abs(Property<float>(game, "Zone") - zone) >= .1f
+                            && target - phase - radius >= .35f / period, "Reachable immediate next zone");
                         hits++;
                     }
                     else { yield return 1; }
@@ -604,6 +621,11 @@ namespace GameHackathon.Editor
                 Check(Field<float>(game, "elapsed") >= 20 && hits > 5, "Survived twenty seconds");
                 Check(Property<float>(game, "ZoneRadius") < initialRadius*.7f && Property<float>(game, "Pass") < initialPeriod*.7f,
                     "Target shrinks and pointer accelerates");
+                Check(music.pitch > initialPitch * 1.4f, "Circus music accelerates with pointer");
+                float beforeFade = music.volume;
+                yield return 30;
+                Check(!game.CircusMusicPlaying && music.volume < beforeFade && show.music.volume > 0,
+                    "Circus performance fades back to march after finish");
             }
             finally { Time.captureDeltaTime = previousDelta; }
         }

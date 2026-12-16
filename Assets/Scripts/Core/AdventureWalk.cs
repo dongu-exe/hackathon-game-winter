@@ -167,7 +167,7 @@ namespace GameHackathon.Core
         private void StartChase()
         {
             orbit.pitch = 21;
-            orbit.distance = 6.2f;
+            orbit.distance = ThirdPersonCamera.WalkingDistance;
             orbit.Place();
             OpenShop(new Vector3(52f, .04f, -51.2f));
             stone = new MaterialPropertyBlock();

@@ -32,5 +32,12 @@ namespace GameHackathon.Core
             float size = safe.height * .105f;
             return new Rect(safe.x + safe.height * .025f, safe.y + safe.height * .022f, size, size);
         }
+
+        public static Rect Location(Rect safe)
+        {
+            float h = safe.height, left = Pause(safe).xMax + h * .02f;
+            float width = Mathf.Min(h * .47f, safe.center.x - h * .085f - left);
+            return new Rect(left, safe.y + h * .022f, Mathf.Max(h * .15f, width), h * .09f);
+        }
     }
 }
