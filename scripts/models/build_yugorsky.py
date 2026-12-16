@@ -10,6 +10,25 @@ GOLD, ICE, METAL = 'cp_light_gold', 'cp_light_ice', 'cp_metal'
 SIDES = (-1, 1)
 
 
+def park_lamps():
+    # Heights of the paved amphitheatre forecourt and the skate slab above the snow.
+    lights = [(x,0,24.3) for x in (-62,12,23,36,49,62)]
+    lights += [(x,.15,24.3) for x in (-49,-38,-27,-18)]
+    lights += [(x,.19,-39) for x in (32,47,62)]
+    lights += [(-60.9,0,-12),(-61.2,0,-25),(-64.5,0,-36),(-65,0,45),(-55,.15,33),
+               (31.4,0,-12),(31.4,0,6),(56,0,-11),(56,0,6),(26,0,46.6),(46,0,46.6)]
+    return [dict(x=x,y=y,z=z) for x,y,z in lights]
+
+
+# Circumscribed crown radii measured from the five tree meshes, before instance scaling.
+CROWNS = dict(birch=3.18, maple=4.16, oak=5.84, pine=4.84, spruce=3.51)
+
+
+def clear_of_lamps(x, z, tree, lamps):
+    radius = CROWNS[tree['assetId']] * tree['scale'] + 1.05
+    return all(math.hypot(x-lamp['x'], z-lamp['z']) >= radius for lamp in lamps)
+
+
 def build(m):
     boxes = []
     trees = []
@@ -139,13 +158,7 @@ def build(m):
                 and math.hypot(t['x']+11.2,t['z']-28.8) > 6.5]
     skyline(m)
     data = ROOT / 'SourceAssets/models/Details/yugorsky-layout.json'
-    # Heights of the paved amphitheatre forecourt and the skate slab above the snow.
-    lights = [(x,0,24.3) for x in (-62,12,23,36,49,62)]
-    lights += [(x,.15,24.3) for x in (-49,-38,-27,-18)]
-    lights += [(x,.19,-39) for x in (32,47,62)]
-    lights += [(-60.9,0,-12),(-61.2,0,-25),(-64.5,0,-36),(-65,0,45),(-55,.15,33),
-               (31.4,0,-12),(31.4,0,6),(56,0,-11),(56,0,6),(26,0,46.6),(46,0,46.6)]
-    lamps = [dict(x=x,y=y,z=z) for x,y,z in lights]
+    lamps = park_lamps()
     data.write_text(json.dumps(dict(trees=trees, boxes=boxes, lamps=lamps),indent=2),encoding='utf8')
 
 def tower(m,x,z,solid):
@@ -327,9 +340,14 @@ def planting(trees):
         return (heights[i,j]*(1-max(u,v)) + heights[i+1,j+1]*min(u,v)
                 + heights[i+1,j]*max(0,u-v) + heights[i,j+1]*max(0,v-u))
 
-    occupied = json.loads((base/'layout.json').read_text(encoding='utf8'))['trees']
+    layout = json.loads((base/'layout.json').read_text(encoding='utf8'))
+    occupied = layout['trees']
+    lamps = layout['lamps'] + park_lamps()
     rng = random.Random(484)
     def plant(x,z):
+        # Keep the south approach to the shop clear of low spruce branches.
+        if x == 38 and z == -57:
+            z = -52
         x,z = round(x + rng.uniform(-.45,.45),2),round(z + rng.uniform(-.5,.5),2)
         if 19<x<25 and -29<z<-6 or 26<x<60 and -19<z<-15: return
         if abs(x-29)<2.5 and -43<z<23 or -61<x<-21 and -26<z<3: return
@@ -338,14 +356,13 @@ def planting(trees):
         trees.append(dict(assetId=rng.choice(('birch','birch','maple','pine','spruce')),
                           x=x,y=round(ground(x,z)-.06,3),z=z,yaw=rng.randint(0,359),scale=round(rng.uniform(.64,.99),2)))
     for side in SIDES:
-        for x in (6.6,12.5,19,25,32,38):
-            for z in (-78,-73,-68,-64):
-                if x>7 or z>-68:
-                    plant(x*side,z)
+        for x in (9.6,12.5,19,25,32,38):
+            for z in (-79,-74,-69,-57):
+                plant(x*side, -53 if x == 25 and z == -57 else z)
         for z in (-50,-44,-39,-35):
-            plant(side*6.92,z)
+            plant(side*10.4,z)
         for z in (12,18,24,30,34,43,50,56):
-            plant(side*7.1,z)
+            plant(side*10.6,z)
         for z in range(-48,27,6):
             plant(side*65,z)
     for x in (-62,-57,-51,-45,-40,-35,-30,-24):
@@ -354,6 +371,7 @@ def planting(trees):
     for x in (21,25,30,35):
         for z in range(-24,25,6):
             plant(x,z)
+    trees[:] = [t for t in trees if clear_of_lamps(t['x'], t['z'], t, lamps)]
 
 
 def skyline(m):
@@ -406,7 +424,7 @@ def path_margin(paths,x,z):
     return min(distance(x,z,a,b)-width/2 for width,points in paths for a,b in zip(points,points[1:]))
 
 
-def link_gardens(m, trees):
+def link_gardens(m, trees, lamps):
     from geometry import ribbon
     paths = garden_paths()
     arc = paths[1][1]
@@ -457,10 +475,11 @@ def link_gardens(m, trees):
     for group in m.outliner:
         group['children'] = [uid for uid in group['children'] if uid not in omitted]
 
+    lamps = lamps + park_lamps()
     occupied = [(t['x']*.8,t['z']*.8) for t in trees]
     for i,tree in enumerate(trees):
         x,z = occupied[i]
-        if clearing(x,z,1.35):
+        if clearing(x,z,1.35) or not clear_of_lamps(x,z,tree,lamps):
             # Keep each displaced tree on the nearest free verge away from attractions.
             for radius in range(2,34,2):
                 found = False
@@ -468,6 +487,7 @@ def link_gardens(m, trees):
                     a = j*math.pi/12
                     u,v = round(x+radius*math.cos(a),2),round(z+radius*math.sin(a),2)
                     if abs(u)<9 or abs(u)>69 or abs(v)>74 or clearing(u,v,1.6): continue
+                    if not clear_of_lamps(u,v,tree,lamps): continue
                     if -61<u<-21 and -34<v<59 or 23<u<42 and 24<v<43: continue
                     if 35<u<57 and -16<v<17 or 27<u<69 and 49<v<71: continue
                     if -40<v<-14 and u<23 or -61<v<-42 and 34<u<69: continue

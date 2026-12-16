@@ -133,6 +133,22 @@ for asset in json.loads((MODELS / "mascots/catalog.json").read_text())["assets"]
         seen.add(joint["name"])
         assert (folder / "parts" / (joint["name"] + ".obj")).exists()
     print(asset["id"], triangles, "triangles; articulated hierarchy valid")
+def check_park_lamps():
+    garden = json.loads((MODELS / "YugorskyPark/layout.json").read_bytes())
+    details = json.loads((MODELS / "Details/yugorsky-layout.json").read_bytes())
+    radii = {}
+    for model in (MODELS / "trees").glob("*.obj"):
+        radii[model.stem] = max(math.hypot(float(v[1]), float(v[3]))
+                                for line in model.read_text().splitlines() if line.startswith("v ")
+                                for v in [line.split()])
+    for tree in garden["trees"] + details["trees"]:
+        radius = radii[tree["assetId"]] * tree["scale"]
+        for lamp in garden["lamps"] + details["lamps"]:
+            d = math.hypot(tree["x"] - lamp["x"], tree["z"] - lamp["z"])
+            assert d >= radius + 1, (tree, lamp, "lamp under tree crown")
+
+
+check_park_lamps()
 for folder in ("YugorskyPark", "CircusKosmos", "CentralPark"):
     for path in (MODELS / folder).glob("*.bbmodel"):
         model, triangles = validate(path)

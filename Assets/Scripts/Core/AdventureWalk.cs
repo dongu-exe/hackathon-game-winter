@@ -127,6 +127,11 @@ namespace GameHackathon.Core
         private float FleeSpeed => 11 + 2 * save.trail;
         private int waypoint;
         private MascotRig mammoth;
+        private readonly List<(Renderer mesh, int slot, Color color)> calfMaterials = new();
+        private MaterialPropertyBlock stone;
+        private AudioSource calfVoice;
+        private AudioClip footfall, trumpet;
+        private float waking, nextStep;
         private const float SearchDelay = 20f;
         private float trailDistance, viewing, searchTime;
         private readonly List<GameObject> prints = new List<GameObject>();
@@ -151,20 +156,57 @@ namespace GameHackathon.Core
             return pos;
         }
 
+        private void StoneColor(Renderer mesh, int slot, Color color, float life)
+        {
+            if (life >= 1) { mesh.SetPropertyBlock(null, slot); return; }
+            float grey = Mathf.Lerp(.34f, .78f, color.grayscale);
+            stone.SetColor("_BaseColor", Color.Lerp(new Color(grey, grey, grey), color, life));
+            mesh.SetPropertyBlock(stone, slot);
+        }
+
         private void StartChase()
         {
             orbit.pitch = 21;
             orbit.distance = 6.2f;
             orbit.Place();
             OpenShop(new Vector3(52f, .04f, -51.2f));
-            foreach (var actor in FindObjectsByType<MascotRig>())
+            stone = new MaterialPropertyBlock();
+            var herd = FindObjectsByType<MascotRig>();
+            foreach (var actor in herd)
             {
                 if (actor.actorId != "mammoth") { continue; }
+                actor.enabled = false;
+                actor.SetWalking(false);
                 if (!mammoth || actor.transform.localScale.x < mammoth.transform.localScale.x) { mammoth = actor; }
             }
+            foreach (var actor in herd)
+            {
+                if (actor.actorId != "mammoth" || (actor == mammoth && save.step > 0)) { continue; }
+                foreach (var mesh in actor.GetComponentsInChildren<MeshRenderer>())
+                {
+                    var materials = mesh.sharedMaterials;
+                    for (int i = 0; i < materials.Length; i++)
+                    {
+                        if (!materials[i] || !materials[i].HasProperty("_BaseColor")) { continue; }
+                        Color color = materials[i].GetColor("_BaseColor");
+                        StoneColor(mesh, i, color, 0);
+                        if (actor == mammoth) { calfMaterials.Add((mesh, i, color)); }
+                    }
+                }
+            }
+            calfVoice = mammoth.gameObject.AddComponent<AudioSource>();
+            calfVoice.playOnAwake = false;
+            calfVoice.spatialBlend = 1;
+            calfVoice.dopplerLevel = 0;
+            calfVoice.rolloffMode = AudioRolloffMode.Linear;
+            calfVoice.minDistance = 8;
+            calfVoice.maxDistance = 41;
+            footfall = RewardAudio.Load("calf-step");
+            trumpet = RewardAudio.Load("calf-startle");
             mammoth.GetComponent<Collider>().enabled = false;
             mammoth.transform.position = Ground(Stop(save.trail));
             if (save.step == 0) { return; }
+            mammoth.enabled = true;
             searchTime = save.chaseSeconds;
             var route = Trails[save.trail];
             waypoint = save.hasTrailPosition ? Mathf.Clamp(save.nextTurn, 0, route.Length - 1) : route.Length - 1;
@@ -256,6 +298,8 @@ namespace GameHackathon.Core
 
         private void NextTrail()
         {
+            if (trumpet) { calfVoice.PlayOneShot(trumpet, .51f); }
+            nextStep = 0;
             save.trail = (save.trail + 1) % Trails.Length;
             waypoint = 0;
             running = true;
@@ -288,11 +332,23 @@ namespace GameHackathon.Core
             {
                 target = animal;
                 hint = "Алиса хочет рассмотреть маленького мамонта. Подойдите к нему.";
-                if (Vector3.Distance(Position, animal.position) > 4f) { return; }
+                if (waking == 0)
+                {
+                    if (Vector3.Distance(Position, animal.position) > 4f) { return; }
+                    PlayEffect("calf-wake");
+                }
+                target = null;
+                hint = "Мамонтёнок ожил!";
+                waking = Mathf.Min(1, waking + Time.deltaTime / .95f);
+                float life = Mathf.SmoothStep(0, 1, waking);
+                foreach (var part in calfMaterials) { StoneColor(part.mesh, part.slot, part.color, life); }
+                mammoth.enabled = waking > .3f;
+                mammoth.gesture = Mathf.Sin(life * Mathf.PI);
+                if (waking < 1) { return; }
+                mammoth.gesture = 0;
+                calfMaterials.Clear();
                 save.step = 1;
                 NextTrail();
-                target = null;
-                hint = null;
                 Checkpoint();
                 return;
             }
@@ -303,6 +359,15 @@ namespace GameHackathon.Core
                 {
                     NextTrail();
                     Checkpoint();
+                }
+            }
+            if (running && footfall)
+            {
+                nextStep -= Time.deltaTime;
+                if (nextStep <= 0)
+                {
+                    calfVoice.PlayOneShot(footfall, .48f);
+                    nextStep += 1 / mammoth.strideSpeed;
                 }
             }
             float distance = FleeSpeed * Time.deltaTime;
@@ -334,6 +399,7 @@ namespace GameHackathon.Core
             hint = searching ? null : stocked ? "Отнесите мясо мамонтёнку, а конфеты Алисе."
                 : save.meat ? "Мамонтёнок остановился. Купите конфеты для Алисы."
                 : "Мамонтёнок снова убежит, если подойти. Купите в лавке мясо и конфеты.";
+            if (waking > 0 && searchTime < 1.65f) { hint = "Мамонтёнок ожил!"; }
             if (!stocked)
             {
                 if (!shop.Inside) { return; }

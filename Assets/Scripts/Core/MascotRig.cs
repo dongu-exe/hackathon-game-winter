@@ -46,7 +46,7 @@ namespace GameHackathon.Core
             float travel = Vector3.Distance(transform.position, previousPosition);
             gait = Mathf.MoveTowards(gait, walking || (travel > Time.deltaTime * .15f && travel < 2) ? 1 : 0, Time.deltaTime * 5);
             previousPosition = transform.position;
-            if (cycle != null && cycle.Step(Time.deltaTime)) { return; }
+            if (cycle != null && (cycle.Step(Time.deltaTime) || gesture == 0)) { return; }
             Pose(clock);
         }
         public void SetWalking(bool enabled) { walking = enabled; }
@@ -85,7 +85,7 @@ namespace GameHackathon.Core
             for (int i = 0; i < shins.Length; i++)
             { shins[i].localRotation = shinRest[i] * Quaternion.Euler(Mathf.Max(0, Mathf.Sin(phase + i * Mathf.PI)) * 34 * blend, 0, 0); }
             for (int i = 0; i < trunk.Length; i++)
-            { trunk[i].localRotation = trunkRest[i] * Quaternion.Euler(Mathf.Sin(elapsed * .6f + i * .5f) * 4, Mathf.Sin(elapsed * .5f + i) * 3, 0); }
+            { trunk[i].localRotation = trunkRest[i] * Quaternion.Euler(Mathf.Sin(elapsed * .6f + i * .5f) * 4 + gesture * 14, Mathf.Sin(elapsed * .5f + i) * 3, 0); }
             for (int i = 0; i < ears.Length; i++)
             { ears[i].localRotation = earRest[i] * Quaternion.Euler(0, Mathf.Sin(elapsed * .8f) * 5 + Mathf.Pow(Mathf.Max(0, Mathf.Sin(elapsed * 2.3f + i)), 12) * 8, 0); }
             for (int i = 0; i < arms.Length; i++)

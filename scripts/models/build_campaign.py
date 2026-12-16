@@ -336,12 +336,26 @@ def yugorsky():
             cylinder(model, 'Cafe table', (x, .05, z), (x, .73, z), .08, 'cp_metal', 6)
             cylinder(model, 'Round table top', (x, .73, z), (x, .82, z), .8, 'cp_wood', 8)
     model.group('Fan-shaped amphitheatre')
+    def sector(name, inside, outside, start, end, bottom, top, material):
+        corners = [(inside,start), (outside,start), (outside,end), (inside,end)]
+        points = [(-48 + r*math.cos(a), y, 46 + r*math.sin(a))
+                  for y in (bottom,top) for r,a in corners]
+        model.mesh(name, points, [[0,1,2,3], [7,6,5,4], [0,4,5,1],
+                                  [1,5,6,2], [2,6,7,3], [3,7,4,0]], material)
+
     for row in range(7):
-        radius = 8 + row * 1.8
+        r, top = 8 + row*1.8, .54 + row*.32
         for i in range(25):
-            a = math.radians(15 + i * 6)
-            model.cube('Amphitheatre timber tier', (-48 + radius * math.cos(a), .26 + row * .20,
-                       46 + radius * math.sin(a)), (1.75, .32, 1.3), 'cp_wood', rotation_y=90 - math.degrees(a))
+            a, b = math.radians(12+i*6), math.radians(18+i*6)
+            if i in (6,18):
+                for step in (0,1):
+                    edge = r + .9*step
+                    sector('Aisle stair', edge, edge+.9, a, b, -.06, top-.16*(1-step), 'cp_concrete')
+                continue
+            sector('Raked concrete stand', r, r+1.8, a, b, -.06, top-.10, 'cp_concrete')
+            for j in range(3):
+                edge = r-.04+j*.26
+                sector('Timber seat slat', edge, edge+.245, a+.001, b-.001, top-.10, top, 'cp_wood')
     cylinder(model, 'Low stage', (-48, .05, 46), (-48, .24, 46), 7.5, 'cp_wood', 32)
     data['waterBodies'].append(fountain(model, 41, 42, 8))
     model.group('Children playground, swings and climbing pyramid')
@@ -427,7 +441,8 @@ def yugorsky():
                           (.65, .35, .65), 'cp_wood_worn', int(abs(xx)), 6, 3, 0)
     data['trees'] = [p for p in data['trees'] if not (-48 < p['x'] < 1 and -43 < p['z'] < -15)]
     from build_yugorsky import link_gardens
-    link_gardens(model, data['trees'])
+    roadside_furniture('YugorskyPark', data)
+    link_gardens(model, data['trees'], data['lamps'])
     export(model, 'YugorskyPark', 'yugorsky_park')
     save_layout('YugorskyPark', data)
 
@@ -589,7 +604,8 @@ def save_layout(folder, data):
     for body in data.get('waterBodies',[]):
         body['outline'] = [[x * factor,z * factor] for x,z in body['outline']]
         body['boundary'] = [{'x':x,'y':z} for x,z in body['outline']]
-    roadside_furniture(folder, data)
+    if not data['lamps']:
+        roadside_furniture(folder, data)
     source = ROOT / 'SourceAssets/models' / folder / 'layout.json'
     source.write_text(json.dumps(data, ensure_ascii=False, indent=2))
     shutil.copy2(source, ROOT / 'Assets/Art/Models' / folder / 'layout.json')
@@ -690,6 +706,136 @@ def add_palace(model):
     text(model,'ДОНБАСС ПАЛАС',(-89.7,27,-7),.65,'cp_gold',-90)
 
 
+def square_monument(model):
+    """Fixed bronze figure, 7.5 m from the soles to the cap. The plaza is south (-Z)."""
+    model.group('Lenin monument, granite pedestal and pylon')
+    bronze, dark = 'cp_bronze', 'cp_dark'
+
+    def point(x, y, z):
+        return x, y, 57+z
+
+    def oval(name, centre, radii, material=bronze):
+        ellipsoid(model, name, point(*centre), radii, material, 3, 12, 6, 0)
+
+    def edge(name, start, end, radius, tip=None, material=bronze):
+        cylinder(model, name, point(*start), point(*end), radius, material, 8, tip)
+
+    def loft(name, rings, material=bronze):
+        # Closed horizontal sections in counterclockwise order in the XZ plan.
+        n = len(rings[0])
+        last = n*(len(rings)-1)
+        faces = [list(range(n)), list(reversed(range(last, last+n)))]
+        for row in range(len(rings)-1):
+            for i in range(n):
+                a, b = row*n+i, row*n+(i+1)%n
+                faces.append([a, a+n, b+n, b])
+        model.mesh(name, [point(*v) for ring in rings for v in ring], faces, material)
+
+    def profile(name, rows, material=bronze, sides=16):
+        angles = [i*math.tau/sides for i in range(sides)]
+        loft(name, [[(x+rx*math.sin(a), y, z-rz*math.cos(a)) for a in angles]
+                    for y,x,z,rx,rz in rows], material)
+
+    def block(y, w, front, back, cut):
+        return [(-w+cut,y,front), (w-cut,y,front), (w,y,front+cut), (w,y,back-cut),
+                (w-cut,y,back), (-w+cut,y,back), (-w,y,back-cut), (-w,y,front+cut)]
+
+    # The stone narrows towards the figure. Recessed horizontal joints separate the courses.
+    for i in range(3):
+        h = .32*i
+        w = 5.85-i*.55
+        loft('Granite apron', [block(h,w,-4.7+i*.48,4.7-i*.48,.18),
+                               block(h+.32,w,-4.7+i*.48,4.7-i*.48,.18)], 'cp_metal')
+    def slab(y, inset=0):
+        k = (6-y)/5.04
+        return block(y, 1.65+1.15*k-inset, -1.08-1.42*k+inset, 1.1+2.25*k-inset, .12)
+    loft('Recessed black joints', [slab(.94,.06),slab(6,.06)], dark)
+    for i in range(3):
+        h = .96+i*1.68
+        loft('Sloping polished granite', [slab(h),slab(h+1.66),slab(h+1.68,.03)], 'cp_metal')
+    loft('Cast bronze footplate', [block(6,1.48,-1,1,.28),block(6.09,1.42,-.96,.97,.26)])
+
+    for side in (-1, 1):
+        x, z = side*.59, side*.24
+        profile('Shoe sole', [(6.08,x,z-.16,.32,.61),(6.16,x,z-.16,.34,.64)], dark)
+        profile('Sculpted shoe', [(6.14,x,z-.16,.34,.64),(6.26,x,z-.16,.33,.61),
+                                  (6.34,x,z-.08,.31,.52),(6.55,x,z+.04,.29,.34)])
+        profile('Trouser leg', [(6.28,x,z+.07,.38,.38),(6.49,x,z+.06,.4,.405),
+                (6.63,x,z+.1,.355,.36),(7.13,x,z+.08,.38,.39),
+                (7.94,x*.93,z-.08,.39,.45),(8.2,x*.9,z-.03,.41,.42),
+                (8.97,x*.81,z*.6,.465,.52),(9.83,x*.7,.02,.5,.5)])
+        edge('Pressed crease', (x,6.51,z-.34),(x*.93,7.94,z-.53),.026,.047)
+        edge('Trouser break', (x-.26,6.43,z-.235),(x+.25,6.57,z-.26),.052,.012)
+    profile('Buttoned suit', [(9.24,0,-.07,1,.61),(9.63,0,-.03,.96,.63),
+            (10.13,0,0,.84,.59),(10.91,0,-.04,.89,.64),(11.58,0,-.05,1.01,.67),
+            (11.98,0,0,1.04,.57),(12.21,0,0,.57,.45)])
+    # Open, windblown coat with fluted tails and a rolled edge on either side.
+    coat = []
+    for y,rx,rz,z,gap,depth in [(7.64,1.42,1.26,.57,1.11,.12),(8.56,1.31,1.04,.38,.99,.1),
+            (9.75,1.13,.91,.16,.78,.06),(10.34,1,.815,.08,.56,.035),
+            (11.42,1.15,.84,0,.35,.04),(11.97,1.13,.73,0,.38,.015),(12.2,.65,.56,0,.36,0)]:
+        row = []
+        for j in range(25):
+            a = gap+(math.tau-2*gap)*j/24
+            fold = depth*math.cos(10*a)
+            row.append(((rx+fold)*math.sin(a), y+max(0,9.6-y)*.48*math.cos(a), z-(rz+fold)*math.cos(a)))
+        row += [(x*.85,h,d*.84+.035) for x,h,d in reversed(row)]
+        coat.append(row)
+    # A U-shaped section needs individual quads on its top and hem.
+    for i in range(24):
+        loft('Overcoat pleat', [[r[i],r[i+1],r[-2-i],r[-1-i]] for r in coat])
+    for side in (-1,1):
+        def at(x,y,z):
+            return side*x,y,z
+        profile('Overcoat lapel', [(y,side*x,z,w,d) for y,x,z,w,d in [
+            (10.38,.29,-.74,.024,.04),(11.17,.43,-.755,.185,.092),
+            (11.75,.565,-.71,.29,.11),(11.84,.5,-.74,.16,.085),
+            (11.92,.56,-.68,.24,.10),(12.19,.345,-.4,.15,.13)]], sides=6)
+        edge('Lapel fold', at(.28,10.43,-.777),at(.78,11.76,-.77),.022,.05)
+        edge('Shirt collar', at(.32,12.16,-.46),at(.07,11.77,-.735),.114,.045)
+        edge('Pocket welt',at(.88,10.21,-.44),at(.68,10.06,-.66),.054)
+        # One hand hangs by the thigh, the other rests behind the hip.
+        dz = .42 if side > 0 else -.26
+        profile('Tailored sleeve', [(y,side*x,z,w,d) for y,x,z,w,d in [
+            (9.48,1.21,dz,.29,.35),(9.57,1.22,dz,.30,.355),
+            (10.33,1.29,dz*.64,.30,.34),(10.54,1.24,dz*.5,.34,.38),
+            (10.69,1.26,dz*.45,.315,.36),(11.61,1.1,.035,.373,.415),
+            (11.95,1.03,0,.32,.34),(12.12,.95,0,.17,.23)]], sides=12)
+        oval('Wrist and palm', at(1.2,9.34,dz-.04),(.195,.31,.241))
+        for i in range(4):
+            edge('Fingers',at(1.23,9.23,dz-.205+i*.1),at(1.15,8.94+abs(i-1)*.056,dz-.22+i*.099),.066,.051)
+        edge('Thumb',at(1.08,9.41,dz-.18),at(1.06,9.16,dz-.27),.093,.053)
+        edge('Sleeve crease', at(1.51,10.31,dz*.6),at(1.46,10.54,dz*.5-.24),.036,.068)
+    edge('Tie', (0,11.8,-.729),(0,11.09,-.706),.067,.105,dark)
+    oval('Knot',(0,11.8,-.742),(.102,.12,.064))
+    for i in range(4):
+        oval('Suit button',(.086,9.79+i*.3,-.67),(.055,.058,.056))
+    profile('Neck',[(11.95,0,0,.39,.39),(12.6,0,-.07,.3,.34)])
+    profile('Jaw, cheekbones and forehead',[(12.27,0,-.25,.17,.215),(12.38,0,-.21,.31,.32),
+            (12.57,0,-.16,.374,.4),(12.79,0,-.16,.414,.435),(12.94,0,-.14,.41,.437),
+            (13.19,0,-.12,.385,.417),(13.32,0,-.1,.22,.29)])
+    for side in (-1,1):
+        oval('Ear',(.405*side,12.69,-.076),(.079,.143,.092))
+        oval('Recessed eye',(.165*side,12.817,-.548),(.084,.029,.031),'cp_metal')
+        edge('Upper lid',(.075*side,12.846,-.585),(.253*side,12.838,-.515),.023,.014)
+        edge('Lower lid',(.08*side,12.796,-.579),(.25*side,12.797,-.522),.019,.011)
+        edge('Brow',(.034*side,12.9,-.596),(.296*side,12.898,-.492),.056,.035)
+        edge('Moustache',(.005*side,12.58,-.59),(.2*side,12.526,-.519),.059,.024)
+        edge('Cheek plane',(.283*side,12.762,-.433),(.13*side,12.638,-.515),.043,.014)
+    edge('Nose bridge',(0,12.89,-.573),(0,12.666,-.68),.044,.078)
+    oval('Nose',(0,12.662,-.626),(.096,.057,.091))
+    edge('Lower lip',(-.117,12.482,-.542),(.117,12.482,-.542),.029)
+    profile('Pointed beard', [(12.191,0,-.42,.067,.067),(12.32,0,-.39,.19,.175),(12.45,0,-.414,.2,.125)])
+    profile('Flat cap',[(13.028,0,-.105,.438,.48),(13.105,0,-.105,.452,.495),
+            (13.21,0,-.142,.548,.587),(13.335,0,-.149,.505,.542),
+            (13.465,0,-.102,.213,.285),(13.5,0,-.1,.061,.061)])
+    profile('Curved cap peak', [(13.065,0,-.606,.401,.264),
+            (13.103,0,-.603,.469,.314),(13.146,0,-.534,.459,.299)])
+    edge('Cap welt',(-.4,13.12,-.604),(.4,13.12,-.604),.025)
+    edge('Cap seam',(-.013,13.44,-.414),(-.013,13.269,-.71),.018)
+    cylinder(model, '42 metre three-sided stainless steel pylon', (10,.15,60),(10,42.15,60),1.6,'cp_frame',3)
+
+
 def square():
     palette = {**COLORS, 'cp_palace': (210, 197, 175), 'cp_granite': (119, 72, 59),
                'cp_light_gold': (255, 213, 122), 'cp_light_ice': (177, 225, 247)}
@@ -708,15 +854,7 @@ def square():
     add_palace(model)
     from city_details import civic_landmarks, city_edges
     civic_landmarks(model, text)
-    model.group('Lenin monument, granite pedestal and pylon')
-    model.cube('Monument lower base', (0, .5, 57), (12, 1, 10), 'cp_granite')
-    model.cube('Tall granite pedestal', (0, 4.2, 57), (4.7, 7.4, 4), 'cp_granite')
-    model.cube('Bronze overcoat silhouette', (0, 10, 57), (2.6, 4.4, 1.45), 'cp_bronze')
-    for x in (-.6, .6): model.cube('Statue leg', (x, 8.15, 57), (.65, 2.4, .75), 'cp_bronze')
-    ellipsoid(model, 'Statue head', (0, 13.05, 57), (.70, .83, .67), 'cp_bronze', 4, 8, 4, 0)
-    cylinder(model, 'Statue lowered arm', (-1.25, 11.6, 57), (-1.25, 9.3, 56.9), .35, 'cp_bronze', 6)
-    cylinder(model, 'Statue extended arm', (1.1, 11.6, 57), (2.6, 11.0, 56.8), .33, 'cp_bronze', 6)
-    cylinder(model, '42 metre three-sided stainless steel pylon', (10, .15, 60), (10, 42.15, 60), 1.6, 'cp_frame', 3)
+    square_monument(model)
     model.group('Gift boxes and festive illumination arches')
     for i in range(8):
         x, z = (-18 if i % 2 else 18), -18 + (i // 2) * 2.3

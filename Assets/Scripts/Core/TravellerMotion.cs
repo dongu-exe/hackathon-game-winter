@@ -36,32 +36,34 @@ namespace GameHackathon.Core
             speed = Mathf.Lerp(speed, measured, 1 - Mathf.Exp(-15 * dt));
             blend = Mathf.MoveTowards(blend, Mathf.SmoothStep(0, 1, speed / 1.15f), dt * 7);
             run = Mathf.MoveTowards(run, Mathf.InverseLerp(4.05f, 6.8f, speed), dt * 5);
-            float cadence = Mathf.Lerp(.85f, 1.59f, speed / 4) + .55f * run;
+            float cadence = Mathf.Lerp(.75f, 1.29f, speed / 4) + .48f * run;
             cadence /= Mathf.Sqrt(root.lossyScale.y);
             float direction = Vector3.Dot(travel, -body.parent.forward) < 0 ? -1 : 1;
             phase = Mathf.Repeat(phase + direction * dt * Mathf.PI * 2 * cadence * blend, Mathf.PI * 2);
             time += dt;
             float swing = Mathf.Sin(phase), lift = Mathf.Cos(phase);
             float breath = Mathf.Sin(time * 1.74f);
-            float bob = (.032f + .043f * run) * lift * lift - .018f;
-            body.localPosition = bodyRest + new Vector3(.026f * lift * blend,
+            float lean = 2 + 4 * run;
+            float bob = (.019f + .022f * run) * lift * lift - .015f;
+            body.localPosition = bodyRest + new Vector3(.012f * lift * blend,
                 bob * blend + breath * .006f * (1 - blend), 0);
-            body.localRotation = Quaternion.Euler(-(3 + run * 9) * blend, swing * 6 * blend, lift * 3 * blend);
-            head.localRotation = Quaternion.Euler((2 + run * 7) * blend + breath * 1.4f,
-                -swing * 4 * blend + (1 - blend) * Mathf.Sin(time * .65f) * 4, -lift * 2 * blend);
+            body.localRotation = Quaternion.Euler(-lean * blend, swing * 2.8f * blend, lift * 1.2f * blend);
+            head.localRotation = Quaternion.Euler(lean * .8f * blend + breath,
+                -swing * 2 * blend + (1 - blend) * Mathf.Sin(time * .65f) * 4, -lift * blend);
 
             for (int i = 0; i < 2; i++)
             {
                 float side = i == 0 ? 1 : -1;
                 float stride = swing * side;
-                float recovery = Mathf.Max(0, lift * side);
-                float flex = 6 + (32 + 34 * run) * recovery * recovery;
-                float thigh = (30 + run * 13) * stride + flex * .52f + 3 + run * 9;
-                legs[i].localRotation = Quaternion.Euler(thigh * blend, 0, -side * 2 * blend);
+                // Tuck the heel after toe-off, then unfold the knee before the next contact.
+                float recovery = Mathf.Max(0, lift * side - stride * .24f);
+                float flex = 4 + (29 + 20 * run) * recovery * recovery;
+                float thigh = (17 + run * 9) * stride + flex * .46f + lean;
+                legs[i].localRotation = Quaternion.Euler(thigh * blend, 0, side * 2.3f * blend);
                 shins[i].localRotation = Quaternion.Euler(-flex * blend, 0, 0);
-                float arm = (-stride * (24 + run * 14) - 7 - run * 13) * blend;
-                arms[i].localRotation = Quaternion.Euler(arm + side * breath * 1.5f, 0, side * (4 - run * 6));
-                elbows[i].localRotation = Quaternion.Euler(8 + blend * (12 + run * 43 - 7 * stride), 0, 0);
+                float arm = (-stride * (11 + run * 6) - 3 - run * 6) * blend;
+                arms[i].localRotation = Quaternion.Euler(arm + side * breath, 0, side * (4 + 2 * blend));
+                elbows[i].localRotation = Quaternion.Euler(8 + blend * (5 + run * 26 - 3 * stride), 0, 0);
             }
             return blend > 0;
         }

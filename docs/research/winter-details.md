@@ -38,6 +38,10 @@
 - **Площадь Ленина**. [Праздничная иллюминация](https://dan-news.ru/foto/foto-smotrite-kak-zasijalo-v-donecke-vkljuchili-novogodnjuju-illjuminaciju/),
   [снежинки над аллеей](https://pikabu.ru/story/vechernyaya_ploshchad_lenina_v_donetske_12110375)
   и [окружение памятника](https://mapcarta.com/N673223203).
+  Для статичной модели использованы [фотография крупным планом](https://commons.wikimedia.org/wiki/File:Lenin_statue_in_Donetsk.JPG)
+  и [общий вид с размерами](https://donbass-info.com/content/view/2309/2316/).
+  Фигура высотой 7,5 м стоит на шестиметровом пьедестале. Форма пальто и силуэт
+  постамента приближены к фотографиям. Изображения в игру не включены.
   Световые подвески смещены от оси обзора ёлки. Проход для хоровода оставлен свободным.
 
 ## Обновление

@@ -12,6 +12,20 @@ namespace GameHackathon.Core
         private const float ShotHeight = 1.16f;
         private float aim, keeper, kickTime, aimTime, guardTime, guardPhase;
         private Vector3 reboundVelocity;
+        private AudioSource effects;
+
+        private void PlayEffect(string name)
+        {
+            var clip = RewardAudio.Load(name);
+            if (!clip) { return; }
+            if (!effects)
+            {
+                effects = gameObject.AddComponent<AudioSource>();
+                effects.playOnAwake = false;
+            }
+            effects.PlayOneShot(clip, .49f);
+        }
+
         private bool kicking, blocked, wide;
         private string verdict;
         private MascotGoalkeeper goalkeeper;
@@ -106,6 +120,7 @@ namespace GameHackathon.Core
                 if (goalkeeper.TrySave(ball.position, next, BallRadius, out catchPosition))
                 {
                     blocked = true;
+                    PlayEffect("keeper-save");
                     savedAt = kickTime;
                     // Present the contact pose for one full frame even during a long frame.
                     nextTime = savedAt;
@@ -134,6 +149,7 @@ namespace GameHackathon.Core
             if (verdict == null)
             {
                 verdict = blocked ? "Уголёк отбил!" : wide ? "Мимо!" : "Гол!";
+                if (!blocked) { PlayEffect(wide ? "shot-wide" : "goal"); }
                 save.step++;
                 if (!blocked && !wide) { save.goals++; }
                 Checkpoint();
@@ -244,6 +260,8 @@ namespace GameHackathon.Core
             child.Pose(clock);
             if (dropTime > 0)
             {
+                const float floorTime = 1.3f - .72f;
+                if (dropTime > floorTime && dropTime - Time.deltaTime <= floorTime) { PlayEffect("club-drop"); }
                 dropTime -= Time.deltaTime;
                 float t = Mathf.Clamp01((1.3f-dropTime)/.72f);
                 for (int i = 0; i < clubs.Length; i++)

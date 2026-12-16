@@ -125,9 +125,11 @@ namespace GameHackathon.Core
             if (animationDriver && animationDriver.Articulated) { return; }
             walkBlend = Mathf.MoveTowards(walkBlend, input.magnitude, 5f * deltaTime);
             stride += deltaTime * currentSpeed * 2.8f * input.magnitude;
-            float angle = Mathf.Sin(stride) * (sprint ? 38f : 25f) * walkBlend;
-            leftLeg.localRotation = rightArm.localRotation = Quaternion.Euler(angle, 0f, 0f);
-            rightLeg.localRotation = leftArm.localRotation = Quaternion.Euler(-angle, 0f, 0f);
+            float angle = Mathf.Sin(stride) * (sprint ? 26f : 17f) * walkBlend;
+            leftLeg.localRotation = Quaternion.Euler(angle, 0f, 0f);
+            rightLeg.localRotation = Quaternion.Euler(-angle, 0f, 0f);
+            leftArm.localRotation = Quaternion.Euler(-angle * .6f, 0f, 0f);
+            rightArm.localRotation = Quaternion.Euler(angle * .6f, 0f, 0f);
         }
     }
 }

@@ -28,6 +28,8 @@ namespace GameHackathon.Core
         private bool tapped, loading, waitingForGame;
         private float clock;
         private Vector3 Position => player.transform.position;
+        internal bool ActivityMusic => save != null && !save.reward && (save.chapter == 1 && !waitingForGame
+            || save.chapter == 2 && save.step > 0 && !save.meat);
         private bool Walking => save.chapter == 0 || save.chapter == 2 || save.chapter == 4;
 
         private void Start()

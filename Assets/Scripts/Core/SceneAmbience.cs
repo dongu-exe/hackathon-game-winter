@@ -5,7 +5,8 @@ namespace GameHackathon.Core
 {
     public sealed class SceneAmbience : MonoBehaviour
     {
-        private AudioSource outdoors, stands, finale;
+        private AudioSource outdoors, stands, finale, activity;
+        private Adventure adventure;
         private OutdoorSnow weather;
         private ThirdPersonPlayer player;
         private CircusShow circus;
@@ -38,6 +39,12 @@ namespace GameHackathon.Core
             { music.enabled = false; music.GetComponent<AudioSource>().Stop(); }
             int index = System.Array.IndexOf(AdventureSave.Scenes, gameObject.scene.name);
             theme = library.walks[index];
+            if (index == 1 || index == 2)
+            {
+                adventure = FindAnyObjectByType<Adventure>();
+                activity = Loop(Resources.Load<AudioClip>(index == 1
+                    ? "WalkMusic/arena-penalties" : "WalkMusic/mammoth-trail"));
+            }
             outdoors = Loop(theme.instrumental);
             outdoors.loop = theme.loop;
             stands = Loop(library.crowd);
@@ -58,7 +65,11 @@ namespace GameHackathon.Core
             bool insideArena = arena && weather != null && weather.IsIndoor && player != null
                 && Mathf.Abs(player.transform.position.x) < 105 && Mathf.Abs(player.transform.position.z) < 75;
             bool insideCircus = circus != null && weather != null && weather.IsIndoor;
-            Fade(outdoors, insideCircus || dancing ? 0 : theme.volume * (insideArena ? .58f : 1f), deltaTime);
+            bool activityPlaying = activity && activity.clip && adventure && adventure.ActivityMusic
+                && (arena ? insideArena : weather == null || !weather.IsIndoor);
+            float walkVolume = insideCircus || dancing || activityPlaying ? 0 : theme.volume * (insideArena ? .58f : 1f);
+            Fade(outdoors, walkVolume, deltaTime);
+            if (activity) { Fade(activity, activityPlaying ? theme.volume * (arena ? .81f : .91f) : 0, deltaTime); }
             Fade(stands, insideArena ? library.crowdVolume : 0, deltaTime);
             Fade(finale, dancing ? .08f : 0, deltaTime);
         }

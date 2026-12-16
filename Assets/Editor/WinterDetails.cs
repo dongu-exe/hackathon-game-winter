@@ -105,6 +105,9 @@ namespace GameHackathon.Editor
                         Glow(15, 3, 0, warm, 20, 10);
                         Glow(-46, 5, -12, warm, 39, 15);
                         Glow(-35, 3, -23, warm, 16, 8);
+                        Glow(-38, 6, 39, warm, 71, 16);
+                        Glow(-46, 4, 44, cool, 30, 11);
+                        Glow(-31, 4, 44, warm, 31, 11);
                         break;
                     case 3:
                         Glow(0, 3.5f, -30, warm, 23, 12);
@@ -122,6 +125,9 @@ namespace GameHackathon.Editor
                             Glow(side*5, 5, -43, cool, 26, 12);
                         }
                         Glow(0, 5, -30, warm, 22, 12);
+                        Glow(-3.6f, 13.8f, 41, new Color(1f, .87f, .68f), 72, 13);
+                        Glow(3.4f, 10.3f, 47, cool, 46, 10);
+                        Glow(2, 4, 39, warm, 37, 10);
                         break;
                 }
 

@@ -74,6 +74,11 @@ namespace GameHackathon.Editor
                 Check(source != null && source.isPlaying && source.spatialBlend == 0, "Reward plays " + cue);
                 Object.Destroy(owner);
             }
+            foreach (string cue in new[] { "calf-wake", "calf-startle", "calf-step", "goal", "keeper-save", "shot-wide", "club-drop" })
+            {
+                var clip = Resources.Load<AudioClip>("RewardSounds/" + cue);
+                Check(clip && clip.length > .2f && clip.channels == 1, "Game sound " + cue);
+            }
             foreach (string id in new[] { "boy", "girl", "mother", "father", "grandmother", "ded-moroz", "trainer", "traveller", "ugolyok", "mammoth", "elephant", "dog", "tiger", "park-child", "football-child", "mammoth-child", "circus-child" })
             {
                 var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Mascots/" + id + ".prefab");
@@ -226,6 +231,9 @@ namespace GameHackathon.Editor
                 }
                 if (chapter == 1)
                 {
+                    var music = Field<AudioSource>(Object.FindAnyObjectByType<SceneAmbience>(), "activity");
+                    Check(music.clip && music.clip.name == "arena-penalties" && music.isPlaying,
+                        "Penalty theme plays during the series");
                     foreach (int wait in Penalties(game, state)) { yield return wait; }
                 }
                 if (chapter == 2)
@@ -234,25 +242,52 @@ namespace GameHackathon.Editor
                     var shoulder = player.leftArm;
                     var shin = player.leftLeg.Find("ShinL");
                     var elbow = shoulder.Find("ForearmL");
-                    float kneeAngle = 0, walkElbow = 0, runElbow = 0;
+                    float armSwing = 0, kneeAngle = 0, walkElbow = 0, runElbow = 0;
                     Check(player.GetComponent<TravellerMotion>().Articulated && shin && elbow, "Traveller joints active");
                     for (int j = 0; j < 27; j++)
                     {
                         player.Move(Vector2.up, .075f, j >= 12);
                         yield return 1;
+                        armSwing = Mathf.Max(armSwing, Quaternion.Angle(shoulder.localRotation, Quaternion.identity));
                         kneeAngle = Mathf.Max(kneeAngle, Quaternion.Angle(shin.localRotation, Quaternion.identity));
                         float bend = Quaternion.Angle(elbow.localRotation, Quaternion.identity);
                         if (j < 12) { walkElbow = Mathf.Max(walkElbow, bend); }
                         else { runElbow = Mathf.Max(runElbow, bend); }
                     }
-                    Check(kneeAngle > 42 && runElbow > walkElbow + 20, "Run lifts knees and bends elbows");
+                    Check(kneeAngle > 42 && kneeAngle < 60 && runElbow > walkElbow + 20 && armSwing < 30,
+                        "Run lifts knees and bends elbows with compact shoulder swing");
                     player.Teleport(start, Quaternion.identity);
                     yield return 8;
                     var animal = Field<MascotRig>(game, "mammoth");
                     Check(Field<Transform>(game, "target") == animal.transform && Field<string>(game, "hint") != null, "Arrival directions");
+                    int statues = 0;
+                    var tint = new MaterialPropertyBlock();
+                    foreach (var actor in Object.FindObjectsByType<MascotRig>())
+                    {
+                        if (actor.actorId != "mammoth") { continue; }
+                        actor.GetComponentInChildren<MeshRenderer>().GetPropertyBlock(tint, 0);
+                        Color stone = tint.GetColor("_BaseColor");
+                        Check(!actor.enabled && stone.r > 0 && stone.r == stone.g && stone.g == stone.b, "Grey, still mammoth");
+                        statues++;
+                    }
+                    Check(statues == 5, "Whole herd starts as statues");
                     player.Teleport(animal.transform.position + Vector3.back * 3 + Vector3.up * .4f, Quaternion.identity);
                     yield return 4;
-                    Check(Field<bool>(game, "running"), "Mammoth flees");
+                    Check(Field<AudioSource>(game, "effects").isPlaying, "Wake sound accompanies transformation");
+                    Check(Field<string>(game, "hint") == "Мамонтёнок ожил!" && !Field<Transform>(game, "target")
+                        && !Field<bool>(game, "running"), "Awakening precedes flight");
+                    yield return 13;
+                    animal.GetComponentInChildren<MeshRenderer>().GetPropertyBlock(tint, 0);
+                    Check(Field<bool>(game, "running") && animal.enabled && tint.isEmpty, "Mammoth flees in natural colours");
+                    foreach (var actor in Object.FindObjectsByType<MascotRig>())
+                    {
+                        if (actor.actorId == "mammoth" && actor != animal) { Check(!actor.enabled, "Herd stays still"); }
+                    }
+                    var voice = animal.GetComponent<AudioSource>();
+                    Check(voice && voice.isPlaying && voice.spatialBlend == 1, "Running sound follows calf");
+                    var pursuit = Field<AudioSource>(Object.FindAnyObjectByType<SceneAmbience>(), "activity");
+                    Check(pursuit.clip && pursuit.clip.name == "mammoth-trail" && pursuit.isPlaying,
+                        "Pursuit theme starts when the calf flees");
                     var marks = Field<List<GameObject>>(game, "prints");
                     Check(marks.Count > 1 && marks[0].GetComponent<MeshFilter>().sharedMesh.vertexCount == 85, "Footprint includes four toes");
                     game.SaveWalk();
@@ -303,6 +338,18 @@ namespace GameHackathon.Editor
                     var shop = Object.FindAnyObjectByType<ShopInterior>();
                     var door = Object.FindAnyObjectByType<ShopDoor>();
                     shop.followCamera.yaw = 0;
+                    if (chapter == 2)
+                    {
+                        player.Teleport(new Vector3(28, .23f, -60), Quaternion.Euler(0, 90, 0));
+                        yield return 2;
+                        for (int i = 0; i < 45; i++)
+                        {
+                            player.Move(Vector2.right, .075f, true);
+                            yield return 1;
+                        }
+                        Check(player.transform.position.x > 50 && Mathf.Abs(player.transform.position.z + 60) < .7f,
+                            "Southern path to the park shop is clear");
+                    }
                     player.Teleport(door.transform.position + Vector3.back*2.6f + Vector3.up*.14f, Quaternion.identity);
                     Check(door.automatic, "Automatic shop door");
                     yield return 18;
@@ -471,6 +518,7 @@ namespace GameHackathon.Editor
                         Check(Field<Transform>(game, "ball").position.x < Field<Vector3>(game, "catchPosition").x - .35f,
                             "Saved ball actually rebounds toward shooter");
                     }
+                    Check(Field<AudioSource>(game, "effects").isPlaying, "Sound for " + Field<string>(game, "verdict"));
                     int goalsAtLine = state.goals;
                     bool savedAtLine = Field<bool>(game, "blocked");
                     yield return 15;
@@ -499,7 +547,9 @@ namespace GameHackathon.Editor
                 Press(game); yield return 2;
                 Press(game); yield return 2;
                 Check(Field<float>(game, "dropTime") > 0 && !Field<bool>(game, "juggling"), "Early press fails");
-                yield return 70;
+                yield return 38;
+                Check(Field<AudioSource>(game, "effects").isPlaying, "Sound on club impact");
+                yield return 32;
                 Press(game); yield return 85;
                 Check(!Field<bool>(game, "juggling"), "Missed target fails");
                 yield return 70;
