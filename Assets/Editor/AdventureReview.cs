@@ -60,8 +60,36 @@ namespace GameHackathon.Editor
             }
         }
 
+        private static void CheckTouchControls()
+        {
+            foreach (Rect safe in new[] { new Rect(0, 0, 1280, 720), new Rect(103, 37, 2140, 990),
+                         new Rect(87, 30, 2180, 1010), new Rect(0, 0, 1280, 960) })
+            {
+                Rect pad = TouchLayout.Joystick(safe), action = TouchLayout.Action(safe), pause = TouchLayout.Pause(safe);
+                foreach (Rect button in new[] { pad, action, pause })
+                {
+                    Check(safe.Contains(button.min) && button.xMax <= safe.xMax && button.yMax <= safe.yMax
+                        && button.height >= safe.height * .1f, "Reachable touch target at width " + safe.width);
+                }
+                Check(!pad.Overlaps(action) && !pause.Overlaps(pad) && !pause.Overlaps(action),
+                    "Touch targets do not overlap at width " + safe.width);
+            }
+            float previous = 0f;
+            for (int i = 0; i <= 20; i++)
+            {
+                float reach = i / 20f;
+                Vector2 motion = TouchLayout.WalkAndRun(Vector2.up * reach, 4f, 7f, out bool running);
+                float travelled = motion.magnitude * (running ? 7f : 4f);
+                Check(travelled >= previous - .001f && running == (reach > .8f), "Progressive stick at " + reach);
+                if (reach <= .1f) { Check(travelled == 0f, "Joystick dead zone"); }
+                previous = travelled;
+            }
+            Check(Mathf.Approximately(previous, 7f), "Full joystick reaches sprint speed");
+        }
+
         private static IEnumerable<int> Walk()
         {
+            CheckTouchControls();
             foreach (string cue in new[] { "keyring", "football", "mammoth", "circus-club" })
             {
                 var owner = new GameObject("Reward audio review");

@@ -128,7 +128,8 @@ namespace GameHackathon.Core
             if (SceneTransition.IsRunning || loading || InGameMenu.IsOpen || save == null || AdventureSave.Current != save) { return; }
             if (flying) { Flyover(Time.deltaTime); return; }
             clock += Time.deltaTime;
-            bool pointerPressed = tapped;
+            bool canTouch = save.reward ? clock > .8f : dancers != null ? clock > StepBackTime + 1f : prompt != null;
+            bool pointerPressed = tapped || Application.isMobilePlatform && canTouch && ParkUI.TouchBegan(ParkUI.ActionRect());
             bool pressed = pointerPressed || GameSettings.Pressed(GameAction.Interact);
             bool hit = pointerPressed || GameSettings.Pressed(GameAction.Hit);
             bool advance = pointerPressed || GameSettings.Pressed(GameAction.Continue);
@@ -185,7 +186,10 @@ namespace GameHackathon.Core
             if (save.chapter == 3 && !waitingForGame) { CircusUI(top); }
             if (hint != null)
             {
-                var rect = new Rect((Screen.width - h * .94f) * .5f, .687f*h, h * .94f, .136f*h);
+                Rect safe = ParkUI.SafeScreen;
+                float width = Mathf.Min(h * .94f, safe.width * .9f);
+                float y = Application.isMobilePlatform ? ParkUI.ActionRect().y - h * .15f : .687f * h;
+                var rect = new Rect(safe.center.x - width * .5f, y, width, .136f*h);
                 ParkUI.Panel(rect);
                 GUI.Label(rect, hint, ParkUI.Body);
             }
@@ -196,8 +200,13 @@ namespace GameHackathon.Core
         {
             var action = save.reward || dancers != null ? GameAction.Continue
                 : !waitingForGame && !Walking ? GameAction.Hit : GameAction.Interact;
-            if (!Application.isMobilePlatform) { caption += "  [" + GameSettings.KeyLabel(action) + "]"; }
             Rect rect = ParkUI.ActionRect();
+            if (Application.isMobilePlatform)
+            {
+                ParkUI.DrawButton(rect, caption, true, false);
+                return;
+            }
+            caption += "  [" + GameSettings.KeyLabel(action) + "]";
             if (!save.reward && !Walking) { rect.x = Screen.safeArea.xMax - rect.width - .035f * Screen.height; }
             if (ParkUI.ButtonAt(rect, caption, true, !save.reward && !Walking)) { tapped = true; }
         }

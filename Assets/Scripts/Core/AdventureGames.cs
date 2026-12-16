@@ -343,9 +343,16 @@ namespace GameHackathon.Core
             ParkUI.Panel(box);
             GUI.Label(box, $"{Mathf.FloorToInt(elapsed)} / 20 с", ParkUI.Title);
             float x = Screen.safeArea.xMax - h * .12f, length = h * .51f, bottom = h * .727f;
+            if (Application.isMobilePlatform)
+            {
+                Rect touchAction = ParkUI.ActionRect();
+                bottom = touchAction.y - h * .09f;
+                length = Mathf.Min(length, bottom - top - h * .16f);
+            }
+            float trackTop = bottom - length;
             float y = bottom - Cursor * length;
             float radius = ZoneRadius * length;
-            ParkUI.Panel(new Rect(x - h*.085f, h*.14f, h*.17f, h*.665f));
+            ParkUI.Panel(new Rect(x - h*.085f, trackTop - h*.073f, h*.17f, length + h*.146f));
             ParkUI.Fill(new Rect(x - h*.035f, bottom-length, h*.07f, length), new Color(.16f,.25f,.31f), h*.02f);
             for (int i = 0; i <= 10; i++)
             {
@@ -362,7 +369,7 @@ namespace GameHackathon.Core
             ParkUI.Fill(new Rect(x-h*.069f, y-bar, h*.138f, bar*2), ParkUI.PanelColor, bar);
             ParkUI.Fill(new Rect(x-h*.065f, y-bar*.68f, h*.13f, bar*1.36f), ParkUI.Gold, bar);
             bool rising = Mathf.Repeat(cursorPhase, 2) < 1;
-            var arrow = new Rect(x - h*.014f, (rising ? .152f : .744f)*h, h*.028f, h*.042f);
+            var arrow = new Rect(x - h*.014f, rising ? trackTop - h*.065f : bottom + h*.016f, h*.028f, h*.042f);
             var matrix = GUI.matrix;
             if (!rising) { GUIUtility.RotateAroundPivot(180, arrow.center); }
             GUI.DrawTexture(arrow, CompassArrow);

@@ -6,7 +6,7 @@ namespace GameHackathon.Core
     {
         private static Texture2D gear;
 
-        public static bool GearButton(Rect rect)
+        public static bool GearButton(Rect rect, bool touch = false)
         {
             if (gear == null)
             {
@@ -26,7 +26,9 @@ namespace GameHackathon.Core
                 }
                 gear.Apply(false, true);
             }
-            bool pressed = ButtonAt(rect, "");
+            bool pressed = false;
+            if (touch) { DrawButton(rect, "", false, false); }
+            else { pressed = ButtonAt(rect, ""); }
             float margin = rect.width * .19f;
             GUI.DrawTexture(new Rect(rect.x + margin, rect.y + margin, rect.width - margin * 2, rect.height - margin * 2), gear);
             return pressed;
@@ -40,8 +42,41 @@ namespace GameHackathon.Core
         public static GUIStyle Body => new GUIStyle(GUI.skin.label) {
             alignment = TextAnchor.MiddleCenter, wordWrap = true, fontSize = Mathf.RoundToInt(FontSize * .88f)
         };
+        public static Rect SafeScreen
+        {
+            get
+            {
+                Rect safe = Screen.safeArea;
+                safe.y = Screen.height - safe.yMax;
+                return safe;
+            }
+        }
+
+        public static Rect TouchSettingsRect
+        {
+            get
+            {
+                Rect safe = SafeScreen;
+                float width = Mathf.Min(safe.width * .9f, safe.height * 1.15f);
+                return new Rect(safe.center.x - width * .5f, safe.y + safe.height * .05f, width, safe.height * .90f);
+            }
+        }
+
+        public static Vector2 GuiPoint(Vector2 touch) => new Vector2(touch.x, Screen.height - touch.y);
+
+        public static bool TouchBegan(Rect area)
+        {
+            for (int i = 0; i < Input.touchCount; i++)
+            {
+                Touch touch = Input.GetTouch(i);
+                if (touch.phase == TouchPhase.Began && area.Contains(GuiPoint(touch.position))) { return true; }
+            }
+            return false;
+        }
+
         public static Rect ActionRect()
         {
+            if (Application.isMobilePlatform) { return TouchLayout.Action(SafeScreen); }
             float height = Screen.height * .09f;
             return new Rect((Screen.width - height * 5f) * .5f, Screen.height - 1.65f * height, height * 5f, height);
         }
@@ -54,14 +89,8 @@ namespace GameHackathon.Core
 
         public static bool ButtonAt(Rect rect, string text, bool primary = false, bool onPress = false)
         {
-            var hover = rect.Contains(Event.current.mousePosition);
-            Color color = primary ? Gold : new Color(.13f, .27f, .32f);
-            if (!GUI.enabled) { color *= new Color(.65f, .65f, .65f, .7f); }
-            Fill(rect, hover ? color * new Color(1.16f, 1.16f, 1.16f) : color, rect.height * .19f);
-            var style = Title;
-            style.fontSize = Mathf.Min(style.fontSize, Mathf.RoundToInt(rect.height * .32f));
-            style.normal.textColor = primary ? PanelColor : Color.white;
-            GUI.Label(rect, text, style);
+            bool hover = rect.Contains(Event.current.mousePosition);
+            DrawButton(rect, text, primary, hover);
             if (onPress)
             {
                 var input = Event.current;
@@ -70,6 +99,17 @@ namespace GameHackathon.Core
                 return true;
             }
             return GUI.Button(rect, GUIContent.none, GUIStyle.none);
+        }
+
+        public static void DrawButton(Rect rect, string text, bool primary, bool highlighted)
+        {
+            Color color = primary ? Gold : new Color(.13f, .27f, .32f);
+            if (!GUI.enabled) { color *= new Color(.65f, .65f, .65f, .7f); }
+            Fill(rect, highlighted ? color * new Color(1.16f, 1.16f, 1.16f) : color, rect.height * .19f);
+            var style = Title;
+            style.fontSize = Mathf.Min(style.fontSize, Mathf.RoundToInt(rect.height * .32f));
+            style.normal.textColor = primary ? PanelColor : Color.white;
+            GUI.Label(rect, text, style);
         }
 
         public static void Panel(Rect rect)

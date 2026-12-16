@@ -12,7 +12,8 @@ namespace GameHackathon.Core
         private CharacterController controller;
         private float verticalSpeed, stride, walkBlend;
         private int moveFinger = -1, lookFinger = -1;
-        private Vector2 origin, stick;
+        private Vector2 stick;
+        private bool runningByTouch;
         private ThirdPersonCamera orbit;
         private TravellerMotion animationDriver;
 
@@ -35,7 +36,11 @@ namespace GameHackathon.Core
 
         private void Update()
         {
-            if (SceneTransition.IsRunning || InGameMenu.IsOpen) { return; }
+            if (SceneTransition.IsRunning || InGameMenu.IsOpen)
+            {
+                ResetTouch();
+                return;
+            }
             Vector2 input = new Vector2(
                 (GameSettings.Held(GameAction.Right) ? 1f : 0f) - (GameSettings.Held(GameAction.Left) ? 1f : 0f),
                 (GameSettings.Held(GameAction.Forward) ? 1f : 0f) - (GameSettings.Held(GameAction.Backward) ? 1f : 0f));
@@ -44,25 +49,35 @@ namespace GameHackathon.Core
             Move(input, Time.deltaTime, sprint);
         }
 
-        public static Rect JoystickRect => new Rect(Screen.safeArea.xMin + Screen.height * .045f,
-            Screen.height - Screen.safeArea.yMin - Screen.height * .29f, Screen.height * .235f, Screen.height * .235f);
+        private void OnDisable() { ResetTouch(); }
 
-        private void OnDisable() { moveFinger = lookFinger = -1; stick = Vector2.zero; }
+        private void ResetTouch()
+        {
+            moveFinger = lookFinger = -1;
+            stick = Vector2.zero;
+            runningByTouch = false;
+        }
 
         private void OnGUI()
         {
-            if (InGameMenu.IsOpen || !Application.isMobilePlatform) { return; }
-            Rect pad = JoystickRect;
-            ParkUI.Fill(pad, new Color(.07f,.10f,.14f,.65f), pad.width * .5f);
+            if (InGameMenu.IsOpen || SceneTransition.IsRunning || !Application.isMobilePlatform) { return; }
+            Rect safe = ParkUI.SafeScreen;
+            Rect pad = TouchLayout.Joystick(safe);
+            ParkUI.Fill(pad, runningByTouch ? ParkUI.Gold : new Color(.69f, .8f, .84f, .55f), pad.width * .5f);
+            float border = pad.width * .022f;
+            var inner = new Rect(pad.x + border, pad.y + border, pad.width - border * 2, pad.height - border * 2);
+            ParkUI.Fill(inner, new Color(.07f, .10f, .14f, .83f), inner.width * .5f);
             Vector2 center = pad.center + new Vector2(stick.x, -stick.y) * pad.width * .29f;
             float knob = pad.width * .36f;
             ParkUI.Fill(new Rect(center.x-knob*.5f, center.y-knob*.5f, knob, knob), ParkUI.Gold, knob*.5f);
-            GUI.Label(new Rect(pad.x, pad.y - Screen.height*.04f, pad.width, Screen.height*.04f), "Движение", ParkUI.Body);
         }
 
         private void TouchControls(ref Vector2 input, ref bool sprint)
         {
             if (!orbit) { orbit = view.GetComponent<ThirdPersonCamera>(); }
+            Rect safe = ParkUI.SafeScreen;
+            Rect pad = TouchLayout.Joystick(safe);
+            Rect action = TouchLayout.Action(safe);
             bool moving = false, looking = false;
             for (int i = 0; i < Input.touchCount; i++)
             {
@@ -70,21 +85,24 @@ namespace GameHackathon.Core
                 if (touch.phase == TouchPhase.Ended || touch.phase == TouchPhase.Canceled) { continue; }
                 if (touch.phase == TouchPhase.Began)
                 {
-                    Vector2 point = new Vector2(touch.position.x, Screen.height - touch.position.y);
-                    if (ParkUI.ActionRect().Contains(point) || point.y < Screen.height * .14f) { continue; }
-                    if (JoystickRect.Contains(point) && moveFinger < 0)
+                    Vector2 point = ParkUI.GuiPoint(touch.position);
+                    if (!safe.Contains(point) || action.Contains(point) || point.y < safe.y + safe.height * .14f) { continue; }
+                    if (pad.Contains(point))
                     {
+                        if (moveFinger >= 0) { continue; }
                         moveFinger = touch.fingerId;
-                        origin = new Vector2(JoystickRect.center.x, Screen.height - JoystickRect.center.y);
                     }
                     else if (lookFinger < 0) { lookFinger = touch.fingerId; }
                 }
                 if (moveFinger == touch.fingerId)
                 {
-                    Vector2 drag = (touch.position - origin) / (JoystickRect.width * .35f);
-                    sprint |= drag.magnitude > 1.2f;
+                    Vector2 offset = ParkUI.GuiPoint(touch.position) - pad.center;
+                    Vector2 drag = new Vector2(offset.x, -offset.y) / (pad.width * .4f);
                     stick = Vector2.ClampMagnitude(drag, 1f);
-                    input = stick.magnitude < .12f ? Vector2.zero : stick;
+                    Vector2 motion = TouchLayout.WalkAndRun(stick, speed, sprintSpeed, out runningByTouch);
+                    if (sprint && !runningByTouch) { motion *= speed / sprintSpeed; }
+                    sprint |= runningByTouch;
+                    input = motion;
                     moving = true;
                 }
                 if (lookFinger == touch.fingerId && orbit)
@@ -95,7 +113,7 @@ namespace GameHackathon.Core
                     looking = true;
                 }
             }
-            if (!moving) { moveFinger = -1; stick = Vector2.zero; }
+            if (!moving) { moveFinger = -1; stick = Vector2.zero; runningByTouch = false; }
             if (!looking) { lookFinger = -1; }
         }
 
