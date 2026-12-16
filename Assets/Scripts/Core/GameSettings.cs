@@ -70,8 +70,42 @@ namespace GameHackathon.Core
             PlayerPrefs.Save(); Changed?.Invoke();
         }
 
+        private static void DrawTouchSettings(Rect rect, Action close)
+        {
+            ParkUI.Panel(rect);
+            float h = rect.height, padding = h * .06f;
+            float x = rect.x + padding, w = rect.width - 2 * padding;
+            GUI.Label(new Rect(x, rect.y + .035f*h, w, .10f*h), "Настройки", ParkUI.Title);
+
+            float Adjust(string title, float value, float y, float minimum, float maximum)
+            {
+                float button = h * .13f;
+                GUI.Label(new Rect(x + button, y, w - button * 2, button),
+                    title + "  " + Mathf.RoundToInt(value * 100) + "%", ParkUI.Title);
+                if (ParkUI.ButtonAt(new Rect(x, y, button, button), "−")) { value -= .05f; }
+                if (ParkUI.ButtonAt(new Rect(x + w - button, y, button, button), "+")) { value += .05f; }
+                return Mathf.Clamp(value, minimum, maximum);
+            }
+
+            float volume = Adjust("Громкость", AudioListener.volume, rect.y + h * .17f, 0, 1);
+            float brightness = Adjust("Яркость", Brightness, rect.y + h * .33f, .5f, 1.75f);
+            if (!Mathf.Approximately(volume, AudioListener.volume) || !Mathf.Approximately(brightness, Brightness))
+            {
+                SetDisplay(volume, brightness);
+            }
+            GUI.Label(new Rect(x, rect.y + .49f*h, w, .25f*h),
+                "Джойстик слева — движение. Тяните к краю, чтобы бежать.\n" +
+                "Свайп по свободному месту — камера. Кнопка справа — действие.", ParkUI.Body);
+            if (ParkUI.ButtonAt(new Rect(x, rect.yMax - h*.18f, w, h*.13f), "Назад", true)) { close(); }
+        }
+
         public static void Draw(Rect rect, Action close)
         {
+            if (Application.isMobilePlatform)
+            {
+                DrawTouchSettings(rect, close);
+                return;
+            }
             ParkUI.Panel(rect);
             float pad = Screen.height * .025f, row = Screen.height * .052f;
             var body = ParkUI.Body; body.fontSize = Mathf.RoundToInt(Screen.height * .025f);

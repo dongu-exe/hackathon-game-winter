@@ -14,6 +14,12 @@ namespace GameHackathon.Core
 
         private void Update()
         {
+            if (!IsOpen && !SceneTransition.IsRunning && Application.isMobilePlatform
+                && ParkUI.TouchBegan(TouchLayout.Pause(ParkUI.SafeScreen)))
+            {
+                SetOpen(true);
+                return;
+            }
             if (IsOpen && !SettingsOpen && GameSettings.Pressed(GameAction.Continue)) { SetOpen(false); return; }
             if (Input.GetKeyDown(KeyCode.Escape))
             { if (GameSettings.IsCapturing) { GameSettings.CancelCapture(); } else { SetOpen(!IsOpen); } }
@@ -56,6 +62,12 @@ namespace GameHackathon.Core
         {
             if (!IsOpen)
             {
+                if (SceneTransition.IsRunning) { return; }
+                if (Application.isMobilePlatform)
+                {
+                    ParkUI.GearButton(TouchLayout.Pause(ParkUI.SafeScreen), true);
+                    return;
+                }
                 float size = Screen.height * .075f;
                 if (ParkUI.GearButton(new Rect(Screen.safeArea.xMin + size * .3f,
                     Screen.height - Screen.safeArea.yMax + size * .3f, size, size))) { SetOpen(true); }
@@ -64,7 +76,15 @@ namespace GameHackathon.Core
             GUI.depth = -100;
             float margin = Screen.height * .035f, row = Screen.height * .09f;
             float width = Mathf.Min(Screen.width * .42f, row * 5.2f);
+            Rect safe = ParkUI.SafeScreen;
             float left = Screen.width - margin - width, top = Screen.height * .23f;
+            if (Application.isMobilePlatform)
+            {
+                row = safe.height * .112f;
+                width = Mathf.Min(safe.width * .52f, row * 5.2f);
+                left = safe.center.x - width * .5f;
+                top = safe.y + safe.height * .17f;
+            }
             if (!SettingsOpen)
             {
                 ParkUI.Panel(new Rect(left - margin, top - margin, width + margin * 2, row * 6.2f + margin * 2));
@@ -77,12 +97,17 @@ namespace GameHackathon.Core
                 if (ParkUI.ButtonAt(new Rect(left, top + row * 2.2f, width, row), "Настройки")) { SettingsOpen = true; }
                 if (ParkUI.ButtonAt(new Rect(left, top + row * 3.4f, width, row), "Начальный экран")) { Load("MainMenu"); }
                 if (ParkUI.ButtonAt(new Rect(left, top + row * 4.6f, width, row), "Выйти из игры")) { Quit(); }
-                GUI.Label(new Rect(left, top + row * 5.7f, width, row * .5f), "Esc — продолжить", ParkUI.Body);
+                if (!Application.isMobilePlatform)
+                {
+                    GUI.Label(new Rect(left, top + row * 5.7f, width, row * .5f), "Esc — продолжить", ParkUI.Body);
+                }
             }
             else
             {
                 width = Mathf.Min(Screen.safeArea.width * .85f, Screen.height * .75f);
-                GameSettings.Draw(new Rect(Screen.safeArea.center.x - width * .5f, Screen.height * .06f, width, Screen.height * .88f), () => SettingsOpen = false);
+                Rect settings = Application.isMobilePlatform ? ParkUI.TouchSettingsRect
+                    : new Rect(Screen.safeArea.center.x - width * .5f, Screen.height * .06f, width, Screen.height * .88f);
+                GameSettings.Draw(settings, () => SettingsOpen = false);
             }
         }
     }

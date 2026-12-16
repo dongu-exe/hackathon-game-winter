@@ -13,14 +13,19 @@ namespace GameHackathon.Core
         public bool automatic;
         private void Update()
         {
-            if (InGameMenu.IsOpen) { return; }
-            if (automatic) { IsOpen = IsNearby; }
+            if (InGameMenu.IsOpen || !player) { return; }
+            if (automatic)
+            {
+                // Start early enough for a sprint. Keep the leaf recessed until the player clears the threshold.
+                Vector3 p = transform.InverseTransformPoint(player.transform.position);
+                IsOpen = Mathf.Abs(p.x) < (IsOpen ? 3f : 2.4f) && Mathf.Abs(p.z) < (IsOpen ? 5f : 4.3f);
+            }
             else if (IsNearby && GameSettings.Pressed(GameAction.Interact)) { Toggle(); }
             Tick(Time.deltaTime);
         }
         public void Tick(float deltaTime)
         {
-            angle = Mathf.MoveTowards(angle, IsOpen ? -108 : 0, deltaTime * 110);
+            angle = Mathf.MoveTowards(angle, IsOpen ? -96 : 0, deltaTime * (IsOpen ? 265 : 120));
             leaf.localRotation = Quaternion.Euler(0, angle, 0);
         }
         private void OnGUI()

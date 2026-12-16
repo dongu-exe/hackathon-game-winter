@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &32853948576955852
+--- !u!1 &403444452526949373
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,8 +8,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1766123846611091260}
-  - component: {fileID: 6884674806555433698}
+  - component: {fileID: 7553835365492185417}
+  - component: {fileID: 8985587572946189130}
   m_Layer: 0
   m_Name: Warm winter light
   m_TagString: Untagged
@@ -17,34 +17,34 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &1766123846611091260
+--- !u!4 &7553835365492185417
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 32853948576955852}
+  m_GameObject: {fileID: 403444452526949373}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0, z: -0, w: 1}
-  m_LocalPosition: {x: 5, y: 5, z: -16}
+  m_LocalPosition: {x: 2, y: 4, z: 39}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1346686443346560995}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!108 &6884674806555433698
+--- !u!108 &8985587572946189130
 Light:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 32853948576955852}
+  m_GameObject: {fileID: 403444452526949373}
   m_Enabled: 1
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 1, g: 0.74, b: 0.48, a: 1}
-  m_Intensity: 45
-  m_Range: 16
+  m_Intensity: 37
+  m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -97,7 +97,7 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
---- !u!1 &188372520566129919
+--- !u!1 &1627148367363339886
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -105,8 +105,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 3494481406900088564}
-  - component: {fileID: 6905329910602834446}
+  - component: {fileID: 6580535265174975660}
+  - component: {fileID: 5827086352196361049}
   m_Layer: 0
   m_Name: Warm winter light
   m_TagString: Untagged
@@ -114,34 +114,34 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &3494481406900088564
+--- !u!4 &6580535265174975660
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 188372520566129919}
+  m_GameObject: {fileID: 1627148367363339886}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0, z: -0, w: 1}
-  m_LocalPosition: {x: 7, y: 5, z: -4}
+  m_LocalPosition: {x: -3.6, y: 13.8, z: 41}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1346686443346560995}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!108 &6905329910602834446
+--- !u!108 &5827086352196361049
 Light:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 188372520566129919}
+  m_GameObject: {fileID: 1627148367363339886}
   m_Enabled: 1
   serializedVersion: 13
   m_Type: 2
-  m_Color: {r: 0.56, g: 0.78, b: 1, a: 1}
-  m_Intensity: 41
-  m_Range: 15
+  m_Color: {r: 1, g: 0.87, b: 0.68, a: 1}
+  m_Intensity: 72
+  m_Range: 13
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -194,7 +194,7 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
---- !u!1 &3446782347457019164
+--- !u!1 &2119283997155495860
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -202,8 +202,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 7169941854857658901}
-  - component: {fileID: 206193257645927734}
+  - component: {fileID: 5876610904504636670}
+  - component: {fileID: 3656606340794821595}
   m_Layer: 0
   m_Name: Warm winter light
   m_TagString: Untagged
@@ -211,13 +211,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &7169941854857658901
+--- !u!4 &5876610904504636670
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3446782347457019164}
+  m_GameObject: {fileID: 2119283997155495860}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0, z: -0, w: 1}
   m_LocalPosition: {x: -5, y: 5, z: -43}
@@ -226,19 +226,116 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1346686443346560995}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!108 &206193257645927734
+--- !u!108 &3656606340794821595
 Light:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3446782347457019164}
+  m_GameObject: {fileID: 2119283997155495860}
   m_Enabled: 1
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 0.56, g: 0.78, b: 1, a: 1}
   m_Intensity: 26
   m_Range: 12
+  m_SpotAngle: 30
+  m_InnerSpotAngle: 21.80208
+  m_CookieSize2D: {x: 0.5, y: 0.5}
+  m_Shadows:
+    m_Type: 0
+    m_Resolution: -1
+    m_CustomResolution: -1
+    m_Strength: 1
+    m_Bias: 0.05
+    m_NormalBias: 0.4
+    m_NearPlane: 0.2
+    m_CullingMatrixOverride:
+      e00: 1
+      e01: 0
+      e02: 0
+      e03: 0
+      e10: 0
+      e11: 1
+      e12: 0
+      e13: 0
+      e20: 0
+      e21: 0
+      e22: 1
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    m_UseCullingMatrixOverride: 0
+  m_Cookie: {fileID: 0}
+  m_DrawHalo: 0
+  m_Flare: {fileID: 0}
+  m_RenderMode: 0
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RenderingLayerMask: 1
+  m_Lightmapping: 4
+  m_LightShadowCasterMode: 0
+  m_AreaSize: {x: 1, y: 1}
+  m_BounceIntensity: 1
+  m_ColorTemperature: 6570
+  m_UseColorTemperature: 0
+  m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_UseBoundingSphereOverride: 0
+  m_UseViewFrustumForShadowCasterCull: 1
+  m_ForceVisible: 0
+  m_ShapeRadius: 0.025
+  m_ShadowAngle: 0
+  m_LightUnit: 1
+  m_LuxAtDistance: 1
+  m_EnableSpotReflector: 1
+--- !u!1 &2900850927359634947
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6770204172053257672}
+  - component: {fileID: 3123524808824069149}
+  m_Layer: 0
+  m_Name: Warm winter light
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6770204172053257672
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2900850927359634947}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0, z: -0, w: 1}
+  m_LocalPosition: {x: 7, y: 5, z: -4}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1346686443346560995}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!108 &3123524808824069149
+Light:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2900850927359634947}
+  m_Enabled: 1
+  serializedVersion: 13
+  m_Type: 2
+  m_Color: {r: 0.56, g: 0.78, b: 1, a: 1}
+  m_Intensity: 41
+  m_Range: 15
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -388,7 +485,7 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
---- !u!1 &5589573587906203702
+--- !u!1 &4795322077911338768
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -396,8 +493,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 6604665073301350719}
-  - component: {fileID: 9114270080240862208}
+  - component: {fileID: 4436658365958218092}
+  - component: {fileID: 2727472457077240027}
   m_Layer: 0
   m_Name: Warm winter light
   m_TagString: Untagged
@@ -405,13 +502,110 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &6604665073301350719
+--- !u!4 &4436658365958218092
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5589573587906203702}
+  m_GameObject: {fileID: 4795322077911338768}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 5, z: -30}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1346686443346560995}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!108 &2727472457077240027
+Light:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4795322077911338768}
+  m_Enabled: 1
+  serializedVersion: 13
+  m_Type: 2
+  m_Color: {r: 1, g: 0.74, b: 0.48, a: 1}
+  m_Intensity: 22
+  m_Range: 12
+  m_SpotAngle: 30
+  m_InnerSpotAngle: 21.80208
+  m_CookieSize2D: {x: 0.5, y: 0.5}
+  m_Shadows:
+    m_Type: 0
+    m_Resolution: -1
+    m_CustomResolution: -1
+    m_Strength: 1
+    m_Bias: 0.05
+    m_NormalBias: 0.4
+    m_NearPlane: 0.2
+    m_CullingMatrixOverride:
+      e00: 1
+      e01: 0
+      e02: 0
+      e03: 0
+      e10: 0
+      e11: 1
+      e12: 0
+      e13: 0
+      e20: 0
+      e21: 0
+      e22: 1
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    m_UseCullingMatrixOverride: 0
+  m_Cookie: {fileID: 0}
+  m_DrawHalo: 0
+  m_Flare: {fileID: 0}
+  m_RenderMode: 0
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RenderingLayerMask: 1
+  m_Lightmapping: 4
+  m_LightShadowCasterMode: 0
+  m_AreaSize: {x: 1, y: 1}
+  m_BounceIntensity: 1
+  m_ColorTemperature: 6570
+  m_UseColorTemperature: 0
+  m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_UseBoundingSphereOverride: 0
+  m_UseViewFrustumForShadowCasterCull: 1
+  m_ForceVisible: 0
+  m_ShapeRadius: 0.025
+  m_ShadowAngle: 0
+  m_LightUnit: 1
+  m_LuxAtDistance: 1
+  m_EnableSpotReflector: 1
+--- !u!1 &4812127537072959597
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3952123408463464190}
+  - component: {fileID: 9174209412076362181}
+  m_Layer: 0
+  m_Name: Warm winter light
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3952123408463464190
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4812127537072959597}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0, z: -0, w: 1}
   m_LocalPosition: {x: -7, y: 5, z: -4}
@@ -420,13 +614,13 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1346686443346560995}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!108 &9114270080240862208
+--- !u!108 &9174209412076362181
 Light:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5589573587906203702}
+  m_GameObject: {fileID: 4812127537072959597}
   m_Enabled: 1
   serializedVersion: 13
   m_Type: 2
@@ -485,7 +679,7 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
---- !u!1 &9063377060493106984
+--- !u!1 &5539208105628768354
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -493,8 +687,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 6265643205915020622}
-  - component: {fileID: 5245063941619324723}
+  - component: {fileID: 8982954861906154150}
+  - component: {fileID: 6692801752753323213}
   m_Layer: 0
   m_Name: Warm winter light
   m_TagString: Untagged
@@ -502,13 +696,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &6265643205915020622
+--- !u!4 &8982954861906154150
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9063377060493106984}
+  m_GameObject: {fileID: 5539208105628768354}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0, z: -0, w: 1}
   m_LocalPosition: {x: 5, y: 5, z: -43}
@@ -517,13 +711,13 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1346686443346560995}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!108 &5245063941619324723
+--- !u!108 &6692801752753323213
 Light:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9063377060493106984}
+  m_GameObject: {fileID: 5539208105628768354}
   m_Enabled: 1
   serializedVersion: 13
   m_Type: 2
@@ -582,7 +776,7 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
---- !u!1 &9126211610075905660
+--- !u!1 &5701820475583363295
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -590,8 +784,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 5936604192101387519}
-  - component: {fileID: 7109616613962891731}
+  - component: {fileID: 7715307022068790003}
+  - component: {fileID: 2839524411865098074}
   m_Layer: 0
   m_Name: Warm winter light
   m_TagString: Untagged
@@ -599,34 +793,131 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &5936604192101387519
+--- !u!4 &7715307022068790003
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9126211610075905660}
+  m_GameObject: {fileID: 5701820475583363295}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 5, z: -30}
+  m_LocalPosition: {x: 3.4, y: 10.3, z: 47}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1346686443346560995}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!108 &7109616613962891731
+--- !u!108 &2839524411865098074
 Light:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9126211610075905660}
+  m_GameObject: {fileID: 5701820475583363295}
+  m_Enabled: 1
+  serializedVersion: 13
+  m_Type: 2
+  m_Color: {r: 0.56, g: 0.78, b: 1, a: 1}
+  m_Intensity: 46
+  m_Range: 10
+  m_SpotAngle: 30
+  m_InnerSpotAngle: 21.80208
+  m_CookieSize2D: {x: 0.5, y: 0.5}
+  m_Shadows:
+    m_Type: 0
+    m_Resolution: -1
+    m_CustomResolution: -1
+    m_Strength: 1
+    m_Bias: 0.05
+    m_NormalBias: 0.4
+    m_NearPlane: 0.2
+    m_CullingMatrixOverride:
+      e00: 1
+      e01: 0
+      e02: 0
+      e03: 0
+      e10: 0
+      e11: 1
+      e12: 0
+      e13: 0
+      e20: 0
+      e21: 0
+      e22: 1
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    m_UseCullingMatrixOverride: 0
+  m_Cookie: {fileID: 0}
+  m_DrawHalo: 0
+  m_Flare: {fileID: 0}
+  m_RenderMode: 0
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RenderingLayerMask: 1
+  m_Lightmapping: 4
+  m_LightShadowCasterMode: 0
+  m_AreaSize: {x: 1, y: 1}
+  m_BounceIntensity: 1
+  m_ColorTemperature: 6570
+  m_UseColorTemperature: 0
+  m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_UseBoundingSphereOverride: 0
+  m_UseViewFrustumForShadowCasterCull: 1
+  m_ForceVisible: 0
+  m_ShapeRadius: 0.025
+  m_ShadowAngle: 0
+  m_LightUnit: 1
+  m_LuxAtDistance: 1
+  m_EnableSpotReflector: 1
+--- !u!1 &6117254721950858436
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 796525003496286988}
+  - component: {fileID: 3628805120075207060}
+  m_Layer: 0
+  m_Name: Warm winter light
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &796525003496286988
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6117254721950858436}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0, z: -0, w: 1}
+  m_LocalPosition: {x: 5, y: 5, z: -16}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1346686443346560995}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!108 &3628805120075207060
+Light:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6117254721950858436}
   m_Enabled: 1
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 1, g: 0.74, b: 0.48, a: 1}
-  m_Intensity: 22
-  m_Range: 12
+  m_Intensity: 45
+  m_Range: 16
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -767,28 +1058,16 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[3]'
       value: 
       objectReference: {fileID: 2100000, guid: 68dd15279b035d6b79561796ca4a2d6c, type: 2}
-    - target: {fileID: -4690336682489709783, guid: 0466e850c31220e4c890eb9b533072e6, type: 3}
-      propertyPath: 'm_Materials.Array.data[4]'
-      value: 
-      objectReference: {fileID: 2100000, guid: ed554a71435c3c82a92781ce096a926c, type: 2}
     - target: {fileID: -4539147215877950781, guid: 0466e850c31220e4c890eb9b533072e6, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 228e84ec27f34a52fb706b6cd274ef37, type: 2}
+      objectReference: {fileID: 2100000, guid: 7bbb3a4dab55f6466ba66d5f4e00eb37, type: 2}
     - target: {fileID: -4539147215877950781, guid: 0466e850c31220e4c890eb9b533072e6, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
-      objectReference: {fileID: 2100000, guid: ed554a71435c3c82a92781ce096a926c, type: 2}
-    - target: {fileID: -4539147215877950781, guid: 0466e850c31220e4c890eb9b533072e6, type: 3}
-      propertyPath: 'm_Materials.Array.data[2]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 7bbb3a4dab55f6466ba66d5f4e00eb37, type: 2}
-    - target: {fileID: -4539147215877950781, guid: 0466e850c31220e4c890eb9b533072e6, type: 3}
-      propertyPath: 'm_Materials.Array.data[3]'
-      value: 
       objectReference: {fileID: 2100000, guid: 3d56d6a1748dbba208e0e9ffc607c229, type: 2}
     - target: {fileID: -4539147215877950781, guid: 0466e850c31220e4c890eb9b533072e6, type: 3}
-      propertyPath: 'm_Materials.Array.data[4]'
+      propertyPath: 'm_Materials.Array.data[2]'
       value: 
       objectReference: {fileID: 2100000, guid: 68dd15279b035d6b79561796ca4a2d6c, type: 2}
     - target: {fileID: -4435744181574579242, guid: 0466e850c31220e4c890eb9b533072e6, type: 3}
@@ -798,21 +1077,13 @@ PrefabInstance:
     - target: {fileID: -3702453431020886707, guid: 0466e850c31220e4c890eb9b533072e6, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 228e84ec27f34a52fb706b6cd274ef37, type: 2}
+      objectReference: {fileID: 2100000, guid: 7bbb3a4dab55f6466ba66d5f4e00eb37, type: 2}
     - target: {fileID: -3702453431020886707, guid: 0466e850c31220e4c890eb9b533072e6, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
-      objectReference: {fileID: 2100000, guid: ed554a71435c3c82a92781ce096a926c, type: 2}
-    - target: {fileID: -3702453431020886707, guid: 0466e850c31220e4c890eb9b533072e6, type: 3}
-      propertyPath: 'm_Materials.Array.data[2]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 7bbb3a4dab55f6466ba66d5f4e00eb37, type: 2}
-    - target: {fileID: -3702453431020886707, guid: 0466e850c31220e4c890eb9b533072e6, type: 3}
-      propertyPath: 'm_Materials.Array.data[3]'
-      value: 
       objectReference: {fileID: 2100000, guid: 3d56d6a1748dbba208e0e9ffc607c229, type: 2}
     - target: {fileID: -3702453431020886707, guid: 0466e850c31220e4c890eb9b533072e6, type: 3}
-      propertyPath: 'm_Materials.Array.data[4]'
+      propertyPath: 'm_Materials.Array.data[2]'
       value: 
       objectReference: {fileID: 2100000, guid: 68dd15279b035d6b79561796ca4a2d6c, type: 2}
     - target: {fileID: 296239942435351478, guid: 0466e850c31220e4c890eb9b533072e6, type: 3}
@@ -831,10 +1102,6 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[3]'
       value: 
       objectReference: {fileID: 2100000, guid: 68dd15279b035d6b79561796ca4a2d6c, type: 2}
-    - target: {fileID: 296239942435351478, guid: 0466e850c31220e4c890eb9b533072e6, type: 3}
-      propertyPath: 'm_Materials.Array.data[4]'
-      value: 
-      objectReference: {fileID: 2100000, guid: ed554a71435c3c82a92781ce096a926c, type: 2}
     - target: {fileID: 919132149155446097, guid: 0466e850c31220e4c890eb9b533072e6, type: 3}
       propertyPath: m_Name
       value: central-park
@@ -875,22 +1142,31 @@ PrefabInstance:
       addedObject: {fileID: 9106547736352332230}
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 0466e850c31220e4c890eb9b533072e6, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 6604665073301350719}
+      addedObject: {fileID: 3952123408463464190}
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 0466e850c31220e4c890eb9b533072e6, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 7169941854857658901}
+      addedObject: {fileID: 5876610904504636670}
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 0466e850c31220e4c890eb9b533072e6, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1766123846611091260}
+      addedObject: {fileID: 796525003496286988}
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 0466e850c31220e4c890eb9b533072e6, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 3494481406900088564}
+      addedObject: {fileID: 6770204172053257672}
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 0466e850c31220e4c890eb9b533072e6, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 6265643205915020622}
+      addedObject: {fileID: 8982954861906154150}
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 0466e850c31220e4c890eb9b533072e6, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 5936604192101387519}
+      addedObject: {fileID: 4436658365958218092}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 0466e850c31220e4c890eb9b533072e6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6580535265174975660}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 0466e850c31220e4c890eb9b533072e6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7715307022068790003}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 0466e850c31220e4c890eb9b533072e6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7553835365492185417}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 0466e850c31220e4c890eb9b533072e6, type: 3}
       insertIndex: -1

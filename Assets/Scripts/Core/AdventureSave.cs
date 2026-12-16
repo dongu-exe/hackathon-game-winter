@@ -19,6 +19,11 @@ namespace GameHackathon.Core
 
         public static AdventureSave Current { get; private set; }
         public int chapter, step, goals, trail;
+        public float chaseSeconds;
+        public int nextTurn;
+        public Vector3 calfPosition;
+        public bool hasTrailPosition;
+        public bool Complete => chapter == Scenes.Length - 1 && step == Items.Length;
         public bool meat, candy, reward, introductionSeen, openingSeen;
         public Vector3 position;
         public float yaw;

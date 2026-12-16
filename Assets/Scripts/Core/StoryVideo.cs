@@ -62,8 +62,19 @@ namespace GameHackathon.Core
             ParkUI.Fill(new Rect(0, 0, Screen.width, Screen.height), Color.black);
             if (picture != null) { GUI.DrawTexture(new Rect(0, 0, Screen.width, Screen.height), picture, ScaleMode.ScaleToFit); }
             float h = Screen.height;
-            if (error != null) { GUI.Label(new Rect(0, h * .7f, Screen.width, h * .12f), "Не удалось воспроизвести видео. Нажмите Enter, чтобы продолжить.", ParkUI.Body); }
-            if (!SceneTransition.IsRunning && Time.unscaledTime - started > 1 && ParkUI.ButtonAt(new Rect(Screen.width - h * .36f, h * .04f, h * .32f, h * .07f), "Пропустить · Enter")) { Completed(player); }
+            bool mobile = Application.isMobilePlatform;
+            Rect safe = ParkUI.SafeScreen;
+            string skip = mobile ? "Пропустить" : "Пропустить · Enter";
+            if (error != null)
+            {
+                GUI.Label(new Rect(safe.x, safe.y + .7f * safe.height, safe.width, h * .12f),
+                    "Не удалось воспроизвести видео.", ParkUI.Body);
+            }
+            var button = new Rect(safe.xMax - h * .40f, safe.y + h * .035f, h * .36f, h * (mobile ? .11f : .07f));
+            if (!SceneTransition.IsRunning && Time.unscaledTime - started > 1 && ParkUI.ButtonAt(button, skip))
+            {
+                Completed(player);
+            }
         }
         private void OnDestroy() { if (picture != null) { picture.Release(); Destroy(picture); } }
     }

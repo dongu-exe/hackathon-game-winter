@@ -4580,15 +4580,15 @@
     "type": "bench",
     "dimensions_m": [
       1.96,
-      0.982,
-      0.755
+      0.959,
+      0.71
     ],
     "pivot": [
       0,
       0,
       0
     ],
-    "triangles": 604,
+    "triangles": 1176,
     "source": "Original · Location03",
     "license": "Project original",
     "files": [

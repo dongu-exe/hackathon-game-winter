@@ -89,6 +89,7 @@ namespace GameHackathon.Core
         private void OnDestroy()
         {
             if (guide != null) { guide.Opened -= Inspect; }
+            if (trackMesh) { Destroy(trackMesh); }
             if (preview) { Destroy(preview); }
             if (glow) { Destroy(glow); }
         }

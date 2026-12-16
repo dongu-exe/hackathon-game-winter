@@ -21,12 +21,15 @@ namespace GameHackathon.Core
         private ThirdPersonCamera orbit;
         private Camera view;
         private OutdoorSnow weather;
+        private ArenaEntrance entrance;
         private MascotRig child;
         private Transform target;
         private string prompt, hint;
         private bool tapped, loading, waitingForGame;
         private float clock;
         private Vector3 Position => player.transform.position;
+        internal bool ActivityMusic => save != null && !save.reward && (save.chapter == 1 && !waitingForGame
+            || save.chapter == 2 && save.step > 0 && !save.meat);
         private bool Walking => save.chapter == 0 || save.chapter == 2 || save.chapter == 4;
 
         private void Start()
@@ -38,6 +41,7 @@ namespace GameHackathon.Core
             orbit = arrival.followCamera;
             view = orbit.GetComponent<Camera>();
             weather = FindAnyObjectByType<OutdoorSnow>();
+            if (save.chapter == 1) { entrance = FindAnyObjectByType<ArenaEntrance>(); }
             DressAssistant();
             foreach (var interaction in FindObjectsByType<HoldInteraction>())
             {
@@ -98,6 +102,7 @@ namespace GameHackathon.Core
         {
             if (Walking)
             {
+                RememberChase();
                 save.checkpoint = true;
                 save.position = Position + Vector3.up * .06f;
                 save.yaw = orbit.yaw;
@@ -123,7 +128,8 @@ namespace GameHackathon.Core
             if (SceneTransition.IsRunning || loading || InGameMenu.IsOpen || save == null || AdventureSave.Current != save) { return; }
             if (flying) { Flyover(Time.deltaTime); return; }
             clock += Time.deltaTime;
-            bool pointerPressed = tapped;
+            bool canTouch = save.reward ? clock > .8f : dancers != null ? clock > StepBackTime + 1f : prompt != null;
+            bool pointerPressed = tapped || Application.isMobilePlatform && canTouch && ParkUI.TouchBegan(ParkUI.ActionRect());
             bool pressed = pointerPressed || GameSettings.Pressed(GameAction.Interact);
             bool hit = pointerPressed || GameSettings.Pressed(GameAction.Hit);
             bool advance = pointerPressed || GameSettings.Pressed(GameAction.Continue);
@@ -142,7 +148,7 @@ namespace GameHackathon.Core
                 bool near = weather.IsIndoor && new Vector2(Position.x, Position.z).magnitude < (save.chapter == 3 ? 9f : 60f);
                 hint = near ? "Осмотритесь. Когда будете готовы, начните задание."
                     : save.chapter == 3 ? "Войдите в цирк и пройдите через фойе к манежу."
-                    : "Подойдите к входу на стадион и войдите на арену.";
+                    : entrance && entrance.IsNearby ? null : "Подойдите к входу на стадион.";
                 if (near)
                 {
                     prompt = save.chapter == 3 ? "Начать представление" : "Сыграть в футбол";
@@ -180,7 +186,10 @@ namespace GameHackathon.Core
             if (save.chapter == 3 && !waitingForGame) { CircusUI(top); }
             if (hint != null)
             {
-                var rect = new Rect((Screen.width - h * .94f) * .5f, .687f*h, h * .94f, .136f*h);
+                Rect safe = ParkUI.SafeScreen;
+                float width = Mathf.Min(h * .94f, safe.width * .9f);
+                float y = Application.isMobilePlatform ? ParkUI.ActionRect().y - h * .15f : .687f * h;
+                var rect = new Rect(safe.center.x - width * .5f, y, width, .136f*h);
                 ParkUI.Panel(rect);
                 GUI.Label(rect, hint, ParkUI.Body);
             }
@@ -191,8 +200,13 @@ namespace GameHackathon.Core
         {
             var action = save.reward || dancers != null ? GameAction.Continue
                 : !waitingForGame && !Walking ? GameAction.Hit : GameAction.Interact;
-            if (!Application.isMobilePlatform) { caption += "  [" + GameSettings.KeyLabel(action) + "]"; }
             Rect rect = ParkUI.ActionRect();
+            if (Application.isMobilePlatform)
+            {
+                ParkUI.DrawButton(rect, caption, true, false);
+                return;
+            }
+            caption += "  [" + GameSettings.KeyLabel(action) + "]";
             if (!save.reward && !Walking) { rect.x = Screen.safeArea.xMax - rect.width - .035f * Screen.height; }
             if (ParkUI.ButtonAt(rect, caption, true, !save.reward && !Walking)) { tapped = true; }
         }
@@ -255,7 +269,11 @@ namespace GameHackathon.Core
 
         private void DressAssistant()
         {
-            if (player.transform.Find("Traveller visual") != null) { return; }
+            if (player.transform.Find("Traveller visual") != null)
+            {
+                FillPortrait(player.transform);
+                return;
+            }
             var tint = new MaterialPropertyBlock();
             tint.SetColor("_EmissionColor", Color.black);
             tint.SetColor("_AmbientColor", new Color(.73f, .76f, .85f));
@@ -276,15 +294,34 @@ namespace GameHackathon.Core
             }
         }
 
+        private static void FillPortrait(Transform actor)
+        {
+            var light = new MaterialPropertyBlock();
+            foreach (var renderer in actor.GetComponentsInChildren<MeshRenderer>())
+            {
+                var mats = renderer.sharedMaterials;
+                for (int i = 0; i < mats.Length; i++)
+                {
+                    if (!mats[i] || !mats[i].HasProperty("_AmbientColor")) { continue; }
+                    renderer.GetPropertyBlock(light, i);
+                    light.SetColor("_AmbientColor", mats[i].name.EndsWith("_skin")
+                        ? new Color(.8f, .74f, .71f) : new Color(.65f, .68f, .74f));
+                    renderer.SetPropertyBlock(light, i);
+                }
+            }
+        }
+
         private static readonly int[] Sides = { -1, 1 };
         private static readonly Color[] Coats = {
             new Color(.14f,.61f,.31f), new Color(.72f,.14f,.17f), new Color(.95f,.73f,.16f),
-            new Color(.16f,.28f,.44f), new Color(.14f,.61f,.31f)
+            new Color(.16f,.28f,.44f), new Color(.38f,.34f,.78f)
         };
 
         private MascotRig Child(int index, Vector3 position)
         {
-            var actor = Instantiate(kit.children != null && kit.children.Length == 4 ? kit.children[index % 4] : index % 2 == 0 ? kit.girl : kit.boy, position, Quaternion.identity);
+            var prefab = index == 4 ? kit.boy : kit.children != null && index < kit.children.Length
+                ? kit.children[index] : index % 2 == 0 ? kit.girl : kit.boy;
+            var actor = Instantiate(prefab, position, Quaternion.identity);
             actor.name = AdventureSave.Names[index];
             actor.transform.localScale = Vector3.one * (.59f + .026f * index);
             actor.GetComponent<Collider>().enabled = false;
@@ -299,6 +336,7 @@ namespace GameHackathon.Core
                     part.SetPropertyBlock(colors, i);
                 }
             }
+            FillPortrait(actor.transform);
             return actor;
         }
 

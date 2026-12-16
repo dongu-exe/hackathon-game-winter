@@ -245,7 +245,7 @@ namespace GameHackathon.Editor
                 settings = ScriptableObject.CreateInstance<LocationMusicSettings>();
                 AssetDatabase.CreateAsset(settings, settingsPath);
             }
-            var audioImporter = (AudioImporter)AssetImporter.GetAtPath("Assets/sounds/DonbassArena/once-more-metal.wav");
+            var audioImporter = (AudioImporter)AssetImporter.GetAtPath("Assets/sounds/DonbassArena/Resources/WalkMusic/donbass-arena-base.wav");
             AudioImporterSampleSettings audio = audioImporter.defaultSampleSettings;
             audio.loadType = AudioClipLoadType.Streaming;
             audio.compressionFormat = AudioCompressionFormat.Vorbis;
@@ -253,10 +253,10 @@ namespace GameHackathon.Editor
             audioImporter.defaultSampleSettings = audio;
             audioImporter.SaveAndReimport();
             var clip = AssetDatabase.LoadAssetAtPath<AudioClip>(
-                "Assets/sounds/DonbassArena/once-more-metal.wav");
-            if (clip == null) { throw new InvalidOperationException("CC0 metal track missing"); }
+                "Assets/sounds/DonbassArena/Resources/WalkMusic/donbass-arena-base.wav");
+            if (clip == null) { throw new InvalidOperationException("Arena theme missing"); }
             settings.instrumental = clip;
-            settings.volume = .10f / 3f;
+            settings.volume = .08f;
             settings.loop = true;
             EditorUtility.SetDirty(settings);
             var music = new GameObject("Location music", typeof(AudioSource));
@@ -550,7 +550,9 @@ namespace GameHackathon.Editor
             importer.importLights = false;
             importer.importAnimation = false;
             importer.importNormals = ModelImporterNormals.Calculate;
-            importer.normalSmoothingAngle = 0f;
+            bool character = path.StartsWith("Assets/Art/Models/Mascots/") &&
+                !path.StartsWith("Assets/Art/Models/Mascots/mammoth/");
+            importer.normalSmoothingAngle = character ? 52f : 0f;
             importer.generateSecondaryUV = false;
             importer.meshCompression = ModelImporterMeshCompression.Medium;
             importer.isReadable = false;

@@ -262,6 +262,44 @@ def layout_common(half, seed):
     return {'trees': trees, 'benches': [], 'lamps': [], 'waterBodies': [], 'mammoths': [], 'labels': []}
 
 
+def roadside_furniture(folder, data):
+    # Final scene coordinates. The bench fronts face local -Z.
+    sides = (-1, 1)
+    if folder == 'YugorskyPark':
+        x = 4.7
+        seats = (-41.7, -33.2, 7.8, 16.8, 25.8, 34.6, 46.7, 55.8, 64)
+        rows = [(x, (-65.85, -56.85, -47.85, -38.85, 5.3, 13, 19.2, 31, 42, 51, 62)),
+                (10, (-63, 64.9)), (21, (-63, 64.9)), (34, (-63,)), (47, (-63,))]
+    elif folder == 'CircusKosmos':
+        x = 42.95
+        seats = (-53, -41, -13, 17, 32)
+        rows = [(x, (-56, -46, -23, 10, 26, 35)), (49, (-30, 35))]
+    else:
+        x = 56
+        seats = (-50, -25, -10, 21, 63)
+        rows = [(x, (-62, -54, -43, -35, -19, -6, 16, 27, 36, 49, 60))]
+
+    def base(x, z):
+        if folder == 'CentralPark':
+            return 0 if z in (-6, 36, 49, 60) else .12
+        # Interpolate the actual snow triangles after the map is scaled.
+        half, scale = (110, .8) if folder == 'YugorskyPark' else (95, .82)
+        i, u = divmod(x / scale + half, 4)
+        j, v = divmod(z / scale + half, 4)
+        def h(dx, dz):
+            return terrain_height(4 * (i + dx) - half, 4 * (j + dz) - half, half)
+        height = (h(0, 0) * (4 - max(u, v)) + h(1, 1) * min(u, v)
+                  + h(1, 0) * max(0, u - v) + h(0, 1) * max(0, v - u)) / 4
+        return round(height, 3)
+
+    data['benches'] = [dict(x=s*x, z=z, yaw=s*90 if folder != 'CircusKosmos' else -s*90, y=base(s*x,z))
+                       for z in seats for s in sides]
+    if folder == 'YugorskyPark':
+        data['benches'] += [dict(x=px, z=z, yaw=180 if z<10 else 0, y=.15)
+                            for z in (5.6, 15.2) for px in (-38.4, -31.2)]
+    data['lamps'] = [dict(x=s*px, z=z, y=base(s*px,z)) for px,row in rows for z in row for s in sides]
+
+
 def yugorsky():
     model = Model('Yugorsky Park — winter approximate reconstruction, metres', COLORS)
     global LANDSCAPE_FLATS
@@ -279,10 +317,10 @@ def yugorsky():
     model.group('Wide pedestrian axes and central plazas')
     path(model, 0, 0, 10, 210)
     path(model, 0, -75, 194, 5)
-    for z in (-15, 48): path(model, 0, z, 38, 5)
+    path(model, 0, 48, 38, 5)
     path(model, 0, 85, 70, 5)
     for x in (-92, 92): path(model, x, 0, 5, 180)
-    paved_plaza(model, 0, -15, 43, 39)
+    paved_plaza(model, 3.5, -15, 53, 39)
     paved_plaza(model, -47, 53, 55, 50)
     data = layout_common(110, 233)
     paved_plaza(model, -24, -28, 44, 21)
@@ -298,62 +336,54 @@ def yugorsky():
             cylinder(model, 'Cafe table', (x, .05, z), (x, .73, z), .08, 'cp_metal', 6)
             cylinder(model, 'Round table top', (x, .73, z), (x, .82, z), .8, 'cp_wood', 8)
     model.group('Fan-shaped amphitheatre')
+    def sector(name, inside, outside, start, end, bottom, top, material):
+        corners = [(inside,start), (outside,start), (outside,end), (inside,end)]
+        points = [(-48 + r*math.cos(a), y, 46 + r*math.sin(a))
+                  for y in (bottom,top) for r,a in corners]
+        model.mesh(name, points, [[0,1,2,3], [7,6,5,4], [0,4,5,1],
+                                  [1,5,6,2], [2,6,7,3], [3,7,4,0]], material)
+
     for row in range(7):
-        radius = 8 + row * 1.8
+        r, top = 8 + row*1.8, .54 + row*.32
         for i in range(25):
-            a = math.radians(15 + i * 6)
-            model.cube('Amphitheatre timber tier', (-48 + radius * math.cos(a), .26 + row * .20,
-                       46 + radius * math.sin(a)), (1.75, .32, 1.3), 'cp_wood', rotation_y=90 - math.degrees(a))
+            a, b = math.radians(12+i*6), math.radians(18+i*6)
+            if i in (6,18):
+                for step in (0,1):
+                    edge = r + .9*step
+                    sector('Aisle stair', edge, edge+.9, a, b, -.06, top-.16*(1-step), 'cp_concrete')
+                continue
+            sector('Raked concrete stand', r, r+1.8, a, b, -.06, top-.10, 'cp_concrete')
+            for j in range(3):
+                edge = r-.04+j*.26
+                sector('Timber seat slat', edge, edge+.245, a+.001, b-.001, top-.10, top, 'cp_wood')
     cylinder(model, 'Low stage', (-48, .05, 46), (-48, .24, 46), 7.5, 'cp_wood', 32)
     data['waterBodies'].append(fountain(model, 41, 42, 8))
     model.group('Children playground, swings and climbing pyramid')
     model.cube('Playground impact mat', (-57, .07, -18), (34, .10, 27), 'cp_rubber')
-    for x, z in ((-65, -22), (-51, -14)):
-        for dx in (-1.6, 1.6):
-            cylinder(model, 'Climbing timber strut', (x + dx, .1, z), (x, 5.2, z), .12, 'cp_wood', 6)
-        cylinder(model, 'Play tower', (x, .1, z), (x, 3.1, z), 1.5, 'cp_wood_worn', 6)
-        model.cube('Slide', (x, 1.7, z - 2.1), (1.0, .15, 4.7), 'cp_play', rotation=(40, 0, 0))
-    for x in (-72, -67):
-        cylinder(model, 'Swing upright', (x, .1, -3), (x, 3.3, -3), .09, 'cp_metal', 6)
-    cylinder(model, 'Swing crossbar', (-72, 3.3, -3), (-67, 3.3, -3), .1, 'cp_metal', 6)
-    for x in (-70.7, -68.3):
-        for dx in (-.25, .25): cylinder(model, 'Swing cable', (x + dx, 3.2, -3), (x + dx, .7, -3), .018, 'cp_metal', 4)
-        model.cube('Swing seat', (x, .68, -3), (.7, .10, .45), 'cp_wood')
     model.group('Sports court, skate park, table tennis')
     model.cube('Padel court', (59, .08, 1), (20, .12, 36), 'cp_rubber')
     for dx in (-10, 10):
         for z in range(-17, 20, 6): cylinder(model, 'Court fence post', (59 + dx, .1, z), (59 + dx, 3, z), .045, 'cp_metal', 4)
     model.cube('Court centre net', (59, .54, 1), (20, 1.0, .045), 'cp_frame')
     for z in (-16, 18): model.cube('Court end line', (59, .15, z), (18, .02, .10), 'cp_white')
-    model.cube('Skate park concrete pad', (61, .10, 76), (43, .18, 19), 'cp_concrete')
+    model.cube('Skate park concrete pad', (61, .10, -42), (46, .18, 19), 'cp_concrete')
     for x in (48, 63, 75):
-        model.cube('Skate bank ramp', (x, .6, 76), (4.5, .25, 7), 'cp_metal', rotation=(16, 0, 0))
+        model.cube('Skate bank ramp', (x, .6, -42), (4.5, .25, 7), 'cp_metal', rotation=(16, 0, 0))
     for x in (-27, -17, 17, 27):
         model.cube('Table tennis top', (x, .84, 79), (2.74, .10, 1.525), 'cp_rubber')
         model.cube('Table tennis net', (x, .97, 79), (.03, .15, 1.525), 'cp_white')
         for dx in (-.8, .8): model.cube('Table support', (x + dx, .4, 79), (.15, .8, 1), 'cp_metal')
-    model.group('Preserved memorial, quiet northern garden')
-    model.cube('Memorial base', (-18, .22, 95), (6, .44, 4), 'cp_concrete')
-    model.cube('Plain memorial stone', (-18, 1.75, 96), (2.6, 3.2, .6), 'cp_dark')
-    text(model, 'ПАМЯТИ МИРНЫХ ЖИТЕЛЕЙ', (-18, 2.4, 95.65), .20, 'cp_white')
-    for z in (-72, -48, 13, 75):
-        for x in (-12, 12):
-            data['benches'].append({'x': x, 'z': z, 'yaw': 90 if x < 0 else -90})
-    for x in range(-78, 89, 16):
-        for z in (-81, 91): data['lamps'].append({'x': x, 'z': z})
-    for z in range(-55, 73, 20):
-        for x in (-12, 12): data['lamps'].append({'x': x, 'z': z})
     data['labels'] = [{'text': 'ЮГОРСКИЙ ПАРК', 'x': 0, 'y': 3.4, 'z': -94},
                       {'text': 'ДРУЖБА ЮГРЫ И МАКЕЕВКИ', 'x': 0, 'y': 1.2, 'z': -36}]
     model.group('Workout zone with horizontal bars, parallel bars and exercise stations')
-    model.cube('Workout resilient floor', (40, .1, -42), (23, .18, 15), 'cp_rubber')
-    for x in (32, 36, 40, 44):
-        for z in (-46, -43):
+    model.cube('Workout resilient floor', (60, .1, 76), (23, .18, 15), 'cp_rubber')
+    for x in (52, 56, 60, 64):
+        for z in (72, 75):
             cylinder(model, 'Workout upright', (x, .2, z), (x, 2.8, z), .065, 'cp_metal', 6)
-        cylinder(model, 'Pull-up bar', (x, 2.75, -46), (x, 2.75, -43), .04, 'cp_play', 6)
-    for x in (46, 48):
-        for z in (-41, -37): cylinder(model, 'Parallel bar upright', (x, .2, z), (x, 1.3, z), .055, 'cp_metal', 6)
-        cylinder(model, 'Parallel handrail', (x, 1.3, -41), (x, 1.3, -37), .055, 'cp_play', 6)
+        cylinder(model, 'Pull-up bar', (x, 2.75, 72), (x, 2.75, 75), .04, 'cp_play', 6)
+    for x in (66, 68):
+        for z in (77, 81): cylinder(model, 'Parallel bar upright', (x, .2, z), (x, 1.3, z), .055, 'cp_metal', 6)
+        cylinder(model, 'Parallel handrail', (x, 1.3, 77), (x, 1.3, 81), .055, 'cp_play', 6)
     model.group('Timber pergola and social seating garden')
     paved_plaza(model, -42, 13, 27, 18)
     for x in (-52, -32):
@@ -362,7 +392,6 @@ def yugorsky():
         model.cube('Pergola shade slat', (x, 3.1, 13), (.16, .22, 15), 'cp_wood_worn')
     for z in (7, 19):
         model.cube('Pergola lintel', (-42, 3, z), (23, .35, .28), 'cp_wood')
-        for x in (-48, -39): data['benches'].append({'x': x, 'z': z, 'yaw': 0 if z < 13 else 180})
     for x in (55, 62, 69, 76):
         for z in (-84, -89):
             for dx in (-1.25, 1.25):
@@ -376,17 +405,9 @@ def yugorsky():
             cylinder(model, 'Court mesh vertical', (x, .3, z), (x, 3, z), .012, 'cp_frame', 4)
         for y in (.7, 1.4, 2.1, 2.8): cylinder(model, 'Court mesh horizontal', (x, y, -17), (x, y, 19), .012, 'cp_frame', 4)
     for x in (54, 64): model.cube('Court service line', (x, .155, 1), (.09, .014, 34), 'cp_white')
-    model.group('Rope climbing nets and low balance course')
-    for y in (1, 1.5, 2, 2.5):
-        cylinder(model, 'Playground horizontal rope', (-68, y, -27), (-62, y, -27), .024, 'cp_gold', 5)
-    for x in range(-68, -61):
-        cylinder(model, 'Playground vertical rope', (x, .5, -27), (x, 3, -27), .024, 'cp_gold', 5)
-    for i in range(10):
-        cylinder(model, 'Balance stepping log', (-45 + i * 1.3, .15, -28), (-45 + i * 1.3, .45 + i % 3 * .15, -28), .32, 'cp_wood', 8)
     model.group('Street furniture, recycling bins, bicycle racks and visitor maps')
-    for z in (-63, -43, 9, 29, 66):
+    for z in (-63, -43, 9, 39, 66):
         for x in (-11, 11):
-            data['benches'].append({'x': x, 'z': z, 'yaw': 90 if x < 0 else -90})
             h = terrain_height(x, z + 2.3, 110)
             cylinder(model, 'Park litter bin', (x, h + .05, z + 2.3), (x, h + .95, z + 2.3), .25, 'cp_metal', 8)
             cylinder(model, 'Bin rim', (x, h + .95, z + 2.3), (x, h + 1.01, z + 2.3), .28, 'cp_wood_worn', 8)
@@ -418,8 +439,10 @@ def yugorsky():
                 h = 0 if -50 <= gx <= 2 and -42 <= gz <= -14 else terrain_height(gx, gz, 110)
                 ellipsoid(model, 'Dormant ornamental grass clump', (gx, h + .35, gz),
                           (.65, .35, .65), 'cp_wood_worn', int(abs(xx)), 6, 3, 0)
-    data['lamps'] = [p for p in data['lamps'] if all(math.hypot(p['x']-m['x'], p['z']-m['z']) > 13 for m in data['mammoths'])]
     data['trees'] = [p for p in data['trees'] if not (-48 < p['x'] < 1 and -43 < p['z'] < -15)]
+    from build_yugorsky import link_gardens
+    roadside_furniture('YugorskyPark', data)
+    link_gardens(model, data['trees'], data['lamps'])
     export(model, 'YugorskyPark', 'yugorsky_park')
     save_layout('YugorskyPark', data)
 
@@ -565,10 +588,6 @@ def circus():
     for x in (-56, 56): path(park, x, 0, 5, 150)
     data = layout_common(95, 694)
     for x in (-18, 18): data['waterBodies'].append(fountain(park, x, -53, 5, animated=True))
-    for x in (-45, 45):
-        for z in (-65, -42, -13, 21, 49): data['benches'].append({'x': x, 'z': z, 'yaw': 90 if x < 0 else -90})
-    for x in (-35, 35, -64, 64):
-        for z in (-72, -40, 10, 48): data['lamps'].append({'x': x, 'z': z})
     for x in (-36, 36):
         for z in (-30, -12, 12, 30):
             data['trees'].append({'assetId': 'spruce', 'x': x, 'y': terrain_height(x, z, 95), 'z': z, 'scale': .43, 'yaw': 0})
@@ -579,14 +598,14 @@ def circus():
 def save_layout(folder, data):
     for body in data.get('waterBodies', []):
         body['boundary'] = [{'x': x, 'y': z} for x, z in body['outline']]
-    for kind in ('benches', 'lamps'):
-        for item in data.get(kind, []): item['y'] = terrain_height(item['x'], item['z'], 140)
     factor = .8 if folder in ('YugorskyPark','CentralPark') else .82
-    for category in ('trees','benches','lamps','mammoths','holidayTrees','labels'):
+    for category in ('trees','mammoths','holidayTrees','labels'):
         for item in data.get(category,[]): item['x'] *= factor; item['z'] *= factor
     for body in data.get('waterBodies',[]):
         body['outline'] = [[x * factor,z * factor] for x,z in body['outline']]
         body['boundary'] = [{'x':x,'y':z} for x,z in body['outline']]
+    if not data['lamps']:
+        roadside_furniture(folder, data)
     source = ROOT / 'SourceAssets/models' / folder / 'layout.json'
     source.write_text(json.dumps(data, ensure_ascii=False, indent=2))
     shutil.copy2(source, ROOT / 'Assets/Art/Models' / folder / 'layout.json')
@@ -687,6 +706,136 @@ def add_palace(model):
     text(model,'ДОНБАСС ПАЛАС',(-89.7,27,-7),.65,'cp_gold',-90)
 
 
+def square_monument(model):
+    """Fixed bronze figure, 7.5 m from the soles to the cap. The plaza is south (-Z)."""
+    model.group('Lenin monument, granite pedestal and pylon')
+    bronze, dark = 'cp_bronze', 'cp_dark'
+
+    def point(x, y, z):
+        return x, y, 57+z
+
+    def oval(name, centre, radii, material=bronze):
+        ellipsoid(model, name, point(*centre), radii, material, 3, 12, 6, 0)
+
+    def edge(name, start, end, radius, tip=None, material=bronze):
+        cylinder(model, name, point(*start), point(*end), radius, material, 8, tip)
+
+    def loft(name, rings, material=bronze):
+        # Closed horizontal sections in counterclockwise order in the XZ plan.
+        n = len(rings[0])
+        last = n*(len(rings)-1)
+        faces = [list(range(n)), list(reversed(range(last, last+n)))]
+        for row in range(len(rings)-1):
+            for i in range(n):
+                a, b = row*n+i, row*n+(i+1)%n
+                faces.append([a, a+n, b+n, b])
+        model.mesh(name, [point(*v) for ring in rings for v in ring], faces, material)
+
+    def profile(name, rows, material=bronze, sides=16):
+        angles = [i*math.tau/sides for i in range(sides)]
+        loft(name, [[(x+rx*math.sin(a), y, z-rz*math.cos(a)) for a in angles]
+                    for y,x,z,rx,rz in rows], material)
+
+    def block(y, w, front, back, cut):
+        return [(-w+cut,y,front), (w-cut,y,front), (w,y,front+cut), (w,y,back-cut),
+                (w-cut,y,back), (-w+cut,y,back), (-w,y,back-cut), (-w,y,front+cut)]
+
+    # The stone narrows towards the figure. Recessed horizontal joints separate the courses.
+    for i in range(3):
+        h = .32*i
+        w = 5.85-i*.55
+        loft('Granite apron', [block(h,w,-4.7+i*.48,4.7-i*.48,.18),
+                               block(h+.32,w,-4.7+i*.48,4.7-i*.48,.18)], 'cp_metal')
+    def slab(y, inset=0):
+        k = (6-y)/5.04
+        return block(y, 1.65+1.15*k-inset, -1.08-1.42*k+inset, 1.1+2.25*k-inset, .12)
+    loft('Recessed black joints', [slab(.94,.06),slab(6,.06)], dark)
+    for i in range(3):
+        h = .96+i*1.68
+        loft('Sloping polished granite', [slab(h),slab(h+1.66),slab(h+1.68,.03)], 'cp_metal')
+    loft('Cast bronze footplate', [block(6,1.48,-1,1,.28),block(6.09,1.42,-.96,.97,.26)])
+
+    for side in (-1, 1):
+        x, z = side*.59, side*.24
+        profile('Shoe sole', [(6.08,x,z-.16,.32,.61),(6.16,x,z-.16,.34,.64)], dark)
+        profile('Sculpted shoe', [(6.14,x,z-.16,.34,.64),(6.26,x,z-.16,.33,.61),
+                                  (6.34,x,z-.08,.31,.52),(6.55,x,z+.04,.29,.34)])
+        profile('Trouser leg', [(6.28,x,z+.07,.38,.38),(6.49,x,z+.06,.4,.405),
+                (6.63,x,z+.1,.355,.36),(7.13,x,z+.08,.38,.39),
+                (7.94,x*.93,z-.08,.39,.45),(8.2,x*.9,z-.03,.41,.42),
+                (8.97,x*.81,z*.6,.465,.52),(9.83,x*.7,.02,.5,.5)])
+        edge('Pressed crease', (x,6.51,z-.34),(x*.93,7.94,z-.53),.026,.047)
+        edge('Trouser break', (x-.26,6.43,z-.235),(x+.25,6.57,z-.26),.052,.012)
+    profile('Buttoned suit', [(9.24,0,-.07,1,.61),(9.63,0,-.03,.96,.63),
+            (10.13,0,0,.84,.59),(10.91,0,-.04,.89,.64),(11.58,0,-.05,1.01,.67),
+            (11.98,0,0,1.04,.57),(12.21,0,0,.57,.45)])
+    # Open, windblown coat with fluted tails and a rolled edge on either side.
+    coat = []
+    for y,rx,rz,z,gap,depth in [(7.64,1.42,1.26,.57,1.11,.12),(8.56,1.31,1.04,.38,.99,.1),
+            (9.75,1.13,.91,.16,.78,.06),(10.34,1,.815,.08,.56,.035),
+            (11.42,1.15,.84,0,.35,.04),(11.97,1.13,.73,0,.38,.015),(12.2,.65,.56,0,.36,0)]:
+        row = []
+        for j in range(25):
+            a = gap+(math.tau-2*gap)*j/24
+            fold = depth*math.cos(10*a)
+            row.append(((rx+fold)*math.sin(a), y+max(0,9.6-y)*.48*math.cos(a), z-(rz+fold)*math.cos(a)))
+        row += [(x*.85,h,d*.84+.035) for x,h,d in reversed(row)]
+        coat.append(row)
+    # A U-shaped section needs individual quads on its top and hem.
+    for i in range(24):
+        loft('Overcoat pleat', [[r[i],r[i+1],r[-2-i],r[-1-i]] for r in coat])
+    for side in (-1,1):
+        def at(x,y,z):
+            return side*x,y,z
+        profile('Overcoat lapel', [(y,side*x,z,w,d) for y,x,z,w,d in [
+            (10.38,.29,-.74,.024,.04),(11.17,.43,-.755,.185,.092),
+            (11.75,.565,-.71,.29,.11),(11.84,.5,-.74,.16,.085),
+            (11.92,.56,-.68,.24,.10),(12.19,.345,-.4,.15,.13)]], sides=6)
+        edge('Lapel fold', at(.28,10.43,-.777),at(.78,11.76,-.77),.022,.05)
+        edge('Shirt collar', at(.32,12.16,-.46),at(.07,11.77,-.735),.114,.045)
+        edge('Pocket welt',at(.88,10.21,-.44),at(.68,10.06,-.66),.054)
+        # One hand hangs by the thigh, the other rests behind the hip.
+        dz = .42 if side > 0 else -.26
+        profile('Tailored sleeve', [(y,side*x,z,w,d) for y,x,z,w,d in [
+            (9.48,1.21,dz,.29,.35),(9.57,1.22,dz,.30,.355),
+            (10.33,1.29,dz*.64,.30,.34),(10.54,1.24,dz*.5,.34,.38),
+            (10.69,1.26,dz*.45,.315,.36),(11.61,1.1,.035,.373,.415),
+            (11.95,1.03,0,.32,.34),(12.12,.95,0,.17,.23)]], sides=12)
+        oval('Wrist and palm', at(1.2,9.34,dz-.04),(.195,.31,.241))
+        for i in range(4):
+            edge('Fingers',at(1.23,9.23,dz-.205+i*.1),at(1.15,8.94+abs(i-1)*.056,dz-.22+i*.099),.066,.051)
+        edge('Thumb',at(1.08,9.41,dz-.18),at(1.06,9.16,dz-.27),.093,.053)
+        edge('Sleeve crease', at(1.51,10.31,dz*.6),at(1.46,10.54,dz*.5-.24),.036,.068)
+    edge('Tie', (0,11.8,-.729),(0,11.09,-.706),.067,.105,dark)
+    oval('Knot',(0,11.8,-.742),(.102,.12,.064))
+    for i in range(4):
+        oval('Suit button',(.086,9.79+i*.3,-.67),(.055,.058,.056))
+    profile('Neck',[(11.95,0,0,.39,.39),(12.6,0,-.07,.3,.34)])
+    profile('Jaw, cheekbones and forehead',[(12.27,0,-.25,.17,.215),(12.38,0,-.21,.31,.32),
+            (12.57,0,-.16,.374,.4),(12.79,0,-.16,.414,.435),(12.94,0,-.14,.41,.437),
+            (13.19,0,-.12,.385,.417),(13.32,0,-.1,.22,.29)])
+    for side in (-1,1):
+        oval('Ear',(.405*side,12.69,-.076),(.079,.143,.092))
+        oval('Recessed eye',(.165*side,12.817,-.548),(.084,.029,.031),'cp_metal')
+        edge('Upper lid',(.075*side,12.846,-.585),(.253*side,12.838,-.515),.023,.014)
+        edge('Lower lid',(.08*side,12.796,-.579),(.25*side,12.797,-.522),.019,.011)
+        edge('Brow',(.034*side,12.9,-.596),(.296*side,12.898,-.492),.056,.035)
+        edge('Moustache',(.005*side,12.58,-.59),(.2*side,12.526,-.519),.059,.024)
+        edge('Cheek plane',(.283*side,12.762,-.433),(.13*side,12.638,-.515),.043,.014)
+    edge('Nose bridge',(0,12.89,-.573),(0,12.666,-.68),.044,.078)
+    oval('Nose',(0,12.662,-.626),(.096,.057,.091))
+    edge('Lower lip',(-.117,12.482,-.542),(.117,12.482,-.542),.029)
+    profile('Pointed beard', [(12.191,0,-.42,.067,.067),(12.32,0,-.39,.19,.175),(12.45,0,-.414,.2,.125)])
+    profile('Flat cap',[(13.028,0,-.105,.438,.48),(13.105,0,-.105,.452,.495),
+            (13.21,0,-.142,.548,.587),(13.335,0,-.149,.505,.542),
+            (13.465,0,-.102,.213,.285),(13.5,0,-.1,.061,.061)])
+    profile('Curved cap peak', [(13.065,0,-.606,.401,.264),
+            (13.103,0,-.603,.469,.314),(13.146,0,-.534,.459,.299)])
+    edge('Cap welt',(-.4,13.12,-.604),(.4,13.12,-.604),.025)
+    edge('Cap seam',(-.013,13.44,-.414),(-.013,13.269,-.71),.018)
+    cylinder(model, '42 metre three-sided stainless steel pylon', (10,.15,60),(10,42.15,60),1.6,'cp_frame',3)
+
+
 def square():
     palette = {**COLORS, 'cp_palace': (210, 197, 175), 'cp_granite': (119, 72, 59),
                'cp_light_gold': (255, 213, 122), 'cp_light_ice': (177, 225, 247)}
@@ -705,18 +854,10 @@ def square():
     add_palace(model)
     from city_details import civic_landmarks, city_edges
     civic_landmarks(model, text)
-    model.group('Lenin monument, granite pedestal and pylon')
-    model.cube('Monument lower base', (0, .5, 57), (12, 1, 10), 'cp_granite')
-    model.cube('Tall granite pedestal', (0, 4.2, 57), (4.7, 7.4, 4), 'cp_granite')
-    model.cube('Bronze overcoat silhouette', (0, 10, 57), (2.6, 4.4, 1.45), 'cp_bronze')
-    for x in (-.6, .6): model.cube('Statue leg', (x, 8.15, 57), (.65, 2.4, .75), 'cp_bronze')
-    ellipsoid(model, 'Statue head', (0, 13.05, 57), (.70, .83, .67), 'cp_bronze', 4, 8, 4, 0)
-    cylinder(model, 'Statue lowered arm', (-1.25, 11.6, 57), (-1.25, 9.3, 56.9), .35, 'cp_bronze', 6)
-    cylinder(model, 'Statue extended arm', (1.1, 11.6, 57), (2.6, 11.0, 56.8), .33, 'cp_bronze', 6)
-    cylinder(model, '42 metre three-sided stainless steel pylon', (10, .15, 60), (10, 42.15, 60), 1.6, 'cp_frame', 3)
+    square_monument(model)
     model.group('Gift boxes and festive illumination arches')
     for i in range(8):
-        x, z = (-11 if i % 2 else 11), -18 + (i // 2) * 2.3
+        x, z = (-18 if i % 2 else 18), -18 + (i // 2) * 2.3
         size = 1.2 + i % 3 * .4
         model.cube('Large wrapped Christmas present', (x, size / 2, z), (size, size, size), 'cp_red' if i % 2 else 'cp_gold')
         model.cube('Gift ribbon', (x, size / 2 + .02, z), (.16, size + .1, size + .1), 'cp_light_gold')
@@ -741,10 +882,6 @@ def square():
     for x in (-55, 55):
         for z in (-65, -12, 40): data['holidayTrees'].append({'x': x, 'z': z, 'scale': .28})
     data['trees'] = [t for t in data['trees'] if abs(t['x']) > 120 or abs(t['z']) > 70]
-    for z in (-64, -30, 12, 45, 80):
-        for x in (-76, 76):
-            data['benches'].append({'x': x, 'z': z, 'yaw': 90 if x < 0 else -90})
-            data['lamps'].append({'x': x - (5 if x > 0 else -5), 'z': z + 4})
     data['labels'] = [{'text': 'ПЛОЩАДЬ ЛЕНИНА', 'x': 0, 'y': 3.1, 'z': -86}]
     model.group('2026 light sculptures — polar bear with ball, penguins and swans')
     for x, z, scale in ((-23, -40, 1.0), (26, -48, .72)):
@@ -819,9 +956,6 @@ def square():
         for z in (-3, 8, 45, 59):
             data['trees'].append({'assetId': 'spruce' if z % 2 else 'birch', 'x': x + (3 if z % 2 else -3),
                                   'y': .3, 'z': z, 'scale': .43, 'yaw': z})
-    for z in (-53, -29, -2, 23, 45, 76):
-        for x in (-71, 71):
-            data['lamps'].append({'x': x, 'z': z})
     export(model, 'CentralPark', 'lenin_square_winter')
     save_layout('CentralPark', data)
 

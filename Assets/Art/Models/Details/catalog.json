@@ -32,17 +32,18 @@
     ],
     "units": "metres",
     "dimensionsMetres": [
-      93.48,
-      5.63,
-      58.655
+      158.6,
+      18.215,
+      219.7
     ],
-    "triangles": 15888,
+    "triangles": 67274,
     "source": "Original geometry. References and estimates in docs/research/winter-details.md",
     "license": "CC0-1.0",
     "files": [
       "yugorsky-park.bbmodel",
       "yugorsky-park.obj",
-      "yugorsky-park.mtl"
+      "yugorsky-park.mtl",
+      "yugorsky-layout.json"
     ]
   },
   {
@@ -82,7 +83,7 @@
       21.114,
       133.315
     ],
-    "triangles": 34952,
+    "triangles": 34824,
     "source": "Original geometry. References and estimates in docs/research/winter-details.md",
     "license": "CC0-1.0",
     "files": [

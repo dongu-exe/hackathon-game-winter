@@ -19,6 +19,7 @@ namespace GameHackathon.Core
             GameSettings.Load();
             AdventureSave.Leave();
             saved = AdventureSave.Read();
+            if (saved != null && saved.Complete) { saved = null; }
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
         }
@@ -84,7 +85,9 @@ namespace GameHackathon.Core
             else
             {
                 float width = Mathf.Min(Screen.width * .85f, Screen.height * .75f);
-                GameSettings.Draw(new Rect((Screen.width - width) * .5f, Screen.height * .06f, width, Screen.height * .88f), ToggleSettings);
+                Rect settings = Application.isMobilePlatform ? ParkUI.TouchSettingsRect
+                    : new Rect((Screen.width - width) * .5f, Screen.height * .06f, width, Screen.height * .88f);
+                GameSettings.Draw(settings, ToggleSettings);
             }
             GUI.backgroundColor = Color.white;
         }

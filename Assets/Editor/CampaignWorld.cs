@@ -84,8 +84,10 @@ namespace GameHackathon.Editor
             var layout = JsonUtility.FromJson<ParkLayout>(File.ReadAllText(Models + "/DonbassArena/park_layout.json"));
             foreach (var item in layout.furniture)
             {
-                var instance = Shared(item.type == "bench" ? "park_bench" : "park_lamp", root.transform,
-                    new Vector3(item.x, item.type == "lamp" ? item.y - 4.65f : 0, item.z));
+                bool bench = item.type == "bench";
+                float yaw = bench ? Mathf.Atan2(item.x, item.z < -175 ? 0 : item.z) * Mathf.Rad2Deg : 0;
+                var instance = Shared(bench ? "park_bench" : "park_lamp", root.transform,
+                    new Vector3(item.x, bench ? 0 : item.y - 4.65f, item.z), 1f, yaw);
                 // Base is anchored by the generated terrain, not by the top-of-lantern Y value.
                 foreach (var collider in UnityEngine.Object.FindObjectsByType<MeshCollider>())
                 {
@@ -126,7 +128,7 @@ namespace GameHackathon.Editor
                 var spot = new GameObject("Warm lantern spotlight", typeof(Light)); spot.transform.SetParent(root.transform);
                 spot.transform.position = top; spot.transform.rotation = Quaternion.LookRotation(Vector3.down);
                 var light = spot.GetComponent<Light>(); light.type = LightType.Spot; light.color = new Color(1f, .81f, .48f);
-                light.intensity = 75f; light.range = 13f; light.spotAngle = 110; light.innerSpotAngle = 58;
+                light.intensity = 32f; light.range = 13f; light.spotAngle = 110; light.innerSpotAngle = 58;
                 light.renderMode = LightRenderMode.ForcePixel; light.shadows = LightShadows.None;
                 AddLanternBeam(spot.transform);
                 AddPointLight(top, new Color(1f, .72f, .35f), 1.8f, 4f, root.transform);
@@ -245,17 +247,36 @@ namespace GameHackathon.Editor
             const string path = "Assets/Prefabs/Shared/Resources/LocationAudio.asset";
             var audio = AssetDatabase.LoadAssetAtPath<LocationAudioLibrary>(path);
             if (audio == null) { audio = ScriptableObject.CreateInstance<LocationAudioLibrary>(); AssetDatabase.CreateAsset(audio, path); }
-            audio.outdoor = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/sounds/DonbassArena/once-more-metal.wav");
+            string[] ids = { "ForgedFiguresPark", "DonbassArena", "YugorskyPark", "CircusKosmos", "CentralPark" };
+            audio.walks = new LocationMusicSettings[ids.Length];
+            for (int i = 0; i < ids.Length; i++)
+            {
+                string id = ids[i];
+                string file = id == "CircusKosmos" ? "CircusKosmosWalkMusic" : id + "Music";
+                string settingsPath = $"Assets/Locations/{id}/Data/{file}.asset";
+                var theme = AssetDatabase.LoadAssetAtPath<LocationMusicSettings>(settingsPath);
+                if (!theme)
+                {
+                    theme = ScriptableObject.CreateInstance<LocationMusicSettings>();
+                    AssetDatabase.CreateAsset(theme, settingsPath);
+                }
+                theme.instrumental = Resources.Load<AudioClip>("WalkMusic/" + AdventureSave.Scenes[i]);
+                if (!theme.instrumental) { throw new InvalidOperationException("Missing walk music for " + id); }
+                theme.volume = .08f;
+                theme.loop = true;
+                EditorUtility.SetDirty(theme);
+                audio.walks[i] = theme;
+            }
             audio.crowd = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/sounds/DonbassArena/stadium-crowd.mp3");
-            if (audio.outdoor == null || audio.crowd == null) { throw new InvalidOperationException("Location audio is missing"); }
-            foreach (var clip in new[] { audio.outdoor, audio.crowd })
+            if (audio.crowd == null) { throw new InvalidOperationException("Location audio is missing"); }
+            foreach (var clip in audio.walks.Select(w => w.instrumental).Append(audio.crowd))
             {
                 var importer = (AudioImporter)AssetImporter.GetAtPath(AssetDatabase.GetAssetPath(clip));
                 var settings = importer.defaultSampleSettings; settings.loadType = AudioClipLoadType.Streaming;
                 settings.compressionFormat = AudioCompressionFormat.Vorbis; settings.quality = .6f;
                 importer.defaultSampleSettings = settings; importer.SaveAndReimport();
             }
-            audio.outdoorVolume = .08f; audio.crowdVolume = .18f; EditorUtility.SetDirty(audio);
+            audio.crowdVolume = .18f; EditorUtility.SetDirty(audio);
         }
 
     }
