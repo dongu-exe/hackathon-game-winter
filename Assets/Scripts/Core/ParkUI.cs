@@ -22,7 +22,12 @@ namespace GameHackathon.Core
                         style.border = new RectOffset(7, 7, 7, 7); style.margin = new RectOffset(); style.padding = new RectOffset();
                         foreach (var state in new[] { style.normal, style.hover, style.active, style.focused,
                             style.onNormal, style.onHover, style.onActive, style.onFocused })
-                        { state.background = texture; state.scaledBackgrounds = null; }
+                        {
+                            state.background = texture;
+#if UNITY_EDITOR
+                            state.scaledBackgrounds = null;
+#endif
+                        }
                     }
                     Paint(menuSkin.verticalScrollbar, track); Paint(menuSkin.verticalScrollbarThumb, thumb);
                     Paint(menuSkin.horizontalScrollbar, track); Paint(menuSkin.horizontalScrollbarThumb, thumb);
