@@ -19,9 +19,7 @@ namespace GameHackathon.Core
         private void Update()
         {
             bool menu = SceneManager.GetActiveScene().name == "MainMenu" || InGameMenu.IsOpen;
-            music.volume = Mathf.MoveTowards(music.volume, menu ? .08f : 0, Time.unscaledDeltaTime * .15f);
-            if (music.volume > .001f && !music.isPlaying && music.clip != null) { music.Play(); }
-            else if (music.volume <= .001f && music.isPlaying) { music.Pause(); }
+            MusicFade.Drive(music, menu ? .08f : 0, Time.unscaledDeltaTime, true);
         }
     }
 }

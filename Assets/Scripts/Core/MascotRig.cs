@@ -50,6 +50,26 @@ namespace GameHackathon.Core
             Pose(clock);
         }
         public void SetWalking(bool enabled) { walking = enabled; }
+        public void PoseKick(float time)
+        {
+            if (legRest == null) { Awake(); }
+            float windup = Mathf.SmoothStep(0, 1, Mathf.Clamp01(time / .05f));
+            float strike = Mathf.SmoothStep(0, 1, Mathf.Clamp01((time - .05f) / .07f));
+            float recover = 1 - Mathf.SmoothStep(0, 1, Mathf.Clamp01((time - .28f) / .48f));
+            float weight = windup * recover;
+            // Models face local -Z. Contact coincides with the ball leaving at .12 seconds.
+            float swing = Mathf.Lerp(-24, 42, strike) * weight;
+            if (legs.Length > 1) { legs[1].localRotation = legRest[1] * Quaternion.Euler(swing, -6 * weight, 0); }
+            if (shins.Length > 1) { shins[1].localRotation = shinRest[1] * Quaternion.Euler(Mathf.Lerp(-42, -4, strike) * weight, 0, 0); }
+            if (legs.Length > 0) { legs[0].localRotation = legRest[0] * Quaternion.Euler(-4 * weight, 0, -3 * weight); }
+            if (shins.Length > 0) { shins[0].localRotation = shinRest[0] * Quaternion.Euler(-8 * weight, 0, 0); }
+            if (body != null) { body.localRotation = bodyRotation * Quaternion.Euler(-7 * weight, -9 * strike * recover, -4 * weight); }
+            for (int i = 0; i < arms.Length; i++)
+            { arms[i].localRotation = armRest[i] * Quaternion.Euler((i == 0 ? -18 : 23) * weight, 0, (i == 0 ? 22 : -18) * weight); }
+            for (int i = 0; i < elbows.Length; i++)
+            { elbows[i].localRotation = elbowRest[i] * Quaternion.Euler(-18 * weight, 0, 0); }
+            if (head != null) { head.localRotation = headRest * Quaternion.Euler(-10 * weight, 8 * weight, 0); }
+        }
         public void RoundDance(float phase)
         {
             float sway = Mathf.Sin(phase), lift = Mathf.Sin(phase * .5f);

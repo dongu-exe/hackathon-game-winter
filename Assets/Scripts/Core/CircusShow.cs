@@ -16,17 +16,32 @@ namespace GameHackathon.Core
         private bool wasIndoor;
         private float outsideDistance = 5f;
         private float outsideFieldOfView = 60f;
+        private Renderer[] exteriorRenderers;
+        private Light[] exteriorLights;
+        private bool[] rendererState, lightState;
+        private AudioSource performance;
+        private Adventure adventure;
 
         private void Start()
         {
+            exteriorRenderers = System.Array.FindAll(FindObjectsByType<Renderer>(), x => x.gameObject.scene == gameObject.scene
+                && !x.transform.IsChildOf(interior.transform) && !x.transform.IsChildOf(player.transform));
+            exteriorLights = System.Array.FindAll(FindObjectsByType<Light>(), x => x.gameObject.scene == gameObject.scene
+                && !x.transform.IsChildOf(interior.transform));
+            rendererState = System.Array.ConvertAll(exteriorRenderers, x => x.enabled);
+            lightState = System.Array.ConvertAll(exteriorLights, x => x.enabled);
             if (settings != null)
             { music.clip = settings.instrumental; music.loop = settings.loop; }
+            music.volume = 0; music.playOnAwake = false; music.ignoreListenerPause = true;
+            performance = gameObject.AddComponent<AudioSource>();
+            performance.clip = settings != null ? settings.minigame : null;
+            performance.playOnAwake = false; performance.loop = true; performance.volume = 0; performance.spatialBlend = 0;
             outsideDistance = followCamera.distance;
             outsideFieldOfView = followCamera.GetComponent<Camera>().fieldOfView;
             Refresh(0f);
         }
 
-        private void Update() { Refresh(Time.deltaTime); }
+        private void Update() { Refresh(Time.unscaledDeltaTime); }
 
         public void Refresh(float deltaTime)
         {
@@ -34,17 +49,34 @@ namespace GameHackathon.Core
             if (interior.activeSelf != indoors) { interior.SetActive(indoors); }
             if (wasIndoor != indoors)
             {
+                SetExteriorVisible(!indoors);
                 followCamera.distance = indoors ? 2.5f : outsideDistance;
                 followCamera.GetComponent<Camera>().fieldOfView = indoors ? 76f : outsideFieldOfView;
                 followCamera.Place(); wasIndoor = indoors;
             }
             OnArena = indoors && new Vector2(player.transform.position.x, player.transform.position.z).magnitude < arenaRadius;
             float volume = OnArena ? (settings != null ? settings.volume : .10f) : 0f;
-            music.volume = Mathf.MoveTowards(music.volume, volume, deltaTime * .15f);
-            if (OnArena && !music.isPlaying && music.clip != null) { music.Play(); }
-            if (!OnArena && music.volume <= .001f && music.isPlaying) { music.Pause(); }
+            if (adventure == null) { adventure = FindAnyObjectByType<Adventure>(); }
+            bool playing = adventure != null && adventure.CircusMusicPlaying && performance != null && performance.clip != null;
+            MusicFade.Drive(music, playing ? 0 : volume, deltaTime);
+            if (performance != null)
+            {
+                // Tempo follows the same period as the pointer: 1.00x -> 1.58x in twenty seconds.
+                float pitch = playing ? adventure.CircusMusicPitch : performance.pitch;
+                performance.pitch = pitch;
+                MusicFade.Drive(performance, playing && OnArena ? .11f : 0, deltaTime);
+            }
             if (!indoors) { return; }
             AnimateLights(Time.time);
+        }
+
+        private void SetExteriorVisible(bool visible)
+        {
+            if (exteriorRenderers == null) { return; }
+            for (int i = 0; i < exteriorRenderers.Length; i++)
+            { if (exteriorRenderers[i] != null) { exteriorRenderers[i].enabled = visible && rendererState[i]; } }
+            for (int i = 0; i < exteriorLights.Length; i++)
+            { if (exteriorLights[i] != null) { exteriorLights[i].enabled = visible && lightState[i]; } }
         }
 
         public void AnimateLights(float elapsed)

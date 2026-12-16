@@ -151,7 +151,7 @@ def story_person(Actor, kind, variant=None):
             blob('White shirtfront',(0,1.33,-.192),(.085,.17,.018),'cream',14,7)
             for side in (-1,1):blob('Black bow tie',(side*.045,1.43,-.221),(.052,.031,.022),'black',12,6)
         if traveller:
-            blob('Folded hood',(0,1.46,.13),(.23,.14,.18),'coat')
+            blob('Folded hood',(0,1.46,.10),(.20,.12,.12),'coat')
             for side in (-1,1):
                 tube('Jacket hood drawstring',(side*.08,1.43,-.17),(side*.09,1.25,-.2),.012,'cream',None,8)
                 tube('Jacket pocket welt',(side*.1,.99,-.191),(side*.24,1.04,-.16),.014,'seam',None,8)
@@ -259,17 +259,23 @@ def story_person(Actor, kind, variant=None):
                 point[1]=1.56+(point[1]-1.56)*1.075
                 point[2]*=1.085
     if traveller:
-        a.joint('Backpack',(0,1.14,.28),'Body')
-        blob('Canvas backpack body',(0,1.11,.275),(.28,.35,.15),'pack',16,8)
-        blob('Rounded outer pocket',(0,1.018,.396),(.225,.151,.078),'fur_dark',20,8)
-        blob('Leather pocket flap',(0,1.113,.42),(.224,.083,.061),'pack',20,8)
+        # Keep the rigid bag behind the jacket and hood; straps follow the outside of the coat.
+        a.joint('Backpack',(0,1.14,.41),'Body')
+        blob('Padded backpack back panel',(0,1.10,.229),(.22,.28,.028),'fur_dark',16,8)
+        blob('Canvas backpack body',(0,1.11,.405),(.28,.35,.15),'pack',16,8)
+        blob('Rounded outer pocket',(0,1.018,.526),(.225,.151,.078),'fur_dark',20,8)
+        blob('Leather pocket flap',(0,1.113,.55),(.224,.083,.061),'pack',20,8)
         for side in (-1,1):
-            tube('Leather strap',(side*.14,1.399,.404),(side*.14,1.192,.43),.022,'fur_dark',None,8)
-            blob('Brass clasp',(side*.14,1.207,.448),(.035,.024,.016),'pack',12,6)
-        blob('Backpack rounded flap',(0,1.37,.29),(.28,.10,.17),'pack',14,6)
+            tube('Leather strap',(side*.14,1.399,.534),(side*.14,1.192,.56),.022,'fur_dark',None,8)
+            blob('Brass clasp',(side*.14,1.207,.578),(.035,.024,.016),'pack',12,6)
+        blob('Backpack rounded flap',(0,1.37,.42),(.28,.10,.17),'pack',14,6)
         for side in (-1,1):
-            tube('Shoulder backpack strap',(side*.21,1.43,.2),(side*.23,1.02,-.16),.034,'pack',None,10)
-            tube('Backpack side seam',(side*.265,.89,.34),(side*.265,1.28,.34),.009,'fur_dark',None,8)
+            route=[(side*.18,1.39,.40),(side*.24,1.43,.18),(side*.245,1.45,.025),
+                   (side*.20,1.42,-.125),(side*.17,1.30,-.178),(side*.21,1.04,-.16),
+                   (side*.30,.96,.01),(side*.24,.94,.36)]
+            for i,(start,end) in enumerate(zip(route,route[1:])):
+                tube('Shoulder backpack strap '+str(i),start,end,.025,'pack',None,10)
+            tube('Backpack side seam',(side*.265,.89,.47),(side*.265,1.28,.47),.009,'fur_dark',None,8)
     # Rounded upper and lower sleeves, jointed open hands and individual fingers.
     for side in (-1,1):
         suffix='L' if side<0 else 'R';a.joint('Arm'+suffix,(side*.34,1.38,0),'Body')

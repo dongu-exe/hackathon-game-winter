@@ -10,6 +10,7 @@ namespace GameHackathon.Core
         private static SceneTransition instance;
         private float alpha;
         public static bool IsRunning { get; private set; }
+        public static float MusicLevel => instance != null ? 1 - instance.alpha : 1;
         private static SceneTransition Get()
         {
             if (instance != null) { return instance; }

@@ -16,10 +16,13 @@ namespace GameHackathon.Core
 
             var source = GetComponent<AudioSource>();
             source.clip = settings.instrumental;
-            source.volume = settings.volume;
+            source.volume = 0;
             source.loop = settings.loop;
             source.spatialBlend = 0f;
-            source.Play();
+            source.playOnAwake = false;
         }
+
+        private void Update()
+        { if (settings != null) { MusicFade.Drive(GetComponent<AudioSource>(), settings.volume, Time.unscaledDeltaTime); } }
     }
 }

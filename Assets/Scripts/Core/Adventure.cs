@@ -27,6 +27,11 @@ namespace GameHackathon.Core
         private string prompt, hint;
         private bool tapped, loading, waitingForGame;
         private float clock;
+        private float startHeld;
+        private int startFinger = -1;
+        public float GameStartProgress => Mathf.Clamp01(startHeld / 1.2f);
+        public bool CircusMusicPlaying => save != null && save.chapter == 3 && !save.reward && juggling && dropTime <= 0;
+        public float CircusMusicPitch => CircusMusicPlaying ? 1.9f / Pass : 1f;
         private Vector3 Position => player.transform.position;
         internal bool ActivityMusic => save != null && !save.reward && (save.chapter == 1 && !waitingForGame
             || save.chapter == 2 && save.step > 0 && !save.meat);
@@ -125,7 +130,8 @@ namespace GameHackathon.Core
 
         private void Update()
         {
-            if (SceneTransition.IsRunning || loading || InGameMenu.IsOpen || save == null || AdventureSave.Current != save) { return; }
+            if (SceneTransition.IsRunning || loading || InGameMenu.IsOpen || save == null || AdventureSave.Current != save)
+            { startHeld = 0; startFinger = -1; return; }
             if (flying) { Flyover(Time.deltaTime); return; }
             clock += Time.deltaTime;
             bool canTouch = save.reward ? clock > .8f : dancers != null ? clock > StepBackTime + 1f : prompt != null;
@@ -152,12 +158,15 @@ namespace GameHackathon.Core
                 if (near)
                 {
                     prompt = save.chapter == 3 ? "Начать представление" : "Сыграть в футбол";
-                    if (pressed)
+                    if (save.chapter == 1)
+                    { AdvanceGameStart(GameSettings.Held(GameAction.Interact) || ParkUI.PointerHeld(ActionButtonRect(), ref startFinger), Time.deltaTime); }
+                    else if (pressed)
                     {
                         waitingForGame = false; SetControls(false);
                         if (save.chapter == 3) { StartCircus(); } else { StartArena(); }
                     }
                 }
+                else { startHeld = 0; startFinger = -1; }
                 return;
             }
             switch (save.chapter)
@@ -170,6 +179,16 @@ namespace GameHackathon.Core
             }
         }
 
+        public void AdvanceGameStart(bool held, float deltaTime)
+        {
+            if (save == null || save.chapter != 1 || !waitingForGame || !weather.IsIndoor || InGameMenu.IsOpen || SceneTransition.IsRunning
+                || new Vector2(Position.x, Position.z).magnitude >= 60 || !held)
+            { startHeld = 0; return; }
+            startHeld += Mathf.Max(0, deltaTime);
+            if (GameStartProgress < 1) { return; }
+            startHeld = 0; startFinger = -1; waitingForGame = false; SetControls(false); StartArena();
+        }
+
         private void OnGUI()
         {
             if (save == null || flying || loading || InGameMenu.IsOpen || AdventureSave.Current != save) { return; }
@@ -177,9 +196,11 @@ namespace GameHackathon.Core
             if (dancers != null) { FinaleUI(); return; }
 
             float h = Screen.height, top = h - Screen.safeArea.yMax + .022f * h;
-            var label = new Rect(Screen.safeArea.xMin + .11f*h, top, .43f*h, .075f*h);
+            var label = TouchLayout.Location(ParkUI.SafeScreen);
             ParkUI.Panel(label);
-            GUI.Label(label, AdventureSave.Places[save.chapter], ParkUI.Title);
+            var locationStyle = ParkUI.Title;
+            locationStyle.fontSize = Mathf.RoundToInt(h * .026f);
+            GUI.Label(label, AdventureSave.Places[save.chapter], locationStyle);
             if (target != null) { Compass(top); }
             if (save.chapter == 0 || save.chapter == 4) { Checklist(top); }
             if (save.chapter == 1 && !waitingForGame) { PenaltyUI(top); }
@@ -200,15 +221,28 @@ namespace GameHackathon.Core
         {
             var action = save.reward || dancers != null ? GameAction.Continue
                 : !waitingForGame && !Walking ? GameAction.Hit : GameAction.Interact;
-            Rect rect = ParkUI.ActionRect();
+            Rect rect = ActionButtonRect();
+            if (waitingForGame && save.chapter == 1)
+            {
+                caption = Application.isMobilePlatform ? "Футбол · держите" : "Футбол · зажмите [" + GameSettings.KeyLabel(GameAction.Interact) + "]";
+                ParkUI.HoldButton(rect, caption, GameStartProgress, GameStartProgress > 0);
+                return;
+            }
             if (Application.isMobilePlatform)
             {
                 ParkUI.DrawButton(rect, caption, true, false);
                 return;
             }
             caption += "  [" + GameSettings.KeyLabel(action) + "]";
-            if (!save.reward && !Walking) { rect.x = Screen.safeArea.xMax - rect.width - .035f * Screen.height; }
             if (ParkUI.ButtonAt(rect, caption, true, !save.reward && !Walking)) { tapped = true; }
+        }
+
+        private Rect ActionButtonRect()
+        {
+            Rect rect = ParkUI.ActionRect();
+            if (!Application.isMobilePlatform && !save.reward && !Walking)
+            { rect.x = Screen.safeArea.xMax - rect.width - .035f * Screen.height; }
+            return rect;
         }
 
         private static Texture2D compassArrow;

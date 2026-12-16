@@ -5,6 +5,102 @@ namespace GameHackathon.Core
     public static class ParkUI
     {
         private static Texture2D gear;
+        private static GUIStyle sliderTrack, sliderThumb;
+        private static GUISkin menuSkin;
+        public static GUISkin MenuSkin
+        {
+            get
+            {
+                if (menuSkin == null)
+                {
+                    menuSkin = UnityEngine.Object.Instantiate(GUI.skin);
+                    menuSkin.hideFlags = HideFlags.HideAndDontSave;
+                    Texture2D track = RoundedTexture(new Color(.13f, .27f, .32f));
+                    Texture2D thumb = RoundedTexture(Gold);
+                    void Paint(GUIStyle style, Texture2D texture)
+                    {
+                        style.border = new RectOffset(7, 7, 7, 7); style.margin = new RectOffset(); style.padding = new RectOffset();
+                        foreach (var state in new[] { style.normal, style.hover, style.active, style.focused,
+                            style.onNormal, style.onHover, style.onActive, style.onFocused })
+                        { state.background = texture; state.scaledBackgrounds = null; }
+                    }
+                    Paint(menuSkin.verticalScrollbar, track); Paint(menuSkin.verticalScrollbarThumb, thumb);
+                    Paint(menuSkin.horizontalScrollbar, track); Paint(menuSkin.horizontalScrollbarThumb, thumb);
+                    foreach (var style in new[] { menuSkin.verticalScrollbarUpButton, menuSkin.verticalScrollbarDownButton,
+                        menuSkin.horizontalScrollbarLeftButton, menuSkin.horizontalScrollbarRightButton })
+                    { Paint(style, null); style.border = new RectOffset(); style.fixedWidth = style.fixedHeight = 0; }
+                    menuSkin.verticalScrollbarThumb.fixedHeight = 0;
+                    menuSkin.horizontalScrollbarThumb.fixedWidth = 0;
+                }
+                float size = Mathf.Max(14, Screen.height * .023f);
+                menuSkin.verticalScrollbar.fixedWidth = size;
+                menuSkin.verticalScrollbarThumb.fixedWidth = size;
+                menuSkin.horizontalScrollbar.fixedHeight = size;
+                menuSkin.horizontalScrollbarThumb.fixedHeight = size;
+                return menuSkin;
+            }
+        }
+
+        private static Texture2D RoundedTexture(Color color)
+        {
+            const int size = 16;
+            var texture = new Texture2D(size, size, TextureFormat.RGBA32, false) { hideFlags = HideFlags.HideAndDontSave };
+            for (int y = 0; y < size; y++)
+            for (int x = 0; x < size; x++)
+            {
+                Vector2 corner = new Vector2(Mathf.Max(0, Mathf.Abs(x - 7.5f) - 3.5f), Mathf.Max(0, Mathf.Abs(y - 7.5f) - 3.5f));
+                texture.SetPixel(x, y, new Color(color.r, color.g, color.b, color.a * Mathf.Clamp01(4.5f - corner.magnitude)));
+            }
+            texture.Apply(false, true); return texture;
+        }
+
+        public static float Slider(Rect rect, float value, float minimum, float maximum)
+        {
+            sliderTrack ??= new GUIStyle(); sliderThumb ??= new GUIStyle();
+            float thumb = rect.height * .82f;
+            sliderTrack.fixedHeight = rect.height;
+            sliderThumb.fixedWidth = thumb; sliderThumb.fixedHeight = rect.height;
+            value = GUI.HorizontalSlider(rect, value, minimum, maximum, sliderTrack, sliderThumb);
+            DrawSlider(rect, Mathf.InverseLerp(minimum, maximum, value));
+            return value;
+        }
+
+        public static void DrawSlider(Rect rect, float progress)
+        {
+            float thumb = rect.height * .82f;
+            var rail = new Rect(rect.x, rect.y + rect.height * .26f, rect.width, rect.height * .48f);
+            Fill(rail, new Color(.13f, .27f, .32f), rail.height * .25f);
+            float x = Mathf.Lerp(rect.x, rect.xMax - thumb, Mathf.Clamp01(progress));
+            Fill(new Rect(rail.x, rail.y, x - rect.x + thumb * .5f, rail.height), Gold, rail.height * .25f);
+            Fill(new Rect(x, rect.y + rect.height * .09f, thumb, rect.height * .82f), Gold, rect.height * .19f);
+            Fill(new Rect(x + thumb * .44f, rect.y + rect.height * .32f, thumb * .12f, rect.height * .36f), PanelColor, 1);
+        }
+
+        public static void HoldButton(Rect rect, string text, float progress, bool held)
+        {
+            DrawButton(rect, "", true, held);
+            float width = rect.width * Mathf.Clamp01(progress);
+            if (width > 0)
+            {
+                GUI.BeginGroup(new Rect(rect.x, rect.y, width, rect.height));
+                Fill(new Rect(0, 0, rect.width, rect.height), new Color(1f, .94f, .7f), rect.height * .19f);
+                GUI.EndGroup();
+            }
+            ButtonLabel(rect, text, true);
+        }
+
+        public static bool PointerHeld(Rect rect, ref int finger)
+        {
+            if (!Application.isMobilePlatform) { return Input.GetMouseButton(0) && rect.Contains(GuiPoint(Input.mousePosition)); }
+            for (int i = 0; i < Input.touchCount; i++)
+            {
+                Touch touch = Input.GetTouch(i);
+                if (finger < 0 && touch.phase == TouchPhase.Began && rect.Contains(GuiPoint(touch.position))) { finger = touch.fingerId; }
+                if (touch.fingerId == finger && touch.phase != TouchPhase.Ended && touch.phase != TouchPhase.Canceled
+                    && rect.Contains(GuiPoint(touch.position))) { return true; }
+            }
+            finger = -1; return false;
+        }
 
         public static bool GearButton(Rect rect, bool touch = false)
         {
@@ -106,6 +202,11 @@ namespace GameHackathon.Core
             Color color = primary ? Gold : new Color(.13f, .27f, .32f);
             if (!GUI.enabled) { color *= new Color(.65f, .65f, .65f, .7f); }
             Fill(rect, highlighted ? color * new Color(1.16f, 1.16f, 1.16f) : color, rect.height * .19f);
+            ButtonLabel(rect, text, primary);
+        }
+
+        private static void ButtonLabel(Rect rect, string text, bool primary)
+        {
             var style = Title;
             style.fontSize = Mathf.Min(style.fontSize, Mathf.RoundToInt(rect.height * .32f));
             style.normal.textColor = primary ? PanelColor : Color.white;

@@ -79,23 +79,27 @@ namespace GameHackathon.Core
 
             float Adjust(string title, float value, float y, float minimum, float maximum)
             {
-                float button = h * .13f;
-                GUI.Label(new Rect(x + button, y, w - button * 2, button),
+                float button = h * .085f;
+                GUI.Label(new Rect(x, y, w, h * .055f),
                     title + "  " + Mathf.RoundToInt(value * 100) + "%", ParkUI.Title);
+                y += h * .06f;
                 if (ParkUI.ButtonAt(new Rect(x, y, button, button), "−")) { value -= .05f; }
                 if (ParkUI.ButtonAt(new Rect(x + w - button, y, button, button), "+")) { value += .05f; }
+                value = ParkUI.Slider(new Rect(x + button * 1.3f, y, w - button * 2.6f, button), value, minimum, maximum);
                 return Mathf.Clamp(value, minimum, maximum);
             }
 
             float volume = Adjust("Громкость", AudioListener.volume, rect.y + h * .17f, 0, 1);
-            float brightness = Adjust("Яркость", Brightness, rect.y + h * .33f, .5f, 1.75f);
+            float brightness = Adjust("Яркость", Brightness, rect.y + h * .37f, .5f, 1.75f);
             if (!Mathf.Approximately(volume, AudioListener.volume) || !Mathf.Approximately(brightness, Brightness))
             {
                 SetDisplay(volume, brightness);
             }
-            GUI.Label(new Rect(x, rect.y + .49f*h, w, .25f*h),
+            GUI.Label(new Rect(x, rect.y + .55f*h, w, .20f*h),
                 "Джойстик слева — движение. Тяните к краю, чтобы бежать.\n" +
                 "Свайп по свободному месту — камера. Кнопка справа — действие.", ParkUI.Body);
+            var credit = ParkUI.Body; credit.fontSize = Mathf.RoundToInt(h * .027f);
+            GUI.Label(new Rect(x, rect.y + .75f*h, w, .05f*h), "Super Circus / Circus Tent · Kevin MacLeod · CC BY 4.0", credit);
             if (ParkUI.ButtonAt(new Rect(x, rect.yMax - h*.18f, w, h*.13f), "Назад", true)) { close(); }
         }
 
@@ -112,16 +116,17 @@ namespace GameHackathon.Core
             GUI.Label(new Rect(rect.x, rect.y + pad * .3f, rect.width, row), "Настройки", ParkUI.Title);
             Rect view = new Rect(rect.x + pad, rect.y + row + pad, rect.width - pad * 2, rect.height - row * 2.4f - pad * 2);
 
-            float width = view.width - 28;
+            float width = view.width - Mathf.Max(14, Screen.height * .023f) - 12;
             float Height(string label) => Mathf.Max(row, body.CalcHeight(new GUIContent(label), width * .56f) + row * .25f);
             float y = row * 4.5f;
             float contentHeight = y + row * 5.5f;
             foreach (string label in labels) { contentHeight += Height(label); }
-            scroll = GUI.BeginScrollView(view, scroll, new Rect(0, 0, view.width - 22, contentHeight));
+            var previousSkin = GUI.skin; GUI.skin = ParkUI.MenuSkin;
+            scroll = GUI.BeginScrollView(view, scroll, new Rect(0, 0, width + 6, contentHeight));
             GUI.Label(new Rect(0, 0, width, row), "Громкость: " + Mathf.RoundToInt(AudioListener.volume * 100) + "%", body);
-            float volume = GUI.HorizontalSlider(new Rect(0, row, width, row * .4f), AudioListener.volume, 0, 1);
+            float volume = ParkUI.Slider(new Rect(0, row, width, row * .55f), AudioListener.volume, 0, 1);
             GUI.Label(new Rect(0, row * 1.6f, width, row), "Яркость: " + Mathf.RoundToInt(Brightness * 100) + "%", body);
-            float brightness = GUI.HorizontalSlider(new Rect(0, row * 2.6f, width, row * .4f), Brightness, .5f, 1.75f);
+            float brightness = ParkUI.Slider(new Rect(0, row * 2.6f, width, row * .55f), Brightness, .5f, 1.75f);
             if (!Mathf.Approximately(volume, AudioListener.volume) || !Mathf.Approximately(brightness, Brightness)) { SetDisplay(volume, brightness); }
             GUI.Label(new Rect(0, row * 3.2f, width, row), "Управление · Esc — отмена назначения", body);
             for (int i = 0; i < keys.Length; i++)
@@ -137,8 +142,9 @@ namespace GameHackathon.Core
             {
                 ResetBindings();
             }
-            GUI.Label(new Rect(0, y + row * 2.5f, width, row * 2.5f), "Circus Waltz — Kevin MacLeod\nincompetech.com · CC BY 4.0", body);
+            GUI.Label(new Rect(0, y + row * 2.5f, width, row * 2.5f), "Super Circus / Circus Tent — Kevin MacLeod\nincompetech.com · CC BY 4.0", body);
             GUI.EndScrollView();
+            GUI.skin = previousSkin;
             if (ParkUI.ButtonAt(new Rect(rect.x + pad, rect.yMax - row - pad, rect.width - pad * 2, row), "Назад"))
             { CancelCapture(); close(); }
             Event e = Event.current;
